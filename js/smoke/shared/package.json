@@ -1,0 +1,29 @@
+{
+  "name": "@braintrust/smoke-test-shared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared test utilities for Braintrust smoke tests",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "scripts": {
+    "build": "vp pack",
+    "clean": "rm -rf dist",
+    "watch": "vp pack --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "typescript": "^5.4.4",
+    "vite-plus": "1.1.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.1.0"
+  },
+  "type": "module"
+}

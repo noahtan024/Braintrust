@@ -1,0 +1,83 @@
+import type { InstrumentationConfig } from "../orchestrion-js";
+import { gitHubCopilotChannels } from "../../instrumentation/providers/github-copilot-interceptors";
+
+export const gitHubCopilotConfigs: InstrumentationConfig[] = [
+  // ESM: CopilotClient.createSession
+  {
+    channelName: gitHubCopilotChannels.createSession.channelName,
+    module: {
+      name: "@github/copilot-sdk",
+      versionRange: ">=0.3.0",
+      filePath: "dist/client.js",
+    },
+    functionQuery: {
+      className: "CopilotClient",
+      methodName: "createSession",
+    },
+  },
+  // CJS: CopilotClient.createSession
+  {
+    channelName: gitHubCopilotChannels.createSession.channelName,
+    module: {
+      name: "@github/copilot-sdk",
+      versionRange: ">=0.3.0",
+      filePath: "dist/cjs/client.js",
+    },
+    functionQuery: {
+      className: "CopilotClient",
+      methodName: "createSession",
+    },
+  },
+  // ESM: CopilotClient.resumeSession
+  {
+    channelName: gitHubCopilotChannels.resumeSession.channelName,
+    module: {
+      name: "@github/copilot-sdk",
+      versionRange: ">=0.3.0",
+      filePath: "dist/client.js",
+    },
+    functionQuery: {
+      className: "CopilotClient",
+      methodName: "resumeSession",
+    },
+  },
+  // CJS: CopilotClient.resumeSession
+  {
+    channelName: gitHubCopilotChannels.resumeSession.channelName,
+    module: {
+      name: "@github/copilot-sdk",
+      versionRange: ">=0.3.0",
+      filePath: "dist/cjs/client.js",
+    },
+    functionQuery: {
+      className: "CopilotClient",
+      methodName: "resumeSession",
+    },
+  },
+  // ESM: CopilotSession.sendAndWait
+  {
+    channelName: gitHubCopilotChannels.sendAndWait.channelName,
+    module: {
+      name: "@github/copilot-sdk",
+      versionRange: ">=0.3.0",
+      filePath: "dist/session.js",
+    },
+    functionQuery: {
+      className: "CopilotSession",
+      methodName: "sendAndWait",
+    },
+  },
+  // CJS: CopilotSession.sendAndWait
+  {
+    channelName: gitHubCopilotChannels.sendAndWait.channelName,
+    module: {
+      name: "@github/copilot-sdk",
+      versionRange: ">=0.3.0",
+      filePath: "dist/cjs/session.js",
+    },
+    functionQuery: {
+      className: "CopilotSession",
+      methodName: "sendAndWait",
+    },
+  },
+];

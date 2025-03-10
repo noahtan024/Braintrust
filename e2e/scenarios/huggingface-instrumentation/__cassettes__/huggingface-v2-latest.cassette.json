@@ -1,0 +1,84 @@
+{
+  "entries": [
+    {
+      "callIndex": 0,
+      "id": "2bb2abdc43ebde9d",
+      "matchKey": "POST router.huggingface.co/v1/chat/completions",
+      "recordedAt": "2026-08-25T04:10:41.143Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 16,
+            "messages": [
+              {
+                "content": "Reply with exactly OK.",
+                "role": "user"
+              }
+            ],
+            "model": "meta-llama/Llama-3.1-8B-Instruct",
+            "temperature": 0
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://router.huggingface.co/v1/chat/completions"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "choices": [
+              {
+                "finish_reason": "stop",
+                "index": 0,
+                "message": {
+                  "content": "OK",
+                  "role": "assistant"
+                }
+              }
+            ],
+            "created": 1787631041,
+            "id": "chatcmpl-RIaXzXfl99IdAHLAgsLHH5WK",
+            "model": "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
+            "object": "chat.completion",
+            "service_tier": "default",
+            "system_fingerprint": "",
+            "usage": {
+              "completion_tokens": 2,
+              "estimated_cost": 3.7999999999999996e-7,
+              "prompt_tokens": 15,
+              "total_tokens": 17
+            }
+          }
+        },
+        "headers": {
+          "access-control-allow-origin": "*",
+          "access-control-expose-headers": "X-Repo-Commit,X-Request-Id,X-Error-Code,X-Error-Message,X-Total-Count,ETag,Link,Accept-Ranges,Content-Range,X-Linked-Size,X-Linked-ETag,X-Xet-Hash",
+          "connection": "keep-alive",
+          "content-length": "471",
+          "content-type": "application/json",
+          "cross-origin-opener-policy": "same-origin",
+          "date": "Tue, 25 Aug 2026 04:10:41 GMT",
+          "referrer-policy": "strict-origin-when-cross-origin",
+          "server": "uvicorn",
+          "strict-transport-security": "max-age=31536000",
+          "vary": "Origin",
+          "via": "1.1 ad2604250e9eed83c372fadb62dfeaca.cloudfront.net (CloudFront)",
+          "x-amz-cf-id": "R18SnKnO02iPDnRtq4wJLQ1lccibfjofg5H-ZhCqYzpxkmad9cCnwQ==",
+          "x-amz-cf-pop": "IAD61-P1",
+          "x-cache": "Miss from cloudfront",
+          "x-inference-provider": "deepinfra",
+          "x-powered-by": "huggingface-moon",
+          "x-request-id": "RIaXzXfl99IdAHLAgsLHH5WK",
+          "x-robots-tag": "noindex"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    }
+  ],
+  "meta": {
+    "createdAt": "2026-07-06T14:01:28.204Z"
+  }
+}

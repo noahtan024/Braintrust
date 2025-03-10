@@ -1,0 +1,3 @@
+# Include node_modules (mock packages for tests)
+# This negates the global node_modules ignore
+!/node_modules

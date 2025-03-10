@@ -1,0 +1,995 @@
+/**
+ * ORCHESTRION TRANSFORMATION TESTS
+ *
+ * These tests verify that the internal Orchestrion-JS fork correctly
+ * transforms code to invoke global instrumentation hooks at build time.
+ *
+ * IMPORTANT: Tests use a mock OpenAI package structure in test/fixtures/node_modules/openai.
+ */
+
+import * as esbuild from "esbuild";
+import * as fs from "node:fs";
+import * as path from "node:path";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
+import { SourceMapConsumer } from "source-map";
+import { Transformer } from "../../src/auto-instrumentations/orchestrion-js/transformer";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vite-plus/test";
+import {
+  InstrumentationMatcher,
+  type InstrumentationConfig,
+} from "../../src/auto-instrumentations/orchestrion-js";
+import {
+  GLOBAL_INSTRUMENTATION_HOOKS_KEY,
+  GLOBAL_INSTRUMENTATION_HOOKS_PROTOCOL_VERSION,
+  GLOBAL_INSTRUMENTATION_HOOKS_REGISTRY_BRAND,
+  newGlobalInvocationHook,
+} from "../../src/global-instrumentation-hooks";
+import { bundleFixture, fixturesDir } from "./test-bundle";
+import { aiSDKConfigs } from "../../src/auto-instrumentations/configs/ai-sdk";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const outputDir = path.join(__dirname, "output-transformation");
+const nodeModulesDir = path.join(fixturesDir, "node_modules");
+const mastraFixtureDir = path.join(outputDir, "mastra-fixture");
+const mastraPackageDir = path.join(
+  mastraFixtureDir,
+  "node_modules",
+  "@mastra",
+  "core",
+);
+const mastraEntryPoint = path.join(mastraFixtureDir, "mastra-app.js");
+const openAIPromisePackageDir = path.join(
+  mastraFixtureDir,
+  "node_modules",
+  "openai",
+);
+const openAIPromiseEntryPoint = path.join(
+  mastraFixtureDir,
+  "openai-api-promise-app.js",
+);
+
+function testConfig(
+  functionQuery: InstrumentationConfig["functionQuery"],
+): InstrumentationConfig {
+  return {
+    channelName: "test",
+    module: {
+      name: "test-sdk",
+      versionRange: ">=1.0.0",
+      filePath: "index.mjs",
+    },
+    functionQuery,
+  };
+}
+
+function transformTestCode(
+  functionQuery: InstrumentationConfig["functionQuery"],
+  code: string,
+  moduleType: "esm" | "cjs" = "esm",
+) {
+  const matcher = new InstrumentationMatcher([testConfig(functionQuery)]);
+  const transformer = matcher.getTransformer("test-sdk", "1.0.0", "index.mjs");
+
+  expect(transformer).toBeDefined();
+  return transformer!.transform(code, moduleType);
+}
+
+function expectGlobalHookTransform(output: string): void {
+  expect(output).toContain("braintrust/auto");
+  expect(output).toContain("__braintrust_invocation_hooks_v2");
+  expect(output).toContain("braintrust.global-instrumentation-hooks.registry");
+  expect(output).toContain(
+    "braintrust.global-instrumentation-hooks.invocation-hook",
+  );
+  expect(output).toContain("orchestrion:openai:chat.completions.create");
+  expect(output).toContain("__bt$hook.invoke");
+  expect(output).not.toContain("__bt$hook.hasSubscribers");
+  expect(output).not.toContain("__bt$hook.hasInterceptors");
+  expect(output).not.toContain("__bt$hook.traceInvocation");
+  expect(output).not.toContain("__bt$hook.tracePromise");
+  expect(output).not.toContain("__apm$");
+  expect(output).not.toContain("tr_ch_apm$");
+  expect(output).not.toContain("diagnostics_channel");
+  expect(output).not.toContain("dc-browser");
+}
+
+describe("Orchestrion Transformation Tests", () => {
+  it("initializes consumers before CommonJS calls without changing strict mode or source maps", async () => {
+    const source =
+      '"use strict";\nfunction request() { return this; }\nmodule.exports = request();';
+    const transformer = new Transformer("test-sdk", "1.0.0", "index.cjs", [
+      testConfig({ functionName: "request" }),
+    ]);
+    const result = transformer.transform(source, "cjs", "braintrust/auto");
+    const loadedModule = { exports: "not called" };
+    const require = vi.fn((id: string) => {
+      expect(id).toBe("braintrust/auto");
+      expect(loadedModule.exports).toBe("not called");
+    });
+
+    Function("require", "module", result.code)(require, loadedModule);
+    expect(require).toHaveBeenCalledOnce();
+    expect(loadedModule.exports).toBeUndefined();
+
+    const lines = result.code.split("\n");
+    const generatedLine =
+      lines.findIndex((line) => line.startsWith("module.exports")) + 1;
+    await SourceMapConsumer.with(result.map!, null, (consumer) => {
+      expect(
+        consumer.originalPositionFor({ line: generatedLine, column: 0 }),
+      ).toMatchObject({
+        source: "test-sdk/index.cjs",
+        line: 3,
+        column: 0,
+      });
+    });
+  });
+  it.each(["7.0.108", "7.0.138"])(
+    "leaves batch lifecycle export aliases uninstrumented in %s",
+    async (version) => {
+      const matcher = new InstrumentationMatcher(aiSDKConfigs);
+      const transformer = matcher.getTransformer(
+        "ai",
+        version,
+        "dist/index.js",
+      )!;
+      const transformed = transformer.transform(
+        `
+        async function generateImage(options) { return options; }
+        async function startBatch(options) { return options; }
+        async function getBatchStatus(options) { return options; }
+        function getBatchResults(options) { return options.stream; }
+        async function cancelBatch(options) { return options; }
+        export {
+          generateImage,
+          startBatch as experimental_startBatch,
+          getBatchStatus as experimental_getBatchStatus,
+          getBatchResults as experimental_getBatchResults,
+          cancelBatch as experimental_cancelBatch,
+        };
+      `,
+        "esm",
+      );
+      const compiled = esbuild.transformSync(transformed.code, {
+        format: "cjs",
+      });
+      const loaded = {
+        exports: {} as Record<string, (options: object) => unknown>,
+      };
+      Function("module", "exports", compiled.code)(loaded, loaded.exports);
+      const operations = [
+        "startBatch",
+        "getBatchStatus",
+        "getBatchResults",
+        "cancelBatch",
+      ];
+      const events: string[] = [];
+      const remove = operations.map((operation) =>
+        newGlobalInvocationHook(`orchestrion:ai:${operation}`).intercept(
+          (target, receiver, args) => {
+            events.push(operation);
+            return Reflect.apply(target, receiver, args);
+          },
+        ),
+      );
+      remove.push(
+        newGlobalInvocationHook("orchestrion:ai:generateImage").intercept(
+          (target, receiver, args) => {
+            events.push("generateImage");
+            return Reflect.apply(target, receiver, args);
+          },
+        ),
+      );
+      try {
+        const options = { stream: new ReadableStream() };
+        for (const operation of operations) {
+          const result = loaded.exports[`experimental_${operation}`](options);
+          if (operation === "getBatchResults")
+            expect(result).toBe(options.stream);
+          else expect(await result).toBe(options);
+        }
+        expect(events).toEqual([]);
+        expect(await loaded.exports.generateImage(options)).toBe(options);
+        expect(events).toEqual(["generateImage"]);
+      } finally {
+        remove.forEach((unsubscribe) => unsubscribe());
+      }
+    },
+  );
+
+  beforeAll(() => {
+    // Create output directory
+    if (!fs.existsSync(outputDir)) {
+      fs.mkdirSync(outputDir, { recursive: true });
+    }
+    fs.mkdirSync(path.join(mastraPackageDir, "dist"), { recursive: true });
+    fs.writeFileSync(
+      path.join(mastraPackageDir, "package.json"),
+      JSON.stringify({
+        name: "@mastra/core",
+        version: "1.0.0",
+        type: "module",
+        exports: { ".": "./dist/index.js" },
+      }),
+    );
+    fs.writeFileSync(
+      path.join(mastraPackageDir, "dist", "index.js"),
+      `export { Mastra } from "./chunk-BROWSER-SAFE.js";`,
+    );
+    fs.writeFileSync(
+      path.join(mastraPackageDir, "dist", "chunk-BROWSER-SAFE.js"),
+      "export class Mastra {}",
+    );
+    fs.writeFileSync(
+      mastraEntryPoint,
+      `export { Mastra } from "@mastra/core";`,
+    );
+    fs.mkdirSync(path.join(openAIPromisePackageDir, "core"), {
+      recursive: true,
+    });
+    fs.writeFileSync(
+      path.join(openAIPromisePackageDir, "package.json"),
+      JSON.stringify({
+        name: "openai",
+        version: "5.0.0",
+        type: "module",
+        exports: {
+          "./core/api-promise": "./core/api-promise.mjs",
+        },
+      }),
+    );
+    fs.writeFileSync(
+      path.join(openAIPromisePackageDir, "core", "api-promise.mjs"),
+      "export class APIPromise extends Promise {}",
+    );
+    fs.writeFileSync(
+      openAIPromiseEntryPoint,
+      `export { APIPromise } from "openai/core/api-promise";`,
+    );
+  });
+
+  afterAll(() => {
+    // Clean up test output
+    if (fs.existsSync(outputDir)) {
+      fs.rmSync(outputDir, { recursive: true, force: true });
+    }
+  });
+
+  describe("internal transformer query surface", () => {
+    it("supports class method configs", () => {
+      const result = transformTestCode(
+        { className: "Client", methodName: "create" },
+        `
+          export class Client {
+            async create(input) {
+              return input;
+            }
+          }
+        `,
+      );
+
+      expect(result.code).toContain("orchestrion:test-sdk:test");
+      expect(result.code).toContain("__bt$hook.invoke");
+    });
+
+    it("supports method-only configs", () => {
+      const result = transformTestCode(
+        { methodName: "create" },
+        `
+          export const client = {
+            create: async function (input) {
+              return input;
+            },
+          };
+        `,
+      );
+
+      expect(result.code).toContain("orchestrion:test-sdk:test");
+      expect(result.code).toContain("__bt$hook.invoke");
+    });
+
+    it("supports function declaration configs", () => {
+      const result = transformTestCode(
+        { functionName: "query" },
+        `
+          export function query(input) {
+            return input;
+          }
+        `,
+      );
+
+      expect(result.code).toContain("orchestrion:test-sdk:test");
+      expect(result.code).toContain("__bt$hook.invoke");
+    });
+
+    it("ignores malformed global hook entries at runtime", () => {
+      const result = transformTestCode(
+        { functionName: "query" },
+        `
+          let calls = 0;
+          function query(input) {
+            calls += 1;
+            return input;
+          }
+          module.exports = { query, getCalls: () => calls };
+        `,
+        "cjs",
+      );
+      const registry = new Map<string, unknown>([
+        ["orchestrion:test-sdk:test", { hasSubscribers: true }],
+      ]);
+      Object.defineProperty(
+        registry,
+        Symbol.for(GLOBAL_INSTRUMENTATION_HOOKS_REGISTRY_BRAND),
+        { value: GLOBAL_INSTRUMENTATION_HOOKS_PROTOCOL_VERSION },
+      );
+      const module = {
+        exports: {} as {
+          getCalls(): number;
+          query(input: string): string;
+        },
+      };
+
+      runInNewContext(result.code, {
+        globalThis: {
+          [GLOBAL_INSTRUMENTATION_HOOKS_KEY]: registry,
+        },
+        Map,
+        module,
+        Symbol,
+      });
+
+      expect(module.exports.query("result")).toBe("result");
+      expect(module.exports.getCalls()).toBe(1);
+    });
+
+    it("supports export-alias function configs", () => {
+      const result = transformTestCode(
+        { functionName: "query", isExportAlias: true },
+        `
+          function queryImpl(input) {
+            return input;
+          }
+          export { queryImpl as query };
+        `,
+      );
+
+      expect(result.code).toContain("orchestrion:test-sdk:test");
+      expect(result.code).toContain("__bt$hook.invoke");
+    });
+
+    it("supports export-alias class method configs", () => {
+      const result = transformTestCode(
+        {
+          className: "Client",
+          methodName: "create",
+          isExportAlias: true,
+        },
+        `
+          class Impl {
+            async create(input) {
+              return input;
+            }
+          }
+          export { Impl as Client };
+        `,
+      );
+
+      expect(result.code).toContain("orchestrion:test-sdk:test");
+      expect(result.code).toContain("__bt$hook.invoke");
+    });
+
+    it("supports object/property configs", () => {
+      const result = transformTestCode(
+        { propertyName: "create" },
+        `
+          function Client() {
+            this.create = async () => {
+              return "ok";
+            };
+          }
+          module.exports = Client;
+        `,
+        "cjs",
+      );
+
+      expect(result.code).toContain("orchestrion:test-sdk:test");
+      expect(result.code).toContain("__bt$hook.invoke");
+    });
+
+    it("supports callback configs", () => {
+      const result = transformTestCode(
+        { functionName: "request" },
+        `
+          export function request(input, callback) {
+            callback(null, input);
+          }
+        `,
+      );
+
+      expect(result.code).toContain("orchestrion:test-sdk:test");
+      expect(result.code).toContain("__bt$hook.invoke");
+    });
+
+    it("supports index selection", () => {
+      const result = transformTestCode(
+        { methodName: "create", index: 1 },
+        `
+          export const first = {
+            create: async function firstCreate() {
+              return "first";
+            },
+          };
+          export const second = {
+            create: async function secondCreate() {
+              return "second";
+            },
+          };
+        `,
+      );
+
+      const wrapperCount = result.code.match(/return __bt\$hook\.invoke/g);
+      expect(wrapperCount).toHaveLength(1);
+      expect(result.code.indexOf("secondCreate")).toBeLessThan(
+        result.code.indexOf("return __bt$hook.invoke"),
+      );
+    });
+
+    it("injects one shared global hook lookup for multiple channels", () => {
+      const matcher = new InstrumentationMatcher([
+        {
+          ...testConfig({ functionName: "first" }),
+          channelName: "first",
+        },
+        {
+          ...testConfig({ functionName: "second" }),
+          channelName: "second",
+        },
+      ]);
+      const transformer = matcher.getTransformer(
+        "test-sdk",
+        "1.0.0",
+        "index.mjs",
+      );
+
+      expect(transformer).toBeDefined();
+      const result = transformer!.transform(
+        `
+          export function first() {
+            return "first";
+          }
+          export async function second() {
+            return "second";
+          }
+        `,
+        "esm",
+      );
+
+      expect(result.code.match(/const tr_ch_bt\$get_hook =/g)).toHaveLength(1);
+      expect(
+        result.code.match(
+          /braintrust\.global-instrumentation-hooks\.registry/g,
+        ),
+      ).toHaveLength(1);
+      expect(result.code).toContain("orchestrion:test-sdk:first");
+      expect(result.code).toContain("orchestrion:test-sdk:second");
+      expect(result.code.match(/return __bt\$hook\.invoke/g)).toHaveLength(2);
+      expect(result.code).not.toContain('"traceSync"');
+      expect(result.code).not.toContain('"tracePromise"');
+    });
+
+    it("generates source maps", () => {
+      const result = transformTestCode(
+        { functionName: "query" },
+        `
+          export function query(input) {
+            return input;
+          }
+        `,
+      );
+
+      expect(result.map).toBeDefined();
+      expect(JSON.parse(result.map!)).toMatchObject({
+        version: 3,
+        file: "test-sdk/index.mjs",
+      });
+    });
+
+    it("observes hooks registered after the transformed module loads", () => {
+      const result = transformTestCode(
+        { functionName: "query" },
+        `
+          function query(input) {
+            return input;
+          }
+          module.exports = { query };
+        `,
+        "cjs",
+      );
+      const loadedModule = {
+        exports: {} as { query: (input: string) => string },
+      };
+      Function(
+        "module",
+        "exports",
+        result.code,
+      )(loadedModule, loadedModule.exports);
+
+      expect(loadedModule.exports.query("before")).toBe("before");
+
+      const events: unknown[] = [];
+      const hook = newGlobalInvocationHook("orchestrion:test-sdk:test");
+      const remove = hook.intercept((target, receiver, args) => {
+        events.push(args);
+        return Reflect.apply(target, receiver, args);
+      });
+
+      expect(loadedModule.exports.query("after")).toBe("after");
+      expect(events).toHaveLength(1);
+      remove();
+    });
+
+    it("invokes generic interceptors with receiver, arguments, and version metadata", () => {
+      const result = transformTestCode(
+        { className: "Client", methodName: "query" },
+        `
+          class Client {
+            constructor(prefix) {
+              this.prefix = prefix;
+            }
+            query(input) {
+              return this.prefix + ":" + input;
+            }
+          }
+          module.exports = Client;
+        `,
+        "cjs",
+      );
+      const loadedModule = {
+        exports: undefined as unknown as new (prefix: string) => {
+          query(input: string): string;
+        },
+      };
+      Function(
+        "module",
+        "exports",
+        result.code,
+      )(loadedModule, loadedModule.exports);
+
+      const hook = newGlobalInvocationHook<{ moduleVersion: string }>(
+        "orchestrion:test-sdk:test",
+      );
+      const lifecycle: string[] = [];
+      const removeInterceptor = hook.intercept(
+        (target, _thisArg, args, additional: { moduleVersion: string }) => {
+          lifecycle.push(`intercept:${additional.moduleVersion}`);
+          return `${target.apply({ prefix: "patched" }, [
+            String(args[0]).toUpperCase(),
+          ])}!`;
+        },
+      );
+
+      const client = new loadedModule.exports("original");
+      expect(client.query("value")).toBe("patched:VALUE!");
+      expect(lifecycle).toEqual(["intercept:1.0.0"]);
+
+      removeInterceptor();
+    });
+
+    it("supports asynchronous invocation interceptors", async () => {
+      const result = transformTestCode(
+        { functionName: "query" },
+        `
+          async function query(input) {
+            await Promise.resolve();
+            return input;
+          }
+          module.exports = { query };
+        `,
+        "cjs",
+      );
+      const loadedModule = {
+        exports: {} as { query(input: string): Promise<string> },
+      };
+      Function(
+        "module",
+        "exports",
+        result.code,
+      )(loadedModule, loadedModule.exports);
+      const hook = newGlobalInvocationHook("orchestrion:test-sdk:test");
+      const removeInterceptor = hook.intercept(async (target, thisArg, args) =>
+        String(await target.apply(thisArg, [String(args[0]).toUpperCase()])),
+      );
+
+      await expect(loadedModule.exports.query("value")).resolves.toBe("VALUE");
+      removeInterceptor();
+    });
+
+    it("supports callback invocation interceptors", () => {
+      const result = transformTestCode(
+        { functionName: "query" },
+        `
+          function query(input, callback) {
+            callback(null, input);
+            return "called";
+          }
+          module.exports = { query };
+        `,
+        "cjs",
+      );
+      const loadedModule = {
+        exports: {} as {
+          query(
+            input: string,
+            callback: (error: unknown, value: string) => void,
+          ): string;
+        },
+      };
+      Function(
+        "module",
+        "exports",
+        result.code,
+      )(loadedModule, loadedModule.exports);
+      const hook = newGlobalInvocationHook("orchestrion:test-sdk:test");
+      const removeInterceptor = hook.intercept((target, thisArg, args) => {
+        const callback = args[1] as (error: unknown, value: string) => void;
+        return target.apply(thisArg, [String(args[0]).toUpperCase(), callback]);
+      });
+      const callback = vi.fn();
+
+      expect(loadedModule.exports.query("value", callback)).toBe("called");
+      expect(callback).toHaveBeenCalledWith(null, "VALUE");
+      removeInterceptor();
+    });
+  });
+
+  describe("esbuild", () => {
+    it.each([
+      ["browser", "browser", { browser: true }],
+      ["legacy-browser", "browser", { browser: true }],
+      ["edge", "neutral", { browser: true }],
+    ] as const)(
+      "should keep Mastra %s bundles free of Node-only patches",
+      async (runtime, platform, pluginOptions) => {
+        const { braintrustEsbuildPlugin } =
+          await import("../../src/auto-instrumentations/bundler/esbuild.js");
+
+        const outfile = path.join(
+          outputDir,
+          `esbuild-mastra-${runtime}-bundle.js`,
+        );
+
+        const result = await esbuild.build({
+          entryPoints: [mastraEntryPoint],
+          bundle: true,
+          write: true,
+          outfile,
+          format: "esm",
+          plugins: [braintrustEsbuildPlugin(pluginOptions)],
+          logLevel: "error",
+          absWorkingDir: mastraFixtureDir,
+          preserveSymlinks: true,
+          platform,
+        });
+
+        expect(result.errors).toHaveLength(0);
+        const output = fs.readFileSync(outfile, "utf-8");
+        expect(output).toContain("Mastra = class");
+        expect(output).not.toContain("node:module");
+        expect(output).not.toContain("__braintrustCreateRequire");
+      },
+    );
+  });
+
+  describe("esbuild, vite, and rollup", () => {
+    it.each([
+      ["esbuild", false],
+      ["esbuild", true],
+      ["vite", false],
+      ["vite", true],
+      ["rollup", false],
+      ["rollup", true],
+    ] as const)(
+      "should transform OpenAI SDK code with global hooks (%s, browser: %s)",
+      async (bundler, browser) => {
+        const outfile = path.join(
+          outputDir,
+          `${bundler}-bundle-${browser}.mjs`,
+        );
+
+        await bundleFixture(
+          bundler,
+          path.join(fixturesDir, "test-app.js"),
+          outfile,
+          { browser },
+        );
+
+        expectGlobalHookTransform(fs.readFileSync(outfile, "utf-8"));
+      },
+    );
+  });
+
+  describe("webpack", () => {
+    async function runWebpack(
+      config: object,
+    ): Promise<{ errors: string[]; output: string; outputPath: string }> {
+      const webpack = (await import("webpack")).default;
+      return new Promise((resolve, reject) => {
+        webpack(config as any, (err, stats) => {
+          if (err) return reject(err);
+          if (!stats) return reject(new Error("No stats returned"));
+
+          const info = stats.toJson({ source: true });
+          const errors = (info.errors ?? []).map((e: any) =>
+            typeof e === "string" ? e : e.message,
+          );
+
+          const outputPath = (config as any).output?.path ?? outputDir;
+          const filename = (config as any).output?.filename ?? "bundle.js";
+          const fullPath = path.join(outputPath, filename);
+          const output = fs.existsSync(fullPath)
+            ? fs.readFileSync(fullPath, "utf-8")
+            : "";
+
+          resolve({ errors, output, outputPath: fullPath });
+        });
+      });
+    }
+
+    it.each([false, true])(
+      "should transform OpenAI SDK code with global hooks (browser: %s)",
+      async (browser) => {
+        const { braintrustWebpackPlugin } =
+          await import("../../src/auto-instrumentations/bundler/webpack.js");
+
+        const { errors, output } = await runWebpack({
+          entry: path.join(fixturesDir, "test-app.js"),
+          output: {
+            path: outputDir,
+            filename: `webpack-bundle-${browser}.js`,
+            library: { type: "module" },
+          },
+          experiments: { outputModule: true },
+          externals: { "braintrust/auto": "module braintrust/auto" },
+          mode: "development",
+          resolve: { modules: [nodeModulesDir, "node_modules"] },
+          plugins: [braintrustWebpackPlugin({ browser })],
+        });
+
+        expect(errors).toHaveLength(0);
+        expectGlobalHookTransform(output);
+      },
+    );
+  });
+
+  describe("turbopack / webpack loader", () => {
+    const webpackLoaderPath = path.resolve(
+      __dirname,
+      "../../dist/loaders/webpack-loader.cjs",
+    );
+    it.each([
+      "",
+      path.join(fixturesDir, "test-app.js"),
+      path.join(nodeModulesDir, "openai", "index.mjs"),
+    ])(
+      "preserves input source maps when no transformation matches: %s",
+      (resourcePath) => {
+        const loader = createRequire(import.meta.url)(webpackLoaderPath);
+        const callback = vi.fn();
+        const code = "const value = 1;";
+        const sourceMap = {
+          version: 3,
+          sources: ["input.ts"],
+          mappings: "AAAA",
+        };
+
+        loader.call(
+          { async: () => callback, getOptions: () => ({}), resourcePath },
+          code,
+          sourceMap,
+        );
+
+        expect(callback).toHaveBeenCalledExactlyOnceWith(null, code, sourceMap);
+      },
+    );
+
+    it("discards stale input source maps when applying a source patch", () => {
+      const loader = createRequire(import.meta.url)(webpackLoaderPath);
+      const callback = vi.fn();
+      const code = "class APIPromise extends Promise {}";
+
+      loader.call(
+        {
+          async: () => callback,
+          getOptions: () => ({}),
+          resourcePath: path.join(
+            openAIPromisePackageDir,
+            "core",
+            "api-promise.mjs",
+          ),
+        },
+        code,
+        { version: 3, sources: ["input.ts"], mappings: "AAAA" },
+      );
+
+      expect(callback).toHaveBeenCalledTimes(1);
+      const [error, transformed, sourceMap] = callback.mock.calls[0];
+      expect(error).toBeNull();
+      expect(transformed).not.toBe(code);
+      expect(transformed).toContain(code);
+      expect(sourceMap).toBeUndefined();
+    });
+
+    async function runWebpackWithLoader(
+      config: object,
+    ): Promise<{ errors: string[]; output: string }> {
+      const webpack = (await import("webpack")).default;
+      return new Promise((resolve, reject) => {
+        webpack(config as any, (err, stats) => {
+          if (err) return reject(err);
+          if (!stats) return reject(new Error("No stats returned"));
+
+          const info = stats.toJson({ source: true });
+          const errors = (info.errors ?? []).map((e: any) =>
+            typeof e === "string" ? e : e.message,
+          );
+
+          const outputPath = (config as any).output?.path ?? outputDir;
+          const filename = (config as any).output?.filename ?? "bundle.js";
+          const fullPath = path.join(outputPath, filename);
+          const output = fs.existsSync(fullPath)
+            ? fs.readFileSync(fullPath, "utf-8")
+            : "";
+
+          resolve({ errors, output });
+        });
+      });
+    }
+
+    it.each([false, true])(
+      "should transform OpenAI SDK code with global hooks in loader-only mode (browser: %s)",
+      async (browser) => {
+        const { errors, output } = await runWebpackWithLoader({
+          entry: path.join(fixturesDir, "test-app.js"),
+          output: {
+            path: outputDir,
+            filename: `turbopack-bundle-${browser}.js`,
+            library: { type: "module" },
+          },
+          experiments: { outputModule: true },
+          externals: { "braintrust/auto": "module braintrust/auto" },
+          mode: "development",
+          resolve: { modules: [nodeModulesDir, "node_modules"] },
+          // No plugins — only the loader, mirroring turbopack's constraint
+          module: {
+            rules: [
+              { use: [{ loader: webpackLoaderPath, options: { browser } }] },
+            ],
+          },
+        });
+
+        expect(errors).toHaveLength(0);
+        expectGlobalHookTransform(output);
+      },
+    );
+
+    it.each(["openai", ""])(
+      "respects changed instrumentation opt-outs in loader-only mode (%s)",
+      async (disabled) => {
+        vi.stubEnv("BRAINTRUST_DISABLE_INSTRUMENTATION", disabled);
+        try {
+          const { errors, output } = await runWebpackWithLoader({
+            entry: path.join(fixturesDir, "test-app.js"),
+            output: {
+              path: outputDir,
+              filename: "turbopack-opt-out-bundle.js",
+              library: { type: "module" },
+            },
+            experiments: { outputModule: true },
+            externals: { "braintrust/auto": "module braintrust/auto" },
+            mode: "development",
+            resolve: { modules: [nodeModulesDir, "node_modules"] },
+            module: {
+              rules: [
+                {
+                  use: [
+                    {
+                      loader: webpackLoaderPath,
+                      options: { browser: false },
+                    },
+                  ],
+                },
+              ],
+            },
+          });
+
+          expect(errors).toHaveLength(0);
+          expect(
+            output.includes("orchestrion:openai:chat.completions.create"),
+          ).toBe(disabled !== "openai");
+        } finally {
+          vi.unstubAllEnvs();
+        }
+      },
+    );
+
+    it.each([
+      ["skip", "legacy browser", "web", { browser: true }, false],
+      ["skip", "browser", "web", { browser: true }, false],
+      ["apply", "node", "node", { browser: false }, true],
+    ] as const)(
+      "should %s special-case patches for %s turbopack loader targets",
+      async (_action, runtime, target, options, shouldPatch) => {
+        const { errors, output } = await runWebpackWithLoader({
+          entry: mastraEntryPoint,
+          output: {
+            path: outputDir,
+            filename: `turbopack-mastra-${runtime}-bundle.js`,
+            library: { type: "module" },
+          },
+          experiments: { outputModule: true },
+          mode: "development",
+          target,
+          externals: { "braintrust/auto": "module braintrust/auto" },
+          module: {
+            rules: [
+              {
+                use: [
+                  {
+                    loader: webpackLoaderPath,
+                    options,
+                  },
+                ],
+              },
+            ],
+          },
+        });
+
+        expect(errors).toHaveLength(0);
+        if (shouldPatch) {
+          expect(output).toContain("braintrust/auto");
+          expect(output).toContain("__braintrustObservabilityClass");
+          expect(output).toContain("@mastra/observability");
+        } else {
+          expect(output).not.toContain("braintrust/auto");
+          expect(output).not.toContain("__braintrustObservabilityClass");
+          expect(output).not.toContain("node:module");
+        }
+      },
+    );
+
+    it("should apply the OpenAI APIPromise patch in turbopack loader-only mode", async () => {
+      const { errors, output } = await runWebpackWithLoader({
+        entry: openAIPromiseEntryPoint,
+        output: {
+          path: outputDir,
+          filename: "turbopack-openai-api-promise-bundle.js",
+          library: { type: "module" },
+        },
+        experiments: { outputModule: true },
+        mode: "development",
+        target: "web",
+        externals: { "braintrust/auto": "module braintrust/auto" },
+        module: {
+          rules: [
+            {
+              use: [
+                {
+                  loader: webpackLoaderPath,
+                  options: { browser: true },
+                },
+              ],
+            },
+          ],
+        },
+      });
+
+      expect(errors).toHaveLength(0);
+      expect(output).toContain("__btPatchAPIPromise");
+      expect(output).toContain("braintrust/auto");
+      expect(output).toContain("__btParsePatched");
+    });
+  });
+});

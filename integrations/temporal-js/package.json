@@ -1,0 +1,85 @@
+{
+  "name": "@braintrust/temporal",
+  "version": "2.0.0",
+  "description": "SDK for integrating Braintrust with Temporal",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./workflow-interceptors": {
+      "types": "./dist/workflow-interceptors.d.ts",
+      "default": "./dist/workflow-interceptors.js"
+    }
+  },
+  "scripts": {
+    "build": "vp run compile",
+    "check:typings": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "watch": "vp pack --watch",
+    "clean": "rm -r dist/*",
+    "test": "vp test run",
+    "yalc:publish": "yalc publish"
+  },
+  "author": "Braintrust Data Inc.",
+  "license": "MIT",
+  "devDependencies": {
+    "@temporalio/activity": "^1.25.0",
+    "@temporalio/client": "^1.25.0",
+    "@temporalio/common": "^1.25.0",
+    "@temporalio/worker": "^1.25.0",
+    "@temporalio/workflow": "^1.25.0",
+    "@types/node": "^22.15.21",
+    "braintrust": "workspace:*",
+    "typescript": "5.5.4",
+    "vitest": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "@temporalio/activity": ">=1.11.0",
+    "@temporalio/client": ">=1.11.0",
+    "@temporalio/common": ">=1.11.0",
+    "@temporalio/worker": ">=1.11.0",
+    "@temporalio/workflow": ">=1.11.0",
+    "braintrust": "workspace:^4.3.0"
+  },
+  "peerDependenciesMeta": {
+    "braintrust": {
+      "optional": false
+    },
+    "@temporalio/activity": {
+      "optional": false
+    },
+    "@temporalio/client": {
+      "optional": false
+    },
+    "@temporalio/common": {
+      "optional": false
+    },
+    "@temporalio/worker": {
+      "optional": false
+    },
+    "@temporalio/workflow": {
+      "optional": false
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/braintrustdata/braintrust-sdk-javascript.git",
+    "directory": "integrations/temporal-js"
+  },
+  "homepage": "https://docs.braintrust.dev",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "provenance": true
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "sideEffects": false
+}

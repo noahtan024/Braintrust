@@ -1,0 +1,1613 @@
+{
+  "entries": [
+    {
+      "callIndex": 0,
+      "id": "b6f1eb0880666d5a",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:39.688Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 24,
+            "messages": [
+              {
+                "content": "Reply with exactly OK.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "temperature": 0
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "content": [
+              {
+                "text": "OK",
+                "type": "text"
+              }
+            ],
+            "id": "msg_011CdEr4kxhE9Hr945TGBWji",
+            "model": "claude-haiku-4-5-20251001",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "not_available",
+              "input_tokens": 12,
+              "output_tokens": 4,
+              "service_tier": "standard"
+            }
+          }
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:38Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:39Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:38Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:38Z",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a7ebfccdeb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "application/json",
+          "date": "Tue, 21 Jul 2026 07:57:39 GMT",
+          "request-id": "req_011CdEr4kg5qucZBsqQnxj1a",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-e0505d8bb8b5a6b22e375e8492d31241-c8e2c108697727e4-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 1,
+      "id": "3b11132aa5e2df56",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:41.704Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 24,
+            "messages": [
+              {
+                "content": "Bonjour mon ami!",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "system": [
+              {
+                "text": "translate to english",
+                "type": "text"
+              },
+              {
+                "text": "remove all punctuation",
+                "type": "text"
+              },
+              {
+                "text": "only the answer no other text",
+                "type": "text"
+              }
+            ],
+            "temperature": 0
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "content": [
+              {
+                "text": "Hello my friend",
+                "type": "text"
+              }
+            ],
+            "id": "msg_011CdEr4sKS41kpHzxqtiquq",
+            "model": "claude-haiku-4-5-20251001",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "not_available",
+              "input_tokens": 30,
+              "output_tokens": 6,
+              "service_tier": "standard"
+            }
+          }
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:41Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:41Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:40Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:41Z",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a7f32e7ceb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "application/json",
+          "date": "Tue, 21 Jul 2026 07:57:41 GMT",
+          "request-id": "req_011CdEr4qBhTBE93totnGogF",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-c33eae73fb08432732b93d59dd65b441-8ce95d8444758946-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 2,
+      "id": "b18f1286cc79e47b",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:42.447Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 24,
+            "messages": [
+              {
+                "content": "Reply with exactly WITH_RESPONSE.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "temperature": 0
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "content": [
+              {
+                "text": "WITH_RESPONSE",
+                "type": "text"
+              }
+            ],
+            "id": "msg_011CdEr4z7Tvu5skVMj5soAV",
+            "model": "claude-haiku-4-5-20251001",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "not_available",
+              "input_tokens": 15,
+              "output_tokens": 7,
+              "service_tier": "standard"
+            }
+          }
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:42Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:42Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:41Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:42Z",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a7ffb96ceb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "application/json",
+          "date": "Tue, 21 Jul 2026 07:57:42 GMT",
+          "request-id": "req_011CdEr4ynsDc7uEeRS9F5yq",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-242ffaf59dbee9bcbc1d2611704975c9-2cb18318117c6547-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 3,
+      "id": "167307a0de5e2ac9",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:44.690Z",
+      "request": {
+        "body": {
+          "contentType": "application/json",
+          "kind": "binary",
+          "path": "anthropic-v0-latest.cassette.blobs/cf50666a38f6ebd7b82bc9310246b919dfbf9e153f25cc18ca45dccabdffa702.bin",
+          "sha256": "cf50666a38f6ebd7b82bc9310246b919dfbf9e153f25cc18ca45dccabdffa702"
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "content": [
+              {
+                "text": "A majestic sailing ship battles through towering waves and lightning-filled storm clouds in this dramatic seascape.",
+                "type": "text"
+              }
+            ],
+            "id": "msg_011CdEr54ry4aem3Ljnte5sP",
+            "model": "claude-haiku-4-5-20251001",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "not_available",
+              "input_tokens": 1389,
+              "output_tokens": 27,
+              "service_tier": "standard"
+            }
+          }
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "9999000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:43Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:43Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:42Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11999000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:43Z",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a804995beb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "application/json",
+          "date": "Tue, 21 Jul 2026 07:57:43 GMT",
+          "request-id": "req_011CdEr534pcK2UdBcRZM4Ph",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-f639245b8c28780c4f2855dc79d06f8b-cdd1605ea3499328-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 4,
+      "id": "6bc646bf90f1d997",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:46.400Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 32,
+            "messages": [
+              {
+                "content": "Count from 1 to 3 and include the words one two three.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "stream": true,
+            "temperature": 0
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "response": {
+        "body": {
+          "chunks": [
+            "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_011CdEr5G1SYtpTkVd1HniUF\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":24,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":1,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"}}}",
+            "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}",
+            "event: ping\ndata: {\"type\":\"ping\"}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1 one\\n2 two\\n3 three\"}}",
+            "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}",
+            "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null},\"usage\":{\"input_tokens\":24,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":15}}",
+            "event: message_stop\ndata: {\"type\":\"message_stop\"}"
+          ],
+          "kind": "sse"
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:45Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:45Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:45Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:45Z",
+          "cache-control": "no-cache",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a8126eb0eb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "text/event-stream; charset=utf-8",
+          "date": "Tue, 21 Jul 2026 07:57:46 GMT",
+          "request-id": "req_011CdEr5CbofU43HhVHEWovZ",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-5df67d655d071f6e5bb2b93317feb5ed-af7009f476e61802-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 5,
+      "id": "46e4bc5ead775d31",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:47.856Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 32,
+            "messages": [
+              {
+                "content": "Count from 1 to 3 and include the words one two three.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "stream": true,
+            "temperature": 0
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "response": {
+        "body": {
+          "chunks": [
+            "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_011CdEr5N7YbYFihovDfMXJb\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":24,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":1,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"}}}",
+            "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}",
+            "event: ping\ndata: {\"type\":\"ping\"}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1 one\\n2 two\\n3 three\"}}",
+            "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}",
+            "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null},\"usage\":{\"input_tokens\":24,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":15}}",
+            "event: message_stop\ndata: {\"type\":\"message_stop\"}"
+          ],
+          "kind": "sse"
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:46Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:46Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:46Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:46Z",
+          "cache-control": "no-cache",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a81d1fb9eb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "text/event-stream; charset=utf-8",
+          "date": "Tue, 21 Jul 2026 07:57:47 GMT",
+          "request-id": "req_011CdEr5KyZJMxdkStM55kf7",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-82ede52a4102284079c6c9893a23a81c-dcd3771a121d873a-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 6,
+      "id": "02844880aac35dec",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:48.498Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 128,
+            "messages": [
+              {
+                "content": "Use the get_weather tool for Paris, France. Do not answer from memory.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "stream": true,
+            "temperature": 0,
+            "tool_choice": {
+              "disable_parallel_tool_use": true,
+              "name": "get_weather",
+              "type": "tool"
+            },
+            "tools": [
+              {
+                "description": "Get the current weather in a given location",
+                "input_schema": {
+                  "properties": {
+                    "location": {
+                      "description": "The city and state or city and country",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["location"],
+                  "type": "object"
+                },
+                "name": "get_weather"
+              }
+            ]
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "response": {
+        "body": {
+          "chunks": [
+            "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_011CdEr5SKJwJKhMEkQE5TgF\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":687,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":16,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"}}}",
+            "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\",\"id\":\"toolu_01PxxNABntZjiLiVkyFNibYe\",\"name\":\"get_weather\",\"input\":{},\"caller\":{\"type\":\"direct\"}}}",
+            "event: ping\ndata: {\"type\":\"ping\"}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"locati\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"on\\\": \"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\"Paris, Fran\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ce\\\"}\"}}",
+            "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}",
+            "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null,\"stop_details\":null},\"usage\":{\"input_tokens\":687,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":26}}",
+            "event: message_stop\ndata: {\"type\":\"message_stop\"}"
+          ],
+          "kind": "sse"
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:47Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:47Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:47Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:47Z",
+          "cache-control": "no-cache",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a8263ee8eb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "text/event-stream; charset=utf-8",
+          "date": "Tue, 21 Jul 2026 07:57:48 GMT",
+          "request-id": "req_011CdEr5S1wj7nYXBMniiwiJ",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-9f98b7353a3be719a6519da35860004b-8c9952fe0be29be9-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 7,
+      "id": "16b1015b27c539ab",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:49.335Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 128,
+            "messages": [
+              {
+                "content": "Use the get_weather tool for Paris, France. Do not answer from memory.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "temperature": 0,
+            "tools": [
+              {
+                "description": "Get the current weather in a given location",
+                "input_schema": {
+                  "properties": {
+                    "location": {
+                      "description": "The city and state or city and country",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["location"],
+                  "type": "object"
+                },
+                "name": "get_weather"
+              }
+            ]
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "content": [
+              {
+                "caller": {
+                  "type": "direct"
+                },
+                "id": "toolu_011vtQ1WkuaJDZPGurPsb4TF",
+                "input": {
+                  "location": "Paris, France"
+                },
+                "name": "get_weather",
+                "type": "tool_use"
+              }
+            ],
+            "id": "msg_011CdEr5VEBQ2QDr1s84ajNx",
+            "model": "claude-haiku-4-5-20251001",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "tool_use",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "not_available",
+              "input_tokens": 589,
+              "output_tokens": 56,
+              "service_tier": "standard"
+            }
+          }
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:49Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:49Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:48Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:49Z",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a82a3d56eb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "application/json",
+          "date": "Tue, 21 Jul 2026 07:57:49 GMT",
+          "request-id": "req_011CdEr5UndipNdHju8m8d8Y",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-3a6290892c91672385d0438ecf72cb16-68e9ecf0a9b841c7-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 8,
+      "id": "33f8d56ff386eaa9",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-12-09T16:51:21.710Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 256,
+            "messages": [
+              {
+                "content": "Use web_search to find one recent AI SDK release headline and return one short sentence.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-sonnet-5-5",
+            "thinking": {
+              "type": "between_tools"
+            },
+            "tools": [
+              {
+                "max_uses": 1,
+                "name": "web_search",
+                "type": "web_search_20250305"
+              }
+            ]
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "container": null,
+            "content": [
+              {
+                "text": "I'll search for a recent AI SDK release.",
+                "type": "text"
+              },
+              {
+                "caller": {
+                  "type": "direct"
+                },
+                "id": "srvtoolu_01Vdihuvkn85DkG59noH3ioj",
+                "input": {
+                  "query": "AI SDK release"
+                },
+                "name": "web_search",
+                "type": "server_tool_use"
+              },
+              {
+                "caller": {
+                  "type": "direct"
+                },
+                "content": [
+                  {
+                    "encrypted_content": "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",
+                    "page_age": "496 days ago",
+                    "title": "AI SDK 5 - Vercel",
+                    "type": "web_search_result",
+                    "url": "https://vercel.com/blog/ai-sdk-5"
+                  },
+                  {
+                    "encrypted_content": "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",
+                    "page_age": "78 days ago",
+                    "title": "AI SDK 7 is now available - Vercel",
+                    "type": "web_search_result",
+                    "url": "https://vercel.com/changelog/ai-sdk-7"
+                  },
+                  {
+                    "encrypted_content": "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",
+                    "page_age": "628 days ago",
+                    "title": "AI SDK 4.2 - Vercel",
+                    "type": "web_search_result",
+                    "url": "https://vercel.com/blog/ai-sdk-4-2"
+                  },
+                  {
+                    "encrypted_content": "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",
+                    "page_age": null,
+                    "title": "Xeokit",
+                    "type": "web_search_result",
+                    "url": "https://en.wikipedia.org/wiki/Xeokit"
+                  },
+                  {
+                    "encrypted_content": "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",
+                    "page_age": "5 days ago",
+                    "title": "AI SDK on X: \"AI SDK 7.1 is now available. New: harness adapters, bash and web fetch tools, typed decisions, batch processing, steering, streaming audio, code mode, tool search, async video, and more.\" / X",
+                    "type": "web_search_result",
+                    "url": "https://x.com/aisdk/status/2128583464454942855"
+                  },
+                  {
+                    "encrypted_content": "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",
+                    "page_age": "6 days ago",
+                    "title": "AI SDK 7.1 · DevFeed",
+                    "type": "web_search_result",
+                    "url": "https://devfeed.tech/articles/ai-sdk-7-1-169899"
+                  },
+                  {
+                    "encrypted_content": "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",
+                    "page_age": "4 days ago",
+                    "title": "AI SDK Batch Release: Model Auditing and Streaming Fixes Land Together - KongchangAI",
+                    "type": "web_search_result",
+                    "url": "https://kongchang.com/en/articles/ai-sdk-batch-release-model-auditing-and-streaming-fixes-land-together"
+                  },
+                  {
+                    "encrypted_content": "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",
+                    "page_age": "4 days ago",
+                    "title": "AI SDK Batch Release: Agent Observability and Multimodal Streaming Fixes Take Center Stage - KongchangAI",
+                    "type": "web_search_result",
+                    "url": "https://kongchang.com/en/articles/ai-sdk-batch-release-agent-observability-and-multimodal-streaming-fixes-take-center-stage"
+                  },
+                  {
+                    "encrypted_content": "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",
+                    "page_age": "5 days ago",
+                    "title": "AI SDK 7.1 Released: Adding a Critical Control Layer for Long-Running Agents - KongchangAI",
+                    "type": "web_search_result",
+                    "url": "https://kongchang.com/en/articles/ai-sdk-7-1-released-adding-a-critical-control-layer-for-long-running-agents"
+                  }
+                ],
+                "tool_use_id": "srvtoolu_01Vdihuvkn85DkG59noH3ioj",
+                "type": "web_search_tool_result"
+              },
+              {
+                "citations": [
+                  {
+                    "cited_text": "@aisdk AI SDK Vercel @aisdk **AI SDK 7.1 is now available**. New: harness adapters, bash and web fetch tools, typed decisions, batch processing, steer...",
+                    "encrypted_index": "EpEBCioIFhgCIiQyNzc5NjY2OC03MzUxLTQwYWMtYWNjNC0wMjRhZWU4OTk1YTUSDDeH9RS6CF/+KKrzNhoMV3atU/6OHDrE7G3AIjDjP2KXAMPL3qMnbTI7UIDN30FMdtDEJgxgblaZUqRDj2pUELmrmCUKniypXrAp3gsqFSsxzWoy4zRBb+uycH1uBsPs+iatJRgE",
+                    "title": "AI SDK on X: \"AI SDK 7.1 is now available. New: harness adapters, bash and web fetch tools, typed decisions, batch processing, steering, streaming audio, code mode, tool search, async video, and more.\" / X",
+                    "type": "web_search_result_location",
+                    "url": "https://x.com/aisdk/status/2128583464454942855"
+                  }
+                ],
+                "text": "AI SDK 7.1 is now available, adding harness adapters, bash and web fetch tools, typed decisions, batch processing, steering, streaming audio, and more.",
+                "type": "text"
+              }
+            ],
+            "diagnostics": null,
+            "id": "msg_011ChrVpEQxehbigxS5RfrzW",
+            "model": "claude-sonnet-5-5",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "global",
+              "input_tokens": 13761,
+              "output_tokens": 148,
+              "output_tokens_details": {
+                "thinking_tokens": 0
+              },
+              "server_tool_use": {
+                "web_fetch_requests": 0,
+                "web_search_requests": 1
+              },
+              "service_tier": "standard",
+              "speed": "standard"
+            }
+          }
+        },
+        "headers": {
+          "accept-encoding": "gzip, identity",
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "9989000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-12-09T16:51:21Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-12-09T16:51:21Z",
+          "anthropic-ratelimit-requests-limit": "45000",
+          "anthropic-ratelimit-requests-remaining": "44999",
+          "anthropic-ratelimit-requests-reset": "2026-12-09T16:51:19Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "11989000",
+          "anthropic-ratelimit-tokens-reset": "2026-12-09T16:51:21Z",
+          "anthropic-workspace-id": "wrkspc_01J8hau4yJ2SKvtbeP9drm9A",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a675838c2c503fda-AMS",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "application/json",
+          "date": "Wed, 09 Dec 2026 16:51:21 GMT",
+          "request-id": "req_011ChrVpEEJWAKQpStySXPCz",
+          "server": "cloudflare",
+          "server-timing": "x-originResponse;dur=2508",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-e09c9f3fa5ddc7b6b224f2ec946a7bc2-f906bfcc746ecb08-01",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200
+      }
+    },
+    {
+      "callIndex": 9,
+      "id": "06582aee8a0a8a0b",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-12-09T16:51:24.493Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 2048,
+            "messages": [
+              {
+                "content": "What is the remainder when 37^123 is divided by 101? Verify your calculation and reply with the number only.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-sonnet-5-5",
+            "stream": true,
+            "thinking": {
+              "display": "summarized",
+              "type": "adaptive"
+            }
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages"
+      },
+      "response": {
+        "body": {
+          "chunks": [
+            "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"model\":\"claude-sonnet-5-5\",\"id\":\"msg_011ChrVpRhsFWtb8s3N4LKSJ\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"container\":null,\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":42,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":4,\"service_tier\":\"standard\",\"inference_geo\":\"global\",\"speed\":\"standard\"},\"diagnostics\":null}}",
+            "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"\"}}",
+            "event: ping\ndata: {\"type\":\"ping\"}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"I'm re\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ducing the\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" exponent m\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"od 100\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to get\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 23, then comput\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ing 37^23 mod\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 101 by building up powers\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" of 37\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" through rep\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"eated squaring. I\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'ve got 37^16\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" \"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"≡ 19, and I\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"'m comb\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ining \"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"19 with\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 5, 56, and\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 37 as\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" the p\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ieces for\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 37\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"^23,\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" star\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ting with 19\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"·5 = 95.\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\\n\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"I'm mult\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"iplying 95 by \"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"56 and\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" reducing m\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"od 101 to get 68\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\", then multiplying by\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" 37 and reducing again\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" to get 92. As\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" a check, I'm comput\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ing 37^4\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" mod 101 step\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" by step and it\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" comes out to 5, which\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" matches.\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\\n\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"CAQSoQgKEAgUGAI4AUIIdGhpbmtpbmcSDGZtMc8r7z7ApM1SqhoMq98zkgqFPJxibd6fIjDnkR1FSEuFNldEp4SQfTkh6tnCDbkzStWrqorIYRaLVPUGUN0yIqovCcfB6NSbCUsqvgcOcy0WXV9juSh8RebetWftw3IhiVYBhJgmXVJifmbhHXS0G9NTBeBcNT7+Lx+o4aBVxqaA4bYuzVhxVD4Sxd3SdadWqlJfeZ6NpcQ9ys2+dvmaP3DsgfNwDB9w3vXn+s4JpE4ZhPOoNMw+n4zfD4RF75iGAL4G5eO4HX1momjIyfmlVZZnMO18Lkm8QaFjCcOQcWbb3fNCbFeS+vmoW5Ccql2tcTiPIl22jLKIbbsR1E5NmRPHyYpoguE1/BwiMrxh4EcBLQxs10RG0KRbbc2QXqAGjQknUS2EANBg8HeDSqrmEVmNi5/NpGAWJXNGHCGmWX1S3TaWFvQEyJPZqxrSoalkcIq3YXGXlZHFkO3/8F6FPBGMTt/uCkrND0Y48kHPv7tL1MWxAnRB5FNgY21t07XKBtXb+l8dVZGru5hjvttFCVDcOsJrN8EDT6pWeIQjYsHWM3l27SubATARsaCgh3/kH1bdZaI9qD21/fIcnYg1wLS6d1go+A4QkGu3tILchS5B353cEqD579gDQWx7Zin63QubSwMFsPcfZWzVkoAF81B9c7Fop3PJjbXyD+zEhRv5Kbq8ON92EYovAQQrOV2aeiuZ8uJyHFjWSxeOoXw95GVLrLF6WA7lEkK9sJv1An1eDYXhZv9AiEOJaWjApEDqrikqa5C4GoqU8uvyr+/FsX9LUpzNYJv+Pa27mlE62XVufV1w6oEHawTJodsV3yGi6XYFa+UzpjLWYA23YoRQ7NdxufhU5/kmdxC2ZGQiEsFrLfzj4hijN9PFJdMtHu7oKdvHOJvXJggXj49wbWdwlyyGcfkvcZVbxenjtG5i0xgMYNugkrpnjY765UHHSKuIUdPttd9t7JojFB6mUP+CZ6SNJneUtZVMK8lgSVipLlnPXB0enxx43LUbzjbQulXAPs4g/OF9V8W6SAYfLs6Dr1txLSOp6awOo/+4AhWC8B6pe44GE5QHUwom7pYvvVOyCfttDMICFzuQH3prC4wMisxYVor1zEXGLckyFR5j6fkc5aaPX4tuKImP/F7j3XqbqsIVhm6sxYfo7ZJ61Gk1XzPyokGWseDBuRhxB/qhKhpDRUVR/gh+ZsDtvmMxp/YKtLB4K0e4xSLWr1fCqXYCa/5KBqPSX3I2W+V+FbE973wp4ld+lqBX5e7wz69SwQ0Q9TqCcmplF3lXqUv7I6va2gkXUYyyV0a9z7dtbU1AT925mDyc2Yq8AHqGE0nTZNVKY5ZfPPWPzWsQHMGC1Ut91o21e4YiQwPr48qjGAE=\"}}",
+            "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}",
+            "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"**\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"text_delta\",\"text\":\"92**\"}}",
+            "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":1}",
+            "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null,\"container\":null},\"usage\":{\"input_tokens\":42,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":259,\"output_tokens_details\":{\"thinking_tokens\":254}}}",
+            "event: message_stop\ndata: {\"type\":\"message_stop\"}"
+          ],
+          "kind": "sse"
+        },
+        "headers": {
+          "accept-encoding": "gzip, identity",
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-12-09T16:51:21Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-12-09T16:51:21Z",
+          "anthropic-ratelimit-requests-limit": "45000",
+          "anthropic-ratelimit-requests-remaining": "44999",
+          "anthropic-ratelimit-requests-reset": "2026-12-09T16:51:21Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-12-09T16:51:21Z",
+          "anthropic-workspace-id": "wrkspc_01J8hau4yJ2SKvtbeP9drm9A",
+          "cache-control": "no-cache",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a675839ccf703fda-AMS",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "text/event-stream; charset=utf-8",
+          "date": "Wed, 09 Dec 2026 16:51:22 GMT",
+          "request-id": "req_011ChrVpRaRrsA7kMNPX4k6d",
+          "server": "cloudflare",
+          "server-timing": "x-originResponse;dur=78",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-8a5118f2bc420061d0e040f951db5dd2-c3538984d52a6433-01",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200
+      }
+    },
+    {
+      "callIndex": 10,
+      "id": "394a2fce77863ede",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:57.581Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 24,
+            "messages": [
+              {
+                "content": "Reply with exactly BETA.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "temperature": 0
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages?beta=true"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "content": [
+              {
+                "text": "BETA",
+                "type": "text"
+              }
+            ],
+            "id": "msg_011CdEr65CLaS7CLi9yNXkkf",
+            "model": "claude-haiku-4-5-20251001",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "not_available",
+              "input_tokens": 13,
+              "output_tokens": 5,
+              "service_tier": "standard"
+            }
+          }
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:57Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:57Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:55Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:57Z",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a8551e72eb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "application/json",
+          "date": "Tue, 21 Jul 2026 07:57:57 GMT",
+          "request-id": "req_011CdEr5zb23WwBYKJ6zqtJy",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-952f9df2917e6c499a5ff55f9337559d-4b5f16c89ab2dbcc-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 11,
+      "id": "e2ee356a51ac094c",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:58.548Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 32,
+            "messages": [
+              {
+                "content": "Count from 1 to 3 and include the words one two three.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "stream": true,
+            "temperature": 0
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages?beta=true"
+      },
+      "response": {
+        "body": {
+          "chunks": [
+            "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_011CdEr6AutCcNRBBkduf5JT\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":24,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":1,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"}}}",
+            "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}",
+            "event: ping\ndata: {\"type\":\"ping\"}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1 one\\n2 two\\n3 three\"}}",
+            "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}",
+            "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null},\"usage\":{\"input_tokens\":24,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":15}}",
+            "event: message_stop\ndata: {\"type\":\"message_stop\"}"
+          ],
+          "kind": "sse"
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:57Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:57Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:57Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:57Z",
+          "cache-control": "no-cache",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a862fd71eb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "text/event-stream; charset=utf-8",
+          "date": "Tue, 21 Jul 2026 07:57:58 GMT",
+          "request-id": "req_011CdEr6AX4oyGEGmaaGTNDm",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-67cf207349091df970aac79f7df0df41-2121e9a34bf5c0c7-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 12,
+      "id": "8a4085bca3662864",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:57:59.387Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 32,
+            "messages": [
+              {
+                "content": "Count from 1 to 3 and include the words one two three.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "stream": true,
+            "temperature": 0
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages?beta=true"
+      },
+      "response": {
+        "body": {
+          "chunks": [
+            "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_011CdEr6E8c64NXGj777Ruca\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":24,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":1,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"}}}",
+            "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}",
+            "event: ping\ndata: {\"type\":\"ping\"}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"1 one\\n2 two\\n3 three\"}}",
+            "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}",
+            "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null,\"stop_details\":null},\"usage\":{\"input_tokens\":24,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":15}}",
+            "event: message_stop\ndata: {\"type\":\"message_stop\"}"
+          ],
+          "kind": "sse"
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:58Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:58Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:58Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:58Z",
+          "cache-control": "no-cache",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a8690f9eeb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "text/event-stream; charset=utf-8",
+          "date": "Tue, 21 Jul 2026 07:57:59 GMT",
+          "request-id": "req_011CdEr6Dj3w1Poy2jLbwHZk",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-42c3e1f994594dbba1ad92dab41f6367-fb2279430f7abdd8-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 13,
+      "id": "cd237cd864919f44",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:58:00.116Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 128,
+            "messages": [
+              {
+                "content": "Use the get_weather tool for Paris, France. Do not answer from memory.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "stream": true,
+            "temperature": 0,
+            "tool_choice": {
+              "disable_parallel_tool_use": true,
+              "name": "get_weather",
+              "type": "tool"
+            },
+            "tools": [
+              {
+                "description": "Get the current weather in a given location",
+                "input_schema": {
+                  "properties": {
+                    "location": {
+                      "description": "The city and state or city and country",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["location"],
+                  "type": "object"
+                },
+                "name": "get_weather"
+              }
+            ]
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages?beta=true"
+      },
+      "response": {
+        "body": {
+          "chunks": [
+            "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"model\":\"claude-haiku-4-5-20251001\",\"id\":\"msg_011CdEr6HnNcd1gafHtGBnVY\",\"type\":\"message\",\"role\":\"assistant\",\"content\":[],\"stop_reason\":null,\"stop_sequence\":null,\"stop_details\":null,\"usage\":{\"input_tokens\":687,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":0},\"output_tokens\":16,\"service_tier\":\"standard\",\"inference_geo\":\"not_available\"}}}",
+            "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\",\"id\":\"toolu_01Lo4uZtRtXAUTr99x6eAG5F\",\"name\":\"get_weather\",\"input\":{},\"caller\":{\"type\":\"direct\"}}}",
+            "event: ping\ndata: {\"type\":\"ping\"}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"loca\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"tion\\\": \\\"\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"Pari\"}}",
+            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"s, France\\\"}\"}}",
+            "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}",
+            "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null,\"stop_details\":null},\"usage\":{\"input_tokens\":687,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":26}}",
+            "event: message_stop\ndata: {\"type\":\"message_stop\"}"
+          ],
+          "kind": "sse"
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:57:59Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:57:59Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:57:59Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:57:59Z",
+          "cache-control": "no-cache",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a86e4875eb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "text/event-stream; charset=utf-8",
+          "date": "Tue, 21 Jul 2026 07:58:00 GMT",
+          "request-id": "req_011CdEr6HK6WCvZ1acCngJ8M",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-e7e008ca2c1a2d072b098b3e8b80c31f-1f1dcb7c6f19d93b-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 14,
+      "id": "2da8cccdc27fbb37",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:58:00.942Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 128,
+            "messages": [
+              {
+                "content": "Use the get_weather tool exactly once for Paris, France. After you receive the tool result, reply with exactly that tool result text and do not call any tools again.",
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "stream": false,
+            "temperature": 0,
+            "tools": [
+              {
+                "description": "Get the current weather in a given location",
+                "input_schema": {
+                  "properties": {
+                    "location": {
+                      "description": "The city and state or city and country",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["location"],
+                  "type": "object"
+                },
+                "name": "get_weather"
+              }
+            ]
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages?beta=true"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "content": [
+              {
+                "caller": {
+                  "type": "direct"
+                },
+                "id": "toolu_018BdrVwHzfyGw4bMcVaU7Ht",
+                "input": {
+                  "location": "Paris, France"
+                },
+                "name": "get_weather",
+                "type": "tool_use"
+              }
+            ],
+            "id": "msg_011CdEr6M7YeCgSCkdL6uwZH",
+            "model": "claude-haiku-4-5-20251001",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "tool_use",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "not_available",
+              "input_tokens": 607,
+              "output_tokens": 56,
+              "service_tier": "standard"
+            }
+          }
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:58:00Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:58:00Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:58:00Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:58:00Z",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a872df83eb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "application/json",
+          "date": "Tue, 21 Jul 2026 07:58:00 GMT",
+          "request-id": "req_011CdEr6LjUpSRYGx4u6FVKs",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-ea9a41d7b0280f304ae266a92f85fcc5-d43f855e549861ef-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    },
+    {
+      "callIndex": 15,
+      "id": "1428fafe9ea5bca5",
+      "matchKey": "POST api.anthropic.com/v1/messages",
+      "recordedAt": "2026-07-21T07:58:02.252Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "max_tokens": 128,
+            "messages": [
+              {
+                "content": "Use the get_weather tool exactly once for Paris, France. After you receive the tool result, reply with exactly that tool result text and do not call any tools again.",
+                "role": "user"
+              },
+              {
+                "content": [
+                  {
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "id": "toolu_018BdrVwHzfyGw4bMcVaU7Ht",
+                    "input": {
+                      "location": "Paris, France"
+                    },
+                    "name": "get_weather",
+                    "type": "tool_use"
+                  }
+                ],
+                "role": "assistant"
+              },
+              {
+                "content": [
+                  {
+                    "content": "The weather in Paris, France is 18C and sunny.",
+                    "tool_use_id": "toolu_018BdrVwHzfyGw4bMcVaU7Ht",
+                    "type": "tool_result"
+                  }
+                ],
+                "role": "user"
+              }
+            ],
+            "model": "claude-haiku-4-5",
+            "stream": false,
+            "temperature": 0,
+            "tools": [
+              {
+                "description": "Get the current weather in a given location",
+                "input_schema": {
+                  "properties": {
+                    "location": {
+                      "description": "The city and state or city and country",
+                      "type": "string"
+                    }
+                  },
+                  "required": ["location"],
+                  "type": "object"
+                },
+                "name": "get_weather"
+              }
+            ]
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages?beta=true"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "content": [
+              {
+                "text": "The weather in Paris, France is 18C and sunny.",
+                "type": "text"
+              }
+            ],
+            "id": "msg_011CdEr6RAddF9g6f1zd6Pfb",
+            "model": "claude-haiku-4-5-20251001",
+            "role": "assistant",
+            "stop_details": null,
+            "stop_reason": "end_turn",
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 0,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "cache_creation_input_tokens": 0,
+              "cache_read_input_tokens": 0,
+              "inference_geo": "not_available",
+              "input_tokens": 687,
+              "output_tokens": 16,
+              "service_tier": "standard"
+            }
+          }
+        },
+        "headers": {
+          "anthropic-organization-id": "27796668-7351-40ac-acc4-024aee8995a5",
+          "anthropic-ratelimit-input-tokens-limit": "10000000",
+          "anthropic-ratelimit-input-tokens-remaining": "10000000",
+          "anthropic-ratelimit-input-tokens-reset": "2026-07-21T07:58:02Z",
+          "anthropic-ratelimit-output-tokens-limit": "2000000",
+          "anthropic-ratelimit-output-tokens-remaining": "2000000",
+          "anthropic-ratelimit-output-tokens-reset": "2026-07-21T07:58:02Z",
+          "anthropic-ratelimit-requests-limit": "20000",
+          "anthropic-ratelimit-requests-remaining": "19999",
+          "anthropic-ratelimit-requests-reset": "2026-07-21T07:58:01Z",
+          "anthropic-ratelimit-tokens-limit": "12000000",
+          "anthropic-ratelimit-tokens-remaining": "12000000",
+          "anthropic-ratelimit-tokens-reset": "2026-07-21T07:58:02Z",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a1e8a877f851eb77-IAD",
+          "connection": "keep-alive",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+          "content-type": "application/json",
+          "date": "Tue, 21 Jul 2026 07:58:02 GMT",
+          "request-id": "req_011CdEr6Pxx4XkrwcZ7gcMkU",
+          "server": "cloudflare",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "traceresponse": "00-6c07e9806a3f1d2668f05b117fbc8e26-e603681a76d1e4a6-01",
+          "transfer-encoding": "chunked",
+          "vary": "Accept-Encoding",
+          "x-robots-tag": "none"
+        },
+        "status": 200,
+        "statusText": "OK"
+      }
+    }
+  ],
+  "meta": {
+    "createdAt": "2026-07-06T14:00:56.871Z"
+  }
+}

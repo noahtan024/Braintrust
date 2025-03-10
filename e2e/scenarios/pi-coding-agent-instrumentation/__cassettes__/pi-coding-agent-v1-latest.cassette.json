@@ -1,0 +1,271 @@
+{
+  "entries": [
+    {
+      "callIndex": 0,
+      "id": "732705731b290aa3",
+      "matchKey": "POST api.openai.com/v1/responses",
+      "recordedAt": "2026-10-27T00:29:58.839Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "include": ["reasoning.encrypted_content"],
+            "input": [
+              {
+                "content": "You are a coding assistant. Use tools when requested.\n\n<cwd>\n/Users/abhijeetprasad/.superset/worktrees/braintrust-sdk-javascript/compare-instrumentation-pi-d012543b/e2e/.bt-tmp/run-Y5pgi3/scenarios/pi-coding-agent-instrumentation\n</cwd>",
+                "role": "developer"
+              },
+              {
+                "content": [
+                  {
+                    "text": "Use the bash tool to run `printf pi_tool_ok` exactly once, then reply with exactly PI_CODING_AGENT_OK and include the command output.",
+                    "type": "input_text"
+                  }
+                ],
+                "role": "user"
+              }
+            ],
+            "max_output_tokens": 128000,
+            "model": "gpt-5-nano",
+            "prompt_cache_key": "[REDACTED]",
+            "reasoning": {
+              "effort": "minimal",
+              "summary": "auto"
+            },
+            "store": false,
+            "stream": true,
+            "tools": [
+              {
+                "description": "Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.",
+                "name": "bash",
+                "parameters": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "command": {
+                      "description": "Shell command to execute",
+                      "type": "string"
+                    },
+                    "timeout": {
+                      "anyOf": [
+                        {
+                          "description": "Timeout in seconds (optional, no default timeout)",
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": ["command", "timeout"],
+                  "type": "object"
+                },
+                "strict": true,
+                "type": "function"
+              }
+            ]
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses"
+      },
+      "response": {
+        "body": {
+          "chunks": [
+            "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_05ec8b9b7b48b396016adff08600c487d198fd989c208153d7\",\"object\":\"response\",\"created_at\":1793060998,\"status\":\"in_progress\",\"access_programs\":null,\"background\":false,\"completed_at\":null,\"error\":null,\"frequency_penalty\":0,\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":128000,\"max_tool_calls\":null,\"model\":\"gpt-5-nano-2025-08-07\",\"moderation\":null,\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0,\"previous_response_id\":null,\"prompt_cache_key\":\"01a17ac3-8a7d-75fe-8745-2b1913a10dce\",\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"context\":\"current_turn\",\"effort\":\"minimal\",\"mode\":\"standard\",\"summary\":\"detailed\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"store\":false,\"temperature\":1,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tool_usage\":{\"image_gen\":{\"input_tokens\":0,\"input_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"output_tokens\":0,\"output_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"total_tokens\":0},\"web_search\":{\"num_requests\":0}},\"tools\":[{\"type\":\"function\",\"description\":\"Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.\",\"name\":\"bash\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"required\":[\"command\",\"timeout\"],\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"Shell command to execute\"},\"timeout\":{\"anyOf\":[{\"type\":\"number\",\"description\":\"Timeout in seconds (optional, no default timeout)\"},{\"type\":\"null\"}]}},\"additionalProperties\":false},\"strict\":true}],\"top_logprobs\":0,\"top_p\":1,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"metadata\":{}},\"sequence_number\":0}",
+            "event: response.in_progress\ndata: {\"type\":\"response.in_progress\",\"response\":{\"id\":\"resp_05ec8b9b7b48b396016adff08600c487d198fd989c208153d7\",\"object\":\"response\",\"created_at\":1793060998,\"status\":\"in_progress\",\"access_programs\":null,\"background\":false,\"completed_at\":null,\"error\":null,\"frequency_penalty\":0,\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":128000,\"max_tool_calls\":null,\"model\":\"gpt-5-nano-2025-08-07\",\"moderation\":null,\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0,\"previous_response_id\":null,\"prompt_cache_key\":\"01a17ac3-8a7d-75fe-8745-2b1913a10dce\",\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"context\":\"current_turn\",\"effort\":\"minimal\",\"mode\":\"standard\",\"summary\":\"detailed\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"store\":false,\"temperature\":1,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tool_usage\":{\"image_gen\":{\"input_tokens\":0,\"input_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"output_tokens\":0,\"output_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"total_tokens\":0},\"web_search\":{\"num_requests\":0}},\"tools\":[{\"type\":\"function\",\"description\":\"Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.\",\"name\":\"bash\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"required\":[\"command\",\"timeout\"],\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"Shell command to execute\"},\"timeout\":{\"anyOf\":[{\"type\":\"number\",\"description\":\"Timeout in seconds (optional, no default timeout)\"},{\"type\":\"null\"}]}},\"additionalProperties\":false},\"strict\":true}],\"top_logprobs\":0,\"top_p\":1,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"metadata\":{}},\"sequence_number\":1}",
+            "event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"item\":{\"id\":\"rs_05ec8b9b7b48b396016adff0868d8887d1b9d77672e79da5c1\",\"type\":\"reasoning\",\"content\":[],\"encrypted_content\":\"gAAAAABq3_CGWNAjCDsCGS7pPm2oYnAaoJ6rfTwQAP6UXMfvF6_MDVzEiMb8Z2E20CmveDqGLh3o1UCko2kg6h_VOTvQbvQBbBFlATSLApP9oLAOl3gFE9rVNupCPFvQg8KEf0GH0_H1N1InaI2W-6Q-1jLTVk-4b3s7-uRf3KM4UVguURI-FZvbCLkdAzDH8Dn-mt6Yx6BHCHgrbYXCQSg9PYmUB9IHyTVEmvhM-Y9YBy0JhR59gVur9qFm0KqEdxQcDsXCPp8QVCa8SqDN9IjbfnkWwjxV_oE-ZfAf_wQ3C9i0J0WbUfkRXip674HAs3p4dwHHZOuZkxyfqvmYvBiKCcHqZVWDT-kbr4plKXPd0O97S7MlHM4P3o4mhq9NwMFyCqmqCIPMgAh3gTQD-YCR2WrPamqzv-sUEmIP-tq6v251x8R6QGJ_eZ6lzoM_fPmTEPOaUYXvejYdTARcliodX6YQetf2WetmJKdfz2V3S0Gi_izn24R-KP7cRU_ir4lYym5DEbW7UU1jHMc761Uj7yrFEK8dlyhx9OpPnUz9din3AE_JPXbutPbLu-3v5_3rusmg1VwbbPzGljiXa64Bee2FRjFF1-yszd1bpnehjYSeVPpMq2baXo8DUmpMETD6SfVDs5AiQphn1M8vqjj4PMDmHNBxXG3qoHR57T9n2FJ-yE6KfzwNG-zntFeYm_lDx-PcchSB1Mwc5js7pvJijYP3esQ4zJYm0iYXWe66kw3wIULlI6IL55YCewIE6NEerRaHzBgupCK9SvM7PToyfaHrjORJZpyx0Od9iL8xjg4C3sO8CaTL0I65FoOe-GJ2-QIiXwZee2O4HD7Tbwg4YlQS11uEp40q4iz1DuWYXPkfFUtX8igmarbfpTZr8b1Q9n1plL7raWOT2Z2ycvv69nAUVtx2L84uaxyrqH5WAr1Rc1xosBiPxomur8HGcZBcc2mWQxUIVohYnAnErqNkUkaDgjdQE3a805Cmfc1d4p1Ry0orSJYdIUTyG-qLvLbSvzyuQwfoZdr9Ka8Kj6Ihhpx1OYJ9Cn24sNLBWKfeRAENCHPFFHWHzY7G2wh-OfpFpInsebUap7TO8v9_VA-WTarQlWGAZ9BtTo80Ed78ghlYegY7MF0_Bf85MyM55SLJxMwjmZuWpuA9E4O5fJekZv0uwuYmXagT6h8yYLKbgy4T6_C_o9rlH2c992O8HcENG55UhoXT\",\"summary\":[]},\"output_index\":0,\"sequence_number\":2}",
+            "event: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"item\":{\"id\":\"rs_05ec8b9b7b48b396016adff0868d8887d1b9d77672e79da5c1\",\"type\":\"reasoning\",\"content\":[],\"encrypted_content\":\"gAAAAABq3_CGVNZcVNnLAs9Cqq_HSY78Bu6iPqw5A2pSzRVzQEIEAZ4c0Ge0C8E0JGlut07m4-lhWPTtWwlvhDQi-3av7Y17vAo-w2T3F_I54uSeAhNuU1FQF5iwh47aoWS1CdM8OGWexFk_axmW1CDmfO7-hwAahyOKbmOejFH556uFRI7TEbatYXPvruLvBHujifYWPi2XH1WI9N1K3r5Kpn9gmIqtrPOSDuMOj5PDma2_7vk7wPSSd1OiKmXc7rJUXngM8lQW49I-8lLrQGu8BbRr7X36vZajMnjZxjEYbnhRcvsh270pmp1lUJczQbpNq62kzEoL0j1e-e_S5lFl_ahPgGCOzfapFMCaeOdd5odRxq41VPKajN_qYK8fC9KdBmUaOsiXMq-rVwVaGq5OV8Sy7RAOrpdoatYoqUxjuMHeJ0OcTCN1x4eHmS1-ZpoAibIBlgpRgF_dxYZS24I2PZwVmee6HrutZlVc9hQ03wmkut4nNK3KIWjXyH1GH8S3sFYORz1xUTIj4KJ43MCSI5lPO_mzk5fGcOkfOd0RGVpot0_aAzxeU2AnV3k6TJtSvQ1aKRTDrAPFHt2Se1oxYaeYFzBycMR6lQ5H8MJsogJ126gyUSOkBT-vkN2mdUgt7L4LxrGfU4uKdTrsjoaDH4OKXKHjoNkOr_xU9LLor92fdtOQwYM0BL0Nkh1KQs2x_oqc7FGtlcekZuIxIvZxyjUVpg6aagaLi7d1Qrs9xCosqeCxJH8zDyBwbEvIJtT0C03DrVQUQUpbBciqeU72Gn6q3WtpnpPOTN9Hb_24t1V1YTCysPwVeS5WWCFrw7raezC1mTsqILOYAT31ADGMT5BD-sSU6x3YCcYys3J-xnVAHxT4vMiUWA_JoUnLLxubbmuVYGs3fqNLjNXXTpFpfCcXGaJJu4xWwTTt0VjuSxxTvxJdJmcZfFubqIaOPAQ9qURa1Lv48Q95pNarfMAaW1Vt_sak6kxNmdhM_R9TTJbZEZwZIhVdFUHXNUAPDoGHXnwlZoc4mYfqbiDY-uj2f9df987Tj3aA8NaHUU97LHrBZegrdmRu_B64LpsdGNKpOEHaqc7Mj_-D_9N2NocJcrUeX3zD4bXW0G77N0UCHOY8kI4UACz_vwBdj8dDABJOYwyTYBfYFuKfqsrwWp33figllKFMnOcizVjKPqe0Fo7eoDEVHotFwCjLuZ7geNZrhZUmKuxOT3RLnKC_7KC3IvZunigfBKT0UGtprEoAjxxyF5zOlbPhObiIyJf4DEnoODZnaqsLZs9hMfggBTgln1VA4B7sZIFfX7Qa_lkbkDTz2okxzmE_pJNOqxd7mpupah7f16dsXrYhQlM959WIQhWq8pLRB6rmmNp9blZzaL0CONPykwMyThhW0XQr6S5rmvje4QqExwv2k1VQzLPmpXeuWSNZJEglGsQ-tkOFu78m-4lxGib96rFHimQod9nzmM-SNJa22Md9_XSDMdpHs_0oUhxqIvJ-yQ48v6Oqf9yM0elOzjM4cBhVSk5-oZJXZqmIHqlstLvCupQDbt6lVqaLQylJQ1-e0asytZN7LztOQj-Vm9MxQYbmGi8gPvuIA-TB5_ipOImEPCzPj5L_TB9dLLekDfpsFfxB6eflSIojA4rns1k=\",\"summary\":[]},\"output_index\":0,\"sequence_number\":3}",
+            "event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"item\":{\"id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"type\":\"function_call\",\"status\":\"in_progress\",\"arguments\":\"\",\"call_id\":\"call_BxOAz9IH3YDU7L4rTQ1vwlT0\",\"name\":\"bash\"},\"output_index\":1,\"sequence_number\":4}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"{\\\"\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"rkwzEKajHudcQH\",\"output_index\":1,\"sequence_number\":5}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"command\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"gWoiiGYCD\",\"output_index\":1,\"sequence_number\":6}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"\\\":\\\"\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"bCth8FqPvV2lT\",\"output_index\":1,\"sequence_number\":7}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"printf\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"EP5Yw86Rzy\",\"output_index\":1,\"sequence_number\":8}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\" pi\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"RwdeLTkbkEv4n\",\"output_index\":1,\"sequence_number\":9}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"_tool\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"t0l5TbyE6a8\",\"output_index\":1,\"sequence_number\":10}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"_ok\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"0IA2Q3HExXuiF\",\"output_index\":1,\"sequence_number\":11}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"\\\",\\\"\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"6sDDBWVsvFg40\",\"output_index\":1,\"sequence_number\":12}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"timeout\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"LaOnqCdop\",\"output_index\":1,\"sequence_number\":13}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"\\\":\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"sltocUL0nBKBEk\",\"output_index\":1,\"sequence_number\":14}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"120\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"XAPkNTZYw6BQ4\",\"output_index\":1,\"sequence_number\":15}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"000\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"8UQqpaC9qbJvX\",\"output_index\":1,\"sequence_number\":16}",
+            "event: response.function_call_arguments.delta\ndata: {\"type\":\"response.function_call_arguments.delta\",\"delta\":\"}\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"obfuscation\":\"Qm9s5jiujMbE13O\",\"output_index\":1,\"sequence_number\":17}",
+            "event: response.function_call_arguments.done\ndata: {\"type\":\"response.function_call_arguments.done\",\"arguments\":\"{\\\"command\\\":\\\"printf pi_tool_ok\\\",\\\"timeout\\\":120000}\",\"item_id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"output_index\":1,\"sequence_number\":18}",
+            "event: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"item\":{\"id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"type\":\"function_call\",\"status\":\"completed\",\"arguments\":\"{\\\"command\\\":\\\"printf pi_tool_ok\\\",\\\"timeout\\\":120000}\",\"call_id\":\"call_BxOAz9IH3YDU7L4rTQ1vwlT0\",\"name\":\"bash\"},\"output_index\":1,\"sequence_number\":19}",
+            "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_05ec8b9b7b48b396016adff08600c487d198fd989c208153d7\",\"object\":\"response\",\"created_at\":1793060998,\"status\":\"completed\",\"access_programs\":null,\"background\":false,\"completed_at\":1793060998,\"error\":null,\"frequency_penalty\":0,\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":128000,\"max_tool_calls\":null,\"model\":\"gpt-5-nano-2025-08-07\",\"moderation\":null,\"output\":[{\"id\":\"rs_05ec8b9b7b48b396016adff0868d8887d1b9d77672e79da5c1\",\"type\":\"reasoning\",\"content\":[],\"encrypted_content\":\"gAAAAABq3_CGKMeJP4vs3R13VmUdEFQbZHCzCWmx3ZK4xLUjYSak-Xsi04JJMLfM7Zb9KxaXibaqDVwqANgFK8Mich4RAuexi3If4oe00z5RSjU0F5vMII_J3nkHpNuI5FCYz2XAps01OPF7s8C7sAZEmsNqpkyEHXO5nrRRYnHtmhgsqMXaBFst-gR6O94GVy34NmnswC1LGkjcCFA74dp97LO6uX18edmubj1aQl5bqswkhbxNjDZYBa9b8TCpLvraUnjwJtN3HFVek_PKHmwD3D3n7WJeZT5IvGaVeTiLRna4nPbs2vUCONI_ChRCQO-l94AQNCwyM04hnhklCZwtwhVNrhm6ftJqMXwCVs0O2tO9xp3MHgoYRnQ_rOotBG2OLYAeDm0WMrHcNZr0WBiOEbVodgDdfq9_UYQhXvoc0biC7XETV9Dxl4fGa4DsCiv_0sK0PGZOaex--tXJZKYVPlZZcYDapjNtRlHEAzb1V7jPKpaTFAVgA79RUpkjGYzMo-zx5MHXJByna6-IH2P3sNcDTauW8-q7eVpQCplnyUP8RdK6TYfQHRPqGpIvBPuR-Iyw5XW_7mP89ohvUJzgcjdK-sRhJqwR4NcBzQVeb6VgR2RKWjmdKVcG94VG8ZMeUP3hcfnmq0daXEfIqejyM1neRqlg-3T-LIsrTb8yUWl3Rvi-9d3xNpxTiEQqIocyiAi5hNUpkmf3Arxl5PnWvDEFbzjk1M4izDSHndtYtRSGypiYKtuku3AMH6h4q8K73_7h08-JY_fnN3GujRitHOG3DJgk5p7nyJjpKr_TaMv3o-mPLObsmYqJOrpbs9WXamWy3Jjg73KGS-Jhwi-KULiu9wlffhivC27I7eIrUtucE6QLvL7U4nXqvRsGbAl9zyPLqVok6YfMHZcigi41iNQ5u-yrgLbx6xV9OZDhIVfXdYz-8L8OjJIQylvTl3NLTE7VIKTI7IYSTP7bn0wTE_x4yBbNrXPV3Ylb49QwSxyt1OwVOZWIB8qiWePzLAD1VmcJ6dqFlXaLhGjWrktsInLZmv5rTG-UPX_Sk90WWzoRtAf8_LYmrJgv8Se9atSk8JzOqT3uDDqpG4hETFKcqz_xXUw6XwDCCcPDBzrb4eEeci6bblnpg-OpoWyn0Q3dkx5B4nZa94pelCE7WT3JC98qWGZAvqZAfTFLBOoq55EU3tdoUlIwdAPBV3A8_RgYM4DPpdxSiok8u6oZdpfiDafBgSFYgms3FIev7Bfhwvlvy7NtiWL21CdlK7chdA8PROE6qfiA6OJU-yuqPqRGATDYVSpgQDkzzX_vRyz81RTgTWURpebbqnfCSlVggVjyi6V3uHUZSdUriV9-8aqzL3b6mID5uWiyJvE3fOPbAs5zn79a4lHwQKXHsw9vUi-Pg4c2lW9oQQV3mWpAXV2EqUNA6lW8QSzi26-yycFLJ5CJ6ECWTBp4lPs0w5FbTFqvi7quKmSGxbUQo2ph7cZZW7bb9_jfOhlx0NN50sQ939gMV6zKqzjAF2mdsBvqJQ-YA6rWv1oIlP8zCd7Q768OVYEK_sz5eCOm5mSUCWxK09-Xwr1mTad2VGwhmu9su4dLpkVv3jUlcBXkGDYunioDJvfyVkaZH4Ml7IyrvNdzAShGlvqeK7w=\",\"summary\":[]},{\"id\":\"fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca\",\"type\":\"function_call\",\"status\":\"completed\",\"arguments\":\"{\\\"command\\\":\\\"printf pi_tool_ok\\\",\\\"timeout\\\":120000}\",\"call_id\":\"call_BxOAz9IH3YDU7L4rTQ1vwlT0\",\"name\":\"bash\"}],\"parallel_tool_calls\":true,\"presence_penalty\":0,\"previous_response_id\":null,\"prompt_cache_key\":\"01a17ac3-8a7d-75fe-8745-2b1913a10dce\",\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"context\":\"current_turn\",\"effort\":\"minimal\",\"mode\":\"standard\",\"summary\":\"detailed\"},\"safety_identifier\":null,\"service_tier\":\"default\",\"store\":false,\"temperature\":1,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tool_usage\":{\"image_gen\":{\"input_tokens\":0,\"input_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"output_tokens\":0,\"output_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"total_tokens\":0},\"web_search\":{\"num_requests\":0}},\"tools\":[{\"type\":\"function\",\"description\":\"Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.\",\"name\":\"bash\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"required\":[\"command\",\"timeout\"],\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"Shell command to execute\"},\"timeout\":{\"anyOf\":[{\"type\":\"number\",\"description\":\"Timeout in seconds (optional, no default timeout)\"},{\"type\":\"null\"}]}},\"additionalProperties\":false},\"strict\":true}],\"top_logprobs\":0,\"top_p\":1,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":220,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens\":40,\"output_tokens_details\":{\"reasoning_tokens\":0},\"total_tokens\":260},\"user\":null,\"metadata\":{}},\"sequence_number\":20}"
+          ],
+          "kind": "sse"
+        },
+        "headers": {
+          "access-control-expose-headers": "X-Request-ID, Server-Timing-Total, CF-Ray, CF-Ray",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a50d96e4ea590c69-YYZ",
+          "content-type": "text/event-stream; charset=utf-8",
+          "date": "Tue, 27 Oct 2026 00:29:58 GMT",
+          "openai-organization": "braintrust-data",
+          "openai-processing-ms": "382",
+          "openai-project": "proj_vsCSXafhhByzWOThMrJcZiw9",
+          "openai-version": "2020-10-01",
+          "server": "cloudflare",
+          "set-cookie": "[REDACTED]",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "x-content-type-options": "nosniff",
+          "x-ratelimit-limit-requests": "30000",
+          "x-ratelimit-limit-tokens": "180000000",
+          "x-ratelimit-remaining-requests": "29999",
+          "x-ratelimit-remaining-tokens": "179999283",
+          "x-ratelimit-reset-requests": "2ms",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-request-id": "req_201d31f562bb4c729ec7bf1f7e448fc6"
+        },
+        "status": 200
+      }
+    },
+    {
+      "callIndex": 1,
+      "id": "408e033402ac9952",
+      "matchKey": "POST api.openai.com/v1/responses",
+      "recordedAt": "2026-10-27T00:29:59.490Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "include": ["reasoning.encrypted_content"],
+            "input": [
+              {
+                "content": "You are a coding assistant. Use tools when requested.\n\n<cwd>\n/Users/abhijeetprasad/.superset/worktrees/braintrust-sdk-javascript/compare-instrumentation-pi-d012543b/e2e/.bt-tmp/run-Y5pgi3/scenarios/pi-coding-agent-instrumentation\n</cwd>",
+                "role": "developer"
+              },
+              {
+                "content": [
+                  {
+                    "text": "Use the bash tool to run `printf pi_tool_ok` exactly once, then reply with exactly PI_CODING_AGENT_OK and include the command output.",
+                    "type": "input_text"
+                  }
+                ],
+                "role": "user"
+              },
+              {
+                "content": [],
+                "encrypted_content": "gAAAAABq3_CGVNZcVNnLAs9Cqq_HSY78Bu6iPqw5A2pSzRVzQEIEAZ4c0Ge0C8E0JGlut07m4-lhWPTtWwlvhDQi-3av7Y17vAo-w2T3F_I54uSeAhNuU1FQF5iwh47aoWS1CdM8OGWexFk_axmW1CDmfO7-hwAahyOKbmOejFH556uFRI7TEbatYXPvruLvBHujifYWPi2XH1WI9N1K3r5Kpn9gmIqtrPOSDuMOj5PDma2_7vk7wPSSd1OiKmXc7rJUXngM8lQW49I-8lLrQGu8BbRr7X36vZajMnjZxjEYbnhRcvsh270pmp1lUJczQbpNq62kzEoL0j1e-e_S5lFl_ahPgGCOzfapFMCaeOdd5odRxq41VPKajN_qYK8fC9KdBmUaOsiXMq-rVwVaGq5OV8Sy7RAOrpdoatYoqUxjuMHeJ0OcTCN1x4eHmS1-ZpoAibIBlgpRgF_dxYZS24I2PZwVmee6HrutZlVc9hQ03wmkut4nNK3KIWjXyH1GH8S3sFYORz1xUTIj4KJ43MCSI5lPO_mzk5fGcOkfOd0RGVpot0_aAzxeU2AnV3k6TJtSvQ1aKRTDrAPFHt2Se1oxYaeYFzBycMR6lQ5H8MJsogJ126gyUSOkBT-vkN2mdUgt7L4LxrGfU4uKdTrsjoaDH4OKXKHjoNkOr_xU9LLor92fdtOQwYM0BL0Nkh1KQs2x_oqc7FGtlcekZuIxIvZxyjUVpg6aagaLi7d1Qrs9xCosqeCxJH8zDyBwbEvIJtT0C03DrVQUQUpbBciqeU72Gn6q3WtpnpPOTN9Hb_24t1V1YTCysPwVeS5WWCFrw7raezC1mTsqILOYAT31ADGMT5BD-sSU6x3YCcYys3J-xnVAHxT4vMiUWA_JoUnLLxubbmuVYGs3fqNLjNXXTpFpfCcXGaJJu4xWwTTt0VjuSxxTvxJdJmcZfFubqIaOPAQ9qURa1Lv48Q95pNarfMAaW1Vt_sak6kxNmdhM_R9TTJbZEZwZIhVdFUHXNUAPDoGHXnwlZoc4mYfqbiDY-uj2f9df987Tj3aA8NaHUU97LHrBZegrdmRu_B64LpsdGNKpOEHaqc7Mj_-D_9N2NocJcrUeX3zD4bXW0G77N0UCHOY8kI4UACz_vwBdj8dDABJOYwyTYBfYFuKfqsrwWp33figllKFMnOcizVjKPqe0Fo7eoDEVHotFwCjLuZ7geNZrhZUmKuxOT3RLnKC_7KC3IvZunigfBKT0UGtprEoAjxxyF5zOlbPhObiIyJf4DEnoODZnaqsLZs9hMfggBTgln1VA4B7sZIFfX7Qa_lkbkDTz2okxzmE_pJNOqxd7mpupah7f16dsXrYhQlM959WIQhWq8pLRB6rmmNp9blZzaL0CONPykwMyThhW0XQr6S5rmvje4QqExwv2k1VQzLPmpXeuWSNZJEglGsQ-tkOFu78m-4lxGib96rFHimQod9nzmM-SNJa22Md9_XSDMdpHs_0oUhxqIvJ-yQ48v6Oqf9yM0elOzjM4cBhVSk5-oZJXZqmIHqlstLvCupQDbt6lVqaLQylJQ1-e0asytZN7LztOQj-Vm9MxQYbmGi8gPvuIA-TB5_ipOImEPCzPj5L_TB9dLLekDfpsFfxB6eflSIojA4rns1k=",
+                "id": "rs_05ec8b9b7b48b396016adff0868d8887d1b9d77672e79da5c1",
+                "summary": [],
+                "type": "reasoning"
+              },
+              {
+                "arguments": "{\"command\":\"printf pi_tool_ok\",\"timeout\":120000}",
+                "call_id": "call_BxOAz9IH3YDU7L4rTQ1vwlT0",
+                "id": "fc_05ec8b9b7b48b396016adff086b14087d18dff476353a325ca",
+                "name": "bash",
+                "type": "function_call"
+              },
+              {
+                "call_id": "call_BxOAz9IH3YDU7L4rTQ1vwlT0",
+                "output": "pi_tool_ok",
+                "type": "function_call_output"
+              }
+            ],
+            "max_output_tokens": 128000,
+            "model": "gpt-5-nano",
+            "prompt_cache_key": "[REDACTED]",
+            "reasoning": {
+              "effort": "minimal",
+              "summary": "auto"
+            },
+            "store": false,
+            "stream": true,
+            "tools": [
+              {
+                "description": "Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.",
+                "name": "bash",
+                "parameters": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "command": {
+                      "description": "Shell command to execute",
+                      "type": "string"
+                    },
+                    "timeout": {
+                      "anyOf": [
+                        {
+                          "description": "Timeout in seconds (optional, no default timeout)",
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": ["command", "timeout"],
+                  "type": "object"
+                },
+                "strict": true,
+                "type": "function"
+              }
+            ]
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses"
+      },
+      "response": {
+        "body": {
+          "chunks": [
+            "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_05ec8b9b7b48b396016adff0870a0087d1882ac4fee66c7225\",\"object\":\"response\",\"created_at\":1793060999,\"status\":\"in_progress\",\"access_programs\":null,\"background\":false,\"completed_at\":null,\"error\":null,\"frequency_penalty\":0,\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":128000,\"max_tool_calls\":null,\"model\":\"gpt-5-nano-2025-08-07\",\"moderation\":null,\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0,\"previous_response_id\":null,\"prompt_cache_key\":\"01a17ac3-8a7d-75fe-8745-2b1913a10dce\",\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"context\":\"current_turn\",\"effort\":\"minimal\",\"mode\":\"standard\",\"summary\":\"detailed\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"store\":false,\"temperature\":1,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tool_usage\":{\"image_gen\":{\"input_tokens\":0,\"input_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"output_tokens\":0,\"output_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"total_tokens\":0},\"web_search\":{\"num_requests\":0}},\"tools\":[{\"type\":\"function\",\"description\":\"Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.\",\"name\":\"bash\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"required\":[\"command\",\"timeout\"],\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"Shell command to execute\"},\"timeout\":{\"anyOf\":[{\"type\":\"number\",\"description\":\"Timeout in seconds (optional, no default timeout)\"},{\"type\":\"null\"}]}},\"additionalProperties\":false},\"strict\":true}],\"top_logprobs\":0,\"top_p\":1,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"metadata\":{}},\"sequence_number\":0}",
+            "event: response.in_progress\ndata: {\"type\":\"response.in_progress\",\"response\":{\"id\":\"resp_05ec8b9b7b48b396016adff0870a0087d1882ac4fee66c7225\",\"object\":\"response\",\"created_at\":1793060999,\"status\":\"in_progress\",\"access_programs\":null,\"background\":false,\"completed_at\":null,\"error\":null,\"frequency_penalty\":0,\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":128000,\"max_tool_calls\":null,\"model\":\"gpt-5-nano-2025-08-07\",\"moderation\":null,\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0,\"previous_response_id\":null,\"prompt_cache_key\":\"01a17ac3-8a7d-75fe-8745-2b1913a10dce\",\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"context\":\"current_turn\",\"effort\":\"minimal\",\"mode\":\"standard\",\"summary\":\"detailed\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"store\":false,\"temperature\":1,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tool_usage\":{\"image_gen\":{\"input_tokens\":0,\"input_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"output_tokens\":0,\"output_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"total_tokens\":0},\"web_search\":{\"num_requests\":0}},\"tools\":[{\"type\":\"function\",\"description\":\"Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.\",\"name\":\"bash\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"required\":[\"command\",\"timeout\"],\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"Shell command to execute\"},\"timeout\":{\"anyOf\":[{\"type\":\"number\",\"description\":\"Timeout in seconds (optional, no default timeout)\"},{\"type\":\"null\"}]}},\"additionalProperties\":false},\"strict\":true}],\"top_logprobs\":0,\"top_p\":1,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"metadata\":{}},\"sequence_number\":1}",
+            "event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"item\":{\"id\":\"rs_05ec8b9b7b48b396016adff087613487d19c38798706903ada\",\"type\":\"reasoning\",\"content\":[],\"encrypted_content\":\"gAAAAABq3_CH0m09r96o5Q24vb4uj0CknRzDfNwweq1j3YgyyuO_FXlH4jH1g-SsJ3yx3LMg1SboSREgo1e2alTywM-PiUQhdNH4LNalvkkSk3rIyi1JiwI0jOZiyg30ak75OZnU_2-3rgGqIJfzNQ7NaCxGS0hgkc3BNR54NLi9aEX2AVSzGw4tD7s76WTVf5_8TOZUcfxatgDpbPwwVcDeO0JXNZy5fsq2aFpPnX689PZQfStQz-a1UVWEO9h_C5zMRn7rmN2E_AZ8I9b2RriqClEq3tyVAMdMqCVO8-LgZtJKfA0sHX3QnqKWFzMiVNAd4Qcsk3EIhNvWb3Y_huY9kzwtoGNXV3_6_OtqXrlCvPkESr9vyCc0WN0fT_Gs21SNUbwbEsa9iRek4bFreVFMTGd88aYkONUd5pF8jGXI5XbqkHtQbtL9WnOUKnHbs2FRAGfJlYbqYsP_7DTPYaV7YLgZFagOc_LUhb0LfzNquAaYF3t7yQrVEeBt8dxnRiNmkbwbuSWaLXgwiF_zFT4nPd6XR8L3p4Rj8leO-gV1gHK0QA0Kp5gGasdiI1jeteq3_KJ-DTGwZBkkWrb_yZxpdiZtBIuTTbUGXpCdqDC2RVYPk2W-uR3g4es3k91CloZsXJw7Yr1id-Uwm6-B2dqPmOGJotYEyTrqyBaYsAXbLH_0CTbHfKfcW9LaHXvSxbH-B75Iy_7Io8lxJ6JmufBgJlmLLsi351nGQ48H9sL1RnqjpW1iPX4pKPKKGwg4t-kq9kiC3c0-Xyq_C4TDhfuIaUKKSt9RsSzskJEDQWZ45nQkv5-g6cSJ1Qrn4GxtHZ2skmAFYjTW4vmkam_qycv5hIEumMi4YGllVmGbDkKN1Q5yDIAb0KBQZn2IbK905-dgnhTw5W_O8hPGXCggfbHKGHbz45Xy5KqHtaGvfy9b8sNofjTJJD6_FKxo48fizMlVZir94GDYoD7kP7OeXZeSaw6jR8pophO8FDq5OIX4HH_1IQKklrW5OAzx3ieCBpo8KGFKOdzPW78qLNH1KweyTlKwc-Lb3ENxjUPp5CMyca5heDoztFO7plCAoOAGDMpNGjzhDI5BAgoPUYWIVaVBbQwXt5h1cOnLZ237Lb5dZ_GmXZu1mxIRNKg5ZKVaHIhI2i-Ce8DdXyUwTO731WqZBSiE52i6m-CD84bu2YVFzDzu_LZse5HobQap0ahipNRb_1EadkAP\",\"summary\":[]},\"output_index\":0,\"sequence_number\":2}",
+            "event: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"item\":{\"id\":\"rs_05ec8b9b7b48b396016adff087613487d19c38798706903ada\",\"type\":\"reasoning\",\"content\":[],\"encrypted_content\":\"gAAAAABq3_CHNTFdHiDIBiHBvl7jziNajlfFu6fsu7u8AQR3UVs3zbX2Bdf9KJkqHnmKY-J0JTApHG11HWFTUN1A9y7_7yyu9bkw6_027HHP0yUBv3uhtl55zomk_lRW3Y02HM12KoS88XJ817elSB0X5olt2-etTgNxMPUiQgjC1NfEJbm1zlN1kem1_ZVcKbv0Vju-WdKqfIR7nR0WNx1Oajk3LGWSIULJjkRqEYqT98ZoilrP7rs5molprDi6cSOJ0IfkwJt55F8HgUG-qHKt3uchevwdaMElnq-01IVQATe_TpM28Xc1MICPnLDUulg5cV_OKyMe7NjANhIz6Y_pCnVLzr0fO2KiXLTVpjD5fWQnsaWcL_soCU5Wb1AjrdXCLWi94EfaQiOAwLgMCuz1InNSgHUKq7f-FQwd0krcaelJWEHFoSftRH2SIrtScU9sVlbo5WBFpa2EZrKxkDxg-UoBBfJFR3cWrTdLsRH7derwcsfjcdNSMJHxVNiVf22-uc8ydEY3zAVzvuE9vPC6vqiHIRH0h5UytPaJVZUlw8SuDu0kvnrSKjmCMx9tX4KT9zf--jTeFrqZzCHs5pHDAPPwwBwulFq6kBzhXx_mMYlq0bh4y6dV3mo0Ee7JcIZ9f4GVNJ7htUhF4x1ZfIYg21QrBX1IUhdnksmjrBuZDlIgvtzpAuSqxSZR3Zdsus3pL-U6-tmWQTbcYZVocgk8mK62cL6wk4lCQZ9l33TVODANKkTTt6EY--mDknb3_xeIdRqzCjtK1CbL_CqgPvQO7rk85egwpXDFyoyXmcjJXwUyF0EcPr4lKzln4kwwuySDNbZc2tOJILAhEAEF19hpzEe8254ioUzG2vMxdBjEv6vLKkU__7qxoyJyyd_52O57TPlGr4ZD20ZhwPqm61bfFjCOKAMEM8FUGpzG84jkbJYL6d1r-wMJV0vCPfHBLbjqsR3IzTjeX-gq3hpWTESYnLPMZLjVh2knW78ML8B4ODxq2G2zdjgQnBSglcWkZEU-kVOCEosm7xNtWgWEbRQKJjrpKOgXOPq2GaO81aLSgqfrv3b7AKNBh_pX_eAjj1ftBsa0zDTEgERoaqzlTs90SJs10sHwb33-DB6dPQb18xBlS0ZRDGdEP-sQ-QSOkyCRuo_vNU6s8FnYRyblKh4JA24IankvCyfaiqYmikxF1iuSZloGSBzyWoNv5S4ag9AesmBpCZ7qNQT1fMXC1iuoKFJwMbrH6KxVRLopmdOXi_vvpQwN6UpPig1ZWgb6zQjRxODRZK3le_gGeG01PyLa7RlpldlgJ1nfVc5RtyMQC9rMPwUWaf5tIeiryS4W4eLVnxw5VkJuAtQbkvCm2T3XCBDbJqMcKokD1DMI91ClFQTYKPhkQNFcrndYigDrdGtt_9dja7Nadfeo1l1FBicbjevTV2iloIanjpDKb_XDFjMzbAhpue8dJmERuU250fR9kBIK7Ha5vnC-0WMjXXllPvGOQdTaMVE-23N1VzTb5JgYBlArxCrR00qAchW6Qr-Cgi8cKQ8w4UzTbH1g9JPyuEyHs8WBPQpDxWwuOlmaygRHjCUufBQxpKo9_6lJptInMgQbYiVQcLgBN6_I_9Q8bONY1CM2EXqckckRtqhhj2BqwRQM50o=\",\"summary\":[]},\"output_index\":0,\"sequence_number\":3}",
+            "event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"item\":{\"id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"type\":\"message\",\"status\":\"in_progress\",\"content\":[],\"role\":\"assistant\"},\"output_index\":1,\"sequence_number\":4}",
+            "event: response.content_part.added\ndata: {\"type\":\"response.content_part.added\",\"content_index\":0,\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"output_index\":1,\"part\":{\"type\":\"output_text\",\"annotations\":[],\"logprobs\":[],\"text\":\"\"},\"sequence_number\":5}",
+            "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"content_index\":0,\"delta\":\"PI\",\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"obfuscation\":\"a5Jprn6Ma0CyIO\",\"output_index\":1,\"sequence_number\":6}",
+            "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"content_index\":0,\"delta\":\"_C\",\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"obfuscation\":\"M7XhceufPIorpc\",\"output_index\":1,\"sequence_number\":7}",
+            "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"content_index\":0,\"delta\":\"OD\",\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"obfuscation\":\"tEccF8EhsJMarS\",\"output_index\":1,\"sequence_number\":8}",
+            "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"content_index\":0,\"delta\":\"ING\",\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"obfuscation\":\"VdytLbYYp37D4\",\"output_index\":1,\"sequence_number\":9}",
+            "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"content_index\":0,\"delta\":\"_AGENT\",\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"obfuscation\":\"pio5185gPF\",\"output_index\":1,\"sequence_number\":10}",
+            "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"content_index\":0,\"delta\":\"_OK\",\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"obfuscation\":\"f8l84Fx9QiqUz\",\"output_index\":1,\"sequence_number\":11}",
+            "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"content_index\":0,\"delta\":\"\\n\",\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"obfuscation\":\"FvwJ7gvNwedgRzo\",\"output_index\":1,\"sequence_number\":12}",
+            "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"content_index\":0,\"delta\":\"pi\",\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"obfuscation\":\"G7OI4vXdMhpUDR\",\"output_index\":1,\"sequence_number\":13}",
+            "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"content_index\":0,\"delta\":\"_tool\",\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"obfuscation\":\"Kw3ucdYJa3E\",\"output_index\":1,\"sequence_number\":14}",
+            "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"content_index\":0,\"delta\":\"_ok\",\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"obfuscation\":\"I842Ctdcb60oJ\",\"output_index\":1,\"sequence_number\":15}",
+            "event: response.output_text.done\ndata: {\"type\":\"response.output_text.done\",\"content_index\":0,\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":16,\"text\":\"PI_CODING_AGENT_OK\\npi_tool_ok\"}",
+            "event: response.content_part.done\ndata: {\"type\":\"response.content_part.done\",\"content_index\":0,\"item_id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"output_index\":1,\"part\":{\"type\":\"output_text\",\"annotations\":[],\"logprobs\":[],\"text\":\"PI_CODING_AGENT_OK\\npi_tool_ok\"},\"sequence_number\":17}",
+            "event: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"item\":{\"id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"type\":\"message\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"annotations\":[],\"logprobs\":[],\"text\":\"PI_CODING_AGENT_OK\\npi_tool_ok\"}],\"role\":\"assistant\"},\"output_index\":1,\"sequence_number\":18}",
+            "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_05ec8b9b7b48b396016adff0870a0087d1882ac4fee66c7225\",\"object\":\"response\",\"created_at\":1793060999,\"status\":\"completed\",\"access_programs\":null,\"background\":false,\"completed_at\":1793060999,\"error\":null,\"frequency_penalty\":0,\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":128000,\"max_tool_calls\":null,\"model\":\"gpt-5-nano-2025-08-07\",\"moderation\":null,\"output\":[{\"id\":\"rs_05ec8b9b7b48b396016adff087613487d19c38798706903ada\",\"type\":\"reasoning\",\"content\":[],\"encrypted_content\":\"gAAAAABq3_CHJOGSLCvWBMI9lMvToB_u1kn2qzKS7DvpaGHN6xFVHZz19zHGGhtGueOIqLY62A7doAj9grjXir8z7xkWWV2JG_m52NE-yM4Dl33jXWoHfrn0wdiA7vdnrAc7wyaH7i9UTVPsNOc6qD-YbnXwsS_xuS-cOwM6yc3-ugt2cbZReISXssZI7CroP9b1zY07QaKFkXM8E_mY-0IifnQHTAIOuQmQ6kK5Fp6Ehx2aZtQ3dUIc4UzCOcxzFYrwtbcJGtiX2d-1RKfWn6fk65n0djNKuAYQMiLu5sNpPZQDc4kZhBtd3iNJLOB3gcPKS10mXOiKUx8N9q0QHM7Gr3O639IiSzkc9AYBXUhUfllJFRXOMqHxeLBE1eClAzYsI7fSdMsvHws_GzKPNtx7Xo59iuSTuWqXiKcJkWj9jl3FG0rnuB_n3kL6uTa93Z1ZZEKESnMM5ZSo7oubH5AjJqeDSSm7ySE5z5Sz-xhPBSd11CuHM5C0kM8ZJfg4g-BvaikB7bqbqpsbNZu6HjgmhHXzvmpqBhpelsLKtmSYKx4q3E5ry_kORRYq-4VOFt70RPgmKGwvSuy7pPEk_DMXQv6NLuVbqV4ban_ymnE1LKFjhfn4B8WctmmNG8G-XxNRkHNwJ-y7vnsZpORGUrd3-taoXebWMWN085ucdOfCm_Yie2uAQk4Wk-hSfYLO5p3J7VR0FAzEasEyFoJC7kwBhivqBqmvlNANphHIsEz2eEtCa_4c5bLpHs2huimLqyS6XHmrceyn19dKPFsvR050fbSaUMTV7r95c_tSVxi-JcbWu--CwVfmKUE6a2cYkzCWV7LjDMWU6ewAY1gO8eMI83DM_mhKQuJfKJWTk4yuzrZIQpZ2FMOcY-gVleyOcVtyx8Qk3L2hJ0e5WZQyb9XPdnB-IFDpMLP-jo8X-ouDMdjnbkUCL37OSL2YESnPKKUrcHzrb6PxRS9lVc4xe-CYVklje741Mdu65Kw5WgFM8EuZb9Ngb-WAT-SMhGroz07iulVEbSx_t_j7Jg30adqa54WwmyTjgF2_4YBDlgxPbPJM7-RKhtP3-A62XX5IkIRNXp9UfDJ2_oiKCWHOKArC84G_RbaRmKk6enEq1hkscN8Q3f8CCkWTtbtn2byi3UxXsS4gEDXSG2Z-oSUk7Ff1J3ur0AnQmT1IXeljNpKak0NDJx6jSBO6AfRc9YVvKWeA9fay_zHt2DaPqjwRZISqDhoh4ylAc3dvU3_8xAyImw9PNHYmtRL16nBxWgavB_QMIoApPvjeq-Nv6zekq8v4yQhwBL18sBQvuBmqOnFTBUqmkpe3TSkKJlhUFdZxbPqrtGGi5xBG6isqYabWhPtb2sRPgnkLE5picW1yn_c_lB28JL58qkhuGBPIwoTOx5fAMYU6U5CP0bC6Lu14DqIE2dYODUCYjMFgUezgphxmFQq2DrpPrPdo1oIpUl-PkUxwlkn-IKJ6X8_1BFmu4jT130rB1JKLpCZGIKLH204z_PmL8w7UhXoGe3SoX6DDj3EnvPw-V7gGGxnD2iMhZrYiAaghfwJ6K8XnvXmUuhJiaXPTo4g85b1wlLJUh8wrpU3R6hCgSXCEc_NJcPXDTkwfTrNAUYchouoe8x97qlCS8iQhuTH30uE=\",\"summary\":[]},{\"id\":\"msg_05ec8b9b7b48b396016adff087702887d1bb3b76bfddfe8ba3\",\"type\":\"message\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"annotations\":[],\"logprobs\":[],\"text\":\"PI_CODING_AGENT_OK\\npi_tool_ok\"}],\"role\":\"assistant\"}],\"parallel_tool_calls\":true,\"presence_penalty\":0,\"previous_response_id\":null,\"prompt_cache_key\":\"01a17ac3-8a7d-75fe-8745-2b1913a10dce\",\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"context\":\"current_turn\",\"effort\":\"minimal\",\"mode\":\"standard\",\"summary\":\"detailed\"},\"safety_identifier\":null,\"service_tier\":\"default\",\"store\":false,\"temperature\":1,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tool_usage\":{\"image_gen\":{\"input_tokens\":0,\"input_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"output_tokens\":0,\"output_tokens_details\":{\"image_tokens\":0,\"text_tokens\":0},\"total_tokens\":0},\"web_search\":{\"num_requests\":0}},\"tools\":[{\"type\":\"function\",\"description\":\"Execute a bash command in the current working directory. Returns stdout and stderr. Output is truncated to last 2000 lines or 50KB (whichever is hit first). If truncated, full output is saved to a temp file. Optionally provide a timeout in seconds.\",\"name\":\"bash\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"required\":[\"command\",\"timeout\"],\"properties\":{\"command\":{\"type\":\"string\",\"description\":\"Shell command to execute\"},\"timeout\":{\"anyOf\":[{\"type\":\"number\",\"description\":\"Timeout in seconds (optional, no default timeout)\"},{\"type\":\"null\"}]}},\"additionalProperties\":false},\"strict\":true}],\"top_logprobs\":0,\"top_p\":1,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":271,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens\":28,\"output_tokens_details\":{\"reasoning_tokens\":0},\"total_tokens\":299},\"user\":null,\"metadata\":{}},\"sequence_number\":19}"
+          ],
+          "kind": "sse"
+        },
+        "headers": {
+          "access-control-expose-headers": "X-Request-ID, Server-Timing-Total, CF-Ray, CF-Ray",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a50d96eb8d2d0c69-YYZ",
+          "content-type": "text/event-stream; charset=utf-8",
+          "date": "Tue, 27 Oct 2026 00:29:59 GMT",
+          "openai-organization": "braintrust-data",
+          "openai-processing-ms": "189",
+          "openai-project": "proj_vsCSXafhhByzWOThMrJcZiw9",
+          "openai-version": "2020-10-01",
+          "server": "cloudflare",
+          "set-cookie": "[REDACTED]",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "x-content-type-options": "nosniff",
+          "x-ratelimit-limit-requests": "30000",
+          "x-ratelimit-limit-tokens": "180000000",
+          "x-ratelimit-remaining-requests": "29999",
+          "x-ratelimit-remaining-tokens": "179999232",
+          "x-ratelimit-reset-requests": "2ms",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-request-id": "req_2a3745f552614723a63c117386aae4e7"
+        },
+        "status": 200
+      }
+    }
+  ],
+  "meta": {
+    "createdAt": "2026-07-06T14:00:30.042Z"
+  }
+}

@@ -1,0 +1,1960 @@
+import { sdkConsole } from "./logs/console";
+import {
+  makeScorerPropagatedEvent,
+  Classification,
+  ClassificationItem,
+  Score,
+  SpanComponentsV4,
+  SpanTypeAttribute,
+  spanObjectTypeV3ToTypedString,
+} from "../util/index";
+import type { SingleScore } from "../util/score";
+import { ObjectReference as ObjectReferenceSchema } from "./sdk-schemas";
+import type {
+  GitMetadataSettings,
+  ObjectReference,
+  RepoInfo,
+  SSEProgressEventData,
+} from "./sdk-types";
+import { queue } from "async";
+import { v5 as uuidv5 } from "uuid";
+
+import iso from "#braintrust-platform";
+import { debugLogger } from "./debug-logger";
+import { GenericFunction } from "./framework-types";
+import { CodeFunction, CodePrompt, CodeParameters } from "./framework2";
+import { Trace, LocalTrace } from "./trace";
+import {
+  BaseMetadata,
+  BraintrustState,
+  DefaultMetadataType,
+  EvalCase,
+  NOOP_SPAN,
+  Span,
+  StartSpanArgs,
+  currentSpan,
+  flush,
+  login,
+  logError as logSpanError,
+  startSpan,
+  traced,
+  withCurrent,
+  _internalWithParent,
+  _internalGetGlobalState,
+} from "./logger/core";
+import { Dataset } from "./logger/datasets";
+import {
+  Experiment,
+  ExperimentSummary,
+  FullInitOptions,
+  type ParametersRef,
+  init as _initExperiment,
+} from "./logger/experiments";
+import { RemoteEvalParameters } from "./logger/prompts";
+import type { ProgressReporter } from "./reporters/types";
+import { SimpleProgressReporter } from "./reporters/progress";
+import type {
+  ReporterOpts,
+  ReporterBody,
+  ReporterDef,
+} from "./reporters/types";
+import { isEmpty, InternalAbortError } from "./util";
+import {
+  EvalParameters,
+  InferParameters,
+  validateParameters,
+} from "./eval-parameters";
+
+export type BaseExperiment<
+  Input,
+  Expected,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+> = {
+  _type: "BaseExperiment";
+  _phantom?: [Input, Expected, Metadata];
+  name?: string;
+};
+
+/**
+ * Use this to specify that the dataset should actually be the data from a previous (base) experiment.
+ * If you do not specify a name, Braintrust will automatically figure out the best base experiment to
+ * use based on your git history (or fall back to timestamps).
+ *
+ * @param options
+ * @param options.name The name of the base experiment to use. If unspecified, Braintrust will automatically figure out the best base
+ * using your git history (or fall back to timestamps).
+ * @returns
+ */
+export function BaseExperiment<
+  Input = unknown,
+  Expected = unknown,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+>(
+  options: {
+    name?: string;
+  } = {},
+): BaseExperiment<Input, Expected, Metadata> {
+  return { _type: "BaseExperiment", ...options };
+}
+
+export type EvalData<
+  Input,
+  Expected,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+> =
+  | EvalCase<Input, Expected, Metadata>[]
+  | Promise<EvalCase<Input, Expected, Metadata>[]>
+  | AsyncIterable<EvalCase<Input, Expected, Metadata>>
+  | BaseExperiment<Input, Expected, Metadata>
+  | (() =>
+      | EvalCase<Input, Expected, Metadata>[]
+      | Promise<EvalCase<Input, Expected, Metadata>[]>
+      | BaseExperiment<Input, Expected, Metadata>);
+
+export type EvalTask<
+  Input,
+  Output,
+  Expected,
+  Metadata extends BaseMetadata,
+  Parameters extends EvalParameters,
+> = (
+  input: Input,
+  hooks: EvalHooks<Expected, Metadata, Parameters>,
+) => Output | Promise<Output>;
+
+type TaskProgressEvent = Omit<
+  SSEProgressEventData,
+  "id" | "origin" | "object_type" | "name"
+>;
+
+export interface EvalHooks<
+  Expected,
+  Metadata extends BaseMetadata,
+  Parameters extends EvalParameters,
+> {
+  /**
+   * The metadata object for the current evaluation. You can mutate this object to add or remove metadata.
+   */
+  metadata: Metadata extends void ? Record<string, unknown> : Metadata;
+  /**
+   * The expected output for the current evaluation.
+   */
+  expected: Expected;
+  /**
+   * The task's span.
+   */
+  span: Span;
+  /**
+   * The current parameters being used for this specific task execution.
+   * Array parameters are converted to single values.
+   */
+  parameters: InferParameters<Parameters>;
+  /**
+   * Report progress that will show up in the playground.
+   */
+  reportProgress: (progress: TaskProgressEvent) => void;
+  /**
+   * The index of the current trial (0-based). This is useful when trialCount > 1.
+   */
+  trialIndex: number;
+  /**
+   * The tags for the current evaluation.
+   */
+  tags: string[] | undefined;
+  /**
+   * Aborted when the evaluation times out or its `signal` is aborted.
+   * Cancellation is cooperative: pass this to the APIs you call or check
+   * `signal.aborted` to stop work early.
+   */
+  signal?: AbortSignal;
+}
+
+// This happens to be compatible with ScorerArgs defined in "../util".
+export type EvalScorerArgs<
+  Input,
+  Output,
+  Expected,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+> = EvalCase<Input, Expected, Metadata> & {
+  output: Output;
+  trace?: Trace;
+};
+
+export type OneOrMoreScores = SingleScore | number | null | Array<Score>;
+
+export type EvalScorer<
+  Input,
+  Output,
+  Expected,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+> = (
+  args: EvalScorerArgs<Input, Output, Expected, Metadata>,
+) => OneOrMoreScores | Promise<OneOrMoreScores>;
+
+/**
+ * Define an inline scorer or reuse it in an Eval scores array.
+ * With BRAINTRUST_TRACE_PARENT set, each invocation logs in from the environment,
+ * runs the callback with that parent, and flushes before it settles.
+ * Without a runtime parent, Eval or the caller owns the logging lifecycle.
+ *
+ * @example
+ * export default defineScorer(({ output, expected }) => Number(output === expected));
+ */
+export function defineScorer<
+  Args extends EvalScorerArgs<unknown, unknown, void> & {
+    expected?: unknown;
+    metadata?: Record<string, unknown>;
+  },
+  Result extends OneOrMoreScores,
+>(
+  callback: (args: Args) => Result | Promise<Result>,
+): (args: Args) => Promise<Result> {
+  const scorer = async (args: Args) => {
+    const parent = iso.getEnv("BRAINTRUST_TRACE_PARENT");
+    if (!parent) {
+      return callback(args);
+    }
+
+    // A reused worker can receive a different token or organization on each call.
+    await login({ apiKey: iso.getEnv("BRAINTRUST_API_KEY"), forceLogin: true });
+    try {
+      return await _internalWithParent(parent, () => callback(args));
+    } finally {
+      await flush();
+    }
+  };
+  Object.defineProperty(scorer, "name", { value: callback.name });
+  return scorer;
+}
+
+type OneOrMoreClassifications = Classification | Classification[] | null;
+
+export type EvalClassifier<
+  Input,
+  Output,
+  Expected,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+> = (
+  args: EvalScorerArgs<Input, Output, Expected, Metadata>,
+) => OneOrMoreClassifications | Promise<OneOrMoreClassifications>;
+
+export type EvalResult<
+  Input,
+  Output,
+  Expected,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+> = EvalCase<Input, Expected, Metadata> & {
+  output: Output;
+  error: unknown;
+  origin?: ObjectReference;
+  scores: Record<string, number | null>;
+  classifications?: Record<string, ClassificationItem[]>;
+};
+
+type ErrorScoreHandler = (args: {
+  rootSpan: Span;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  data: EvalCase<any, any, any>;
+  unhandledScores: string[];
+}) => Record<string, number> | undefined | void;
+
+/**
+ * Defines an evaluator. At least one of `scores` or `classifiers` must be provided.
+ */
+export interface Evaluator<
+  Input,
+  Output,
+  Expected,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+  Parameters extends EvalParameters = EvalParameters,
+> {
+  /**
+   * A function that returns a list of inputs, expected outputs, and metadata.
+   */
+  data: EvalData<Input, Expected, Metadata>;
+
+  /**
+   * A function that takes an input and returns an output.
+   */
+  task: EvalTask<Input, Output, Expected, Metadata, Parameters>;
+
+  /**
+   * A set of functions that take an input, output, and expected value and return a {@link Score}.
+   * At least one of `scores` or `classifiers` must be provided.
+   */
+  scores?: EvalScorer<Input, Output, Expected, Metadata>[];
+
+  /**
+   * A set of functions that take an input, output, and expected value and return a
+   * {@link Classification}. Results are recorded under the `classifications` column.
+   * At least one of `scores` or `classifiers` must be provided.
+   */
+  classifiers?: EvalClassifier<Input, Output, Expected, Metadata>[];
+
+  /**
+   * A set of parameters that will be passed to the evaluator.
+   * Can be:
+   * - A raw EvalParameters schema (Zod schemas)
+   * - A Parameters instance from loadParameters()
+   * - A Promise<Parameters> from loadParameters()
+   */
+  parameters?:
+    | Parameters
+    | RemoteEvalParameters<boolean, boolean, InferParameters<Parameters>>
+    | Promise<
+        RemoteEvalParameters<boolean, boolean, InferParameters<Parameters>>
+      >;
+
+  /**
+   * An optional name for the experiment.
+   */
+  experimentName?: string;
+
+  /**
+   * An optional description for the experiment.
+   */
+  description?: string;
+
+  /**
+   * The number of times to run the evaluator per input. This is useful for evaluating applications that
+   * have non-deterministic behavior and gives you both a stronger aggregate measure and a sense of the
+   * variance in the results.
+   */
+  trialCount?: number;
+
+  /**
+   * Optional additional metadata for the experiment.
+   */
+  metadata?: Record<string, unknown>;
+
+  /**
+   * Optional tags for the experiment.
+   */
+  tags?: string[];
+
+  /**
+   * Whether the experiment should be public. Defaults to false.
+   */
+  isPublic?: boolean;
+
+  /**
+   * Whether to update an existing experiment with `experiment_name` if one exists. Defaults to false.
+   */
+  update?: boolean;
+
+  /**
+   * The duration, in milliseconds, after which to time out the evaluation.
+   * A timeout of 0 times out immediately. Defaults to undefined, in which case
+   * there is no timeout.
+   *
+   * On timeout, trials that have not started are skipped and the task hooks'
+   * `signal` is aborted. The evaluation then waits for in-flight tasks and
+   * scorers to settle before rejecting, so tasks that ignore the signal can
+   * make the evaluation take longer than `timeout`.
+   */
+  timeout?: number;
+
+  /**
+   * An abort signal that can be used to stop the evaluation.
+   *
+   * On abort, trials that have not started are skipped and the task hooks'
+   * `signal` is aborted. The evaluation then waits for in-flight tasks and
+   * scorers to settle before rejecting, so tasks that ignore the signal can
+   * delay the rejection.
+   */
+  signal?: AbortSignal;
+
+  /**
+   * The maximum number of tasks/scorers that will be run concurrently.
+   * Defaults to undefined, in which case there is no max concurrency.
+   */
+  maxConcurrency?: number;
+
+  /**
+   * If specified, uses the given project ID instead of the evaluator's name to identify the project.
+   */
+  projectId?: string;
+
+  /**
+   * If specified, uses the logger state to initialize Braintrust objects. If unspecified, falls back
+   * to the global state (initialized using your API key).
+   */
+  state?: BraintrustState;
+
+  /**
+   * An optional experiment name to use as a base. If specified, the new experiment will be summarized
+   * and compared to this experiment.
+   */
+  baseExperimentName?: string;
+
+  /**
+   * An optional experiment id to use as a base. If specified, the new experiment will be summarized
+   * and compared to this experiment. This takes precedence over `baseExperimentName` if specified.
+   */
+  baseExperimentId?: string;
+
+  /**
+   * Optional settings for collecting git metadata. By default, Braintrust collects the git metadata fields allowed by your organization's git metadata settings. If those settings are absent, git metadata is not collected unless this option is set.
+   */
+  gitMetadataSettings?: GitMetadataSettings;
+
+  /**
+   * Optionally explicitly specify the git metadata for this experiment. This takes precedence over `gitMetadataSettings` if specified.
+   */
+  repoInfo?: RepoInfo;
+
+  /**
+   * Optionally supply a custom function to specifically handle score values when tasks or scoring functions have errored.
+   * A default implementation is exported as `defaultErrorScoreHandler` which will log a 0 score to the root span for any scorer that was not run.
+   */
+  errorScoreHandler?: ErrorScoreHandler;
+
+  /**
+   * Whether to summarize the scores of the experiment after it has run.
+   * Defaults to true.
+   */
+  summarizeScores?: boolean;
+
+  /**
+   * Flushes spans before calling scoring functions
+   */
+  flushBeforeScoring?: boolean;
+}
+
+export interface EvalResultWithSummary<
+  Input,
+  Output,
+  Expected,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+> {
+  summary: ExperimentSummary;
+  results: EvalResult<Input, Output, Expected, Metadata>[];
+}
+
+export type { ReporterBody } from "./reporters/types";
+
+async function getPersistedBaseExperimentId(
+  experiment: Experiment,
+): Promise<string | undefined> {
+  try {
+    return await experiment._getBaseExperimentId();
+  } catch {
+    return undefined;
+  }
+}
+
+function makeEvalName(projectName: string, experimentName?: string) {
+  let out = projectName;
+  if (experimentName) {
+    out += ` [experimentName=${experimentName}]`;
+  }
+  return out;
+}
+
+export type EvaluatorDef<
+  Input,
+  Output,
+  Expected,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+  Parameters extends EvalParameters = EvalParameters,
+> = {
+  projectName: string;
+  evalName: string;
+} & Evaluator<Input, Output, Expected, Metadata, Parameters>;
+
+type EvaluatorFile = {
+  functions: CodeFunction<
+    unknown,
+    unknown,
+    GenericFunction<unknown, unknown>
+  >[];
+  prompts: CodePrompt[];
+  parameters?: CodeParameters[];
+  evaluators: {
+    [evalName: string]: {
+      evaluator: EvaluatorDef<
+        unknown,
+        unknown,
+        unknown,
+        BaseMetadata,
+        EvalParameters
+      >;
+      reporter?: ReporterDef<unknown> | string;
+    };
+  };
+  reporters: { [reporterName: string]: ReporterDef<unknown> };
+};
+
+function initExperiment<IsOpen extends boolean = false>(
+  state: BraintrustState | undefined,
+  options: Readonly<FullInitOptions<IsOpen>> = {},
+) {
+  return _initExperiment({
+    state,
+    ...options,
+    setCurrent: false,
+  });
+}
+
+async function getExperimentParametersRef(
+  parameters:
+    | EvalParameters
+    | RemoteEvalParameters<boolean, boolean>
+    | Promise<RemoteEvalParameters<boolean, boolean>>
+    | undefined,
+): Promise<ParametersRef | undefined> {
+  if (!parameters) {
+    return undefined;
+  }
+
+  const resolvedParameters =
+    parameters instanceof Promise ? await parameters : parameters;
+
+  if (!RemoteEvalParameters.isParameters(resolvedParameters)) {
+    return undefined;
+  }
+
+  if (resolvedParameters.id === undefined) {
+    return undefined;
+  }
+
+  return {
+    id: resolvedParameters.id,
+    version: resolvedParameters.version,
+  };
+}
+
+export async function _internalInitEvaluatorExperiment(
+  projectName: string,
+  evaluator: Evaluator<any, any, any, any, any>,
+  data: EvalData<any, any, any>,
+  options: {
+    disabled?: boolean;
+    experimentName?: string;
+    update?: boolean;
+  } = {},
+): Promise<Experiment | null> {
+  if (options.disabled) return null;
+  const { baseExperiment } = callEvaluatorData(data);
+  const parameters = await getExperimentParametersRef(evaluator.parameters);
+  return initExperiment(evaluator.state, {
+    ...(evaluator.projectId
+      ? { projectId: evaluator.projectId }
+      : { project: projectName }),
+    experiment: options.experimentName ?? evaluator.experimentName,
+    description: evaluator.description,
+    metadata: evaluator.metadata,
+    tags: evaluator.tags,
+    isPublic: evaluator.isPublic,
+    update: options.update ?? evaluator.update,
+    baseExperiment: evaluator.baseExperimentName ?? baseExperiment,
+    baseExperimentId: evaluator.baseExperimentId,
+    gitMetadataSettings: evaluator.gitMetadataSettings,
+    repoInfo: evaluator.repoInfo,
+    dataset: Dataset.isDataset(data) ? data : undefined,
+    parameters,
+  });
+}
+
+export function callEvaluatorData<
+  Input,
+  Expected,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+>(
+  data: EvalData<Input, Expected, Metadata>,
+): {
+  data: EvalData<Input, Expected, Metadata>;
+  baseExperiment: string | undefined;
+} {
+  const dataResult = typeof data === "function" ? data() : data;
+
+  let baseExperiment: string | undefined = undefined;
+  if ("_type" in dataResult && dataResult._type === "BaseExperiment") {
+    baseExperiment = dataResult.name;
+  }
+
+  return {
+    data: dataResult,
+    baseExperiment,
+  };
+}
+
+type SpanContext = {
+  currentSpan: typeof currentSpan;
+  startSpan: typeof startSpan;
+  withCurrent: typeof withCurrent;
+  NOOP_SPAN: typeof NOOP_SPAN;
+};
+
+function isAsyncIterable<T>(value: unknown): value is AsyncIterable<T> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    Symbol.asyncIterator in value &&
+    typeof value[Symbol.asyncIterator] === "function"
+  );
+}
+
+function isIterable<T>(value: unknown): value is Iterable<T> {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    Symbol.iterator in value &&
+    typeof value[Symbol.iterator] === "function"
+  );
+}
+
+export async function _internalResolveEvaluatorData(
+  evaluator: Pick<
+    EvaluatorDef<any, any, any, any, any>,
+    "data" | "projectName" | "projectId" | "state"
+  >,
+  experiment: Experiment | null,
+): Promise<AsyncIterable<EvalCase<any, any, any>>> {
+  if (typeof evaluator.data === "string") {
+    throw new Error("Unimplemented: string data paths");
+  }
+  let dataResult =
+    typeof evaluator.data === "function" ? evaluator.data() : evaluator.data;
+
+  if ("_type" in dataResult) {
+    if (dataResult._type !== "BaseExperiment") {
+      throw new Error("Invalid _type");
+    }
+    if (!experiment) {
+      throw new Error(
+        "Cannot use BaseExperiment() without connecting to Braintrust (you most likely set --no-send-logs)",
+      );
+    }
+    let name = dataResult.name;
+    if (isEmpty(name)) {
+      const baseExperiment = await experiment.fetchBaseExperiment();
+      if (!baseExperiment) {
+        throw new Error("BaseExperiment() failed to fetch base experiment");
+      }
+      name = baseExperiment.name;
+    }
+
+    dataResult = initExperiment(evaluator.state, {
+      ...(evaluator.projectId
+        ? { projectId: evaluator.projectId }
+        : { project: evaluator.projectName }),
+      experiment: name,
+      open: true,
+    }).asDataset();
+  }
+
+  const resolvedDataResult =
+    dataResult instanceof Promise ? await dataResult : dataResult;
+  if (isAsyncIterable<EvalCase<any, any, any>>(resolvedDataResult)) {
+    return resolvedDataResult;
+  }
+  if (
+    Array.isArray(resolvedDataResult) ||
+    isIterable<EvalCase<any, any, any>>(resolvedDataResult)
+  ) {
+    const iterable = resolvedDataResult as Iterable<EvalCase<any, any, any>>;
+    return (async function* () {
+      for (const datum of iterable) yield datum;
+    })();
+  }
+  throw new Error(
+    "Evaluator data must be an array, iterable, or async iterable",
+  );
+}
+
+declare global {
+  var _evals: EvaluatorFile;
+
+  var _spanContext: SpanContext | undefined;
+
+  var _lazy_load: boolean;
+}
+
+export function getEvaluatorRegistry(): EvaluatorFile {
+  return (globalThis._evals ??= {
+    functions: [],
+    prompts: [],
+    parameters: [],
+    evaluators: {},
+    reporters: {},
+  });
+}
+
+interface EvalOptions<EvalReport, Parameters extends EvalParameters> {
+  /**
+   * A `Reporter` which you can use to summarize progress after an Eval() runs.
+   */
+  reporter?: ReporterDef<EvalReport> | string;
+  /**
+   * Do not send logs to Braintrust. When true, the evaluation runs locally
+   * and builds a local summary instead of creating an experiment. Defaults to false.
+   */
+  noSendLogs?: boolean;
+  /**
+   * A callback function that will be called when an experiment is started with
+   * information about its project, experiment id, name, and other useful information.
+   * @param metadata
+   */
+  onStart?: (metadata: Omit<ExperimentSummary, "scores" | "metrics">) => void;
+  /**
+   * A function that will be called with progress events, which can be used to
+   * display intermediate progress.
+   *
+   * @param data
+   */
+  stream?: (data: SSEProgressEventData) => void;
+  /**
+   * If specified, instead of creating a new experiment object, the Eval() will populate
+   * the object or span specified by this parent.
+   */
+  parent?: string;
+  /**
+   * Specify this to create a custom progress-bar style reporter. Note that this interface
+   * is somewhat outdated, and may be removed in the future.
+   */
+  progress?: ProgressReporter;
+  /**
+   * The parameters to use for the evaluator.
+   */
+  parameters?: InferParameters<Parameters>;
+  /**
+   * Whether to retain the per-example Eval results and return them from Eval().
+   *
+   * When `true` (default): All evaluation results are collected in memory and returned,
+   * allowing inspection of individual test case inputs, outputs, scores, and metadata.
+   * This is convenient for interactive analysis but can consume significant memory for
+   * large datasets (e.g., millions of examples).
+   *
+   * When `false`: Individual results are not retained in memory. Only aggregate score
+   * statistics are computed incrementally. The returned `results` array will be empty,
+   * but the `summary` will still contain accurate score aggregates. This is suitable for:
+   * - Large-scale evaluations (millions of examples)
+   * - Memory-constrained environments
+   * - Scenarios where only aggregate metrics are needed
+   *
+   * Note: When `false`, you cannot access individual test case results after evaluation.
+   * If you need to inspect specific failures or outputs, keep this as `true`.
+   *
+   * Defaults to `true` for backwards compatibility.
+   *
+   * @example
+   * // Memory-efficient evaluation of a large dataset
+   * await Eval("large-eval", evaluator, {
+   *   returnResults: false  // Only keep aggregate scores
+   * });
+   */
+  returnResults?: boolean;
+  /**
+   * Whether to enable the span cache for this evaluation. The span cache stores span data on disk
+   * to minimize memory usage and allow scorers to read spans without server round-trips. Defaults to true.
+   * Set to false to disable caching if you are doing distributed evaluation or want to reduce disk I/O.
+   *
+   * @example
+   * // Disable span cache
+   * await Eval("my-eval", evaluator, {
+   *   enableCache: false
+   * });
+   */
+  enableCache?: boolean;
+}
+
+export function _initializeSpanContext(): void {
+  // This only needs to be set once, but Eval(), Task(), etc. are the only time
+  // we get to run code while importing a module, so use it to
+  // grab these values.
+  globalThis._spanContext = { currentSpan, withCurrent, startSpan, NOOP_SPAN };
+}
+
+export async function Eval<
+  Input,
+  Output,
+  Expected = void,
+  Metadata extends BaseMetadata = DefaultMetadataType,
+  EvalReport = boolean,
+  Parameters extends EvalParameters = EvalParameters,
+>(
+  name: string,
+  evaluator: Evaluator<Input, Output, Expected, Metadata, Parameters>,
+  reporterOrOpts?:
+    | ReporterDef<EvalReport>
+    | string
+    | EvalOptions<EvalReport, Parameters>,
+): Promise<EvalResultWithSummary<Input, Output, Expected, Metadata>> {
+  const options: EvalOptions<EvalReport, Parameters> = isEmpty(reporterOrOpts)
+    ? {}
+    : typeof reporterOrOpts === "string"
+      ? { reporter: reporterOrOpts }
+      : "name" in reporterOrOpts
+        ? { reporter: reporterOrOpts }
+        : reporterOrOpts;
+
+  let evalName = makeEvalName(name, evaluator.experimentName);
+  if (getEvaluatorRegistry().evaluators[evalName]) {
+    evalName = `${evalName}_${Object.keys(getEvaluatorRegistry().evaluators).length}`;
+  }
+  if (globalThis._lazy_load) {
+    getEvaluatorRegistry().evaluators[evalName] = {
+      // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+      evaluator: {
+        evalName,
+        projectName: name,
+        ...evaluator,
+      } as EvaluatorDef<
+        unknown,
+        unknown,
+        unknown,
+        BaseMetadata,
+        EvalParameters
+      >,
+      reporter: options.reporter,
+    };
+
+    _initializeSpanContext();
+
+    // Better to return this empty object than have an annoying-to-use signature
+    return {
+      summary: {
+        scores: {},
+        metrics: {},
+        projectName: "",
+        experimentName: "",
+      },
+      results: [],
+    };
+  }
+
+  const progressReporter = options.progress ?? new SimpleProgressReporter();
+  const shouldCollectResults = options.returnResults ?? true;
+
+  if (typeof options.reporter === "string") {
+    throw new Error(
+      "Must specify a reporter object, not a name. Can only specify reporter names when running 'bt eval'",
+    );
+  }
+
+  const resolvedReporter = options.reporter || defaultReporter;
+  try {
+    const { data } = callEvaluatorData(evaluator.data);
+    const experiment = await _internalInitEvaluatorExperiment(
+      name,
+      evaluator,
+      data,
+      { disabled: Boolean(options.parent || options.noSendLogs) },
+    );
+
+    // Resolve the experiment ID before any task (and therefore any span) exists.
+    // Everything that reads the parent synchronously depends on it: OTEL parent
+    // attributes, and the `braintrust.parent` baggage entry that `Span.inject` /
+    // `injectTraceContext` emit. Without this, the first span of a run would
+    // propagate trace identity with no destination, and the receiving process
+    // would silently start a fresh local trace instead.
+    if (experiment) {
+      await experiment._waitForId();
+    }
+
+    if (experiment && options.onStart) {
+      const summary = await experiment.summarize({ summarizeScores: false });
+      options.onStart(summary);
+    }
+
+    try {
+      const evalDef = {
+        evalName,
+        projectName: name,
+        ...evaluator,
+        data,
+      };
+      const enableCache = options.enableCache ?? true;
+      let ret;
+      if (options.parent) {
+        ret = await _internalWithParent(
+          options.parent,
+          () =>
+            runEvaluator(
+              null,
+              evalDef,
+              progressReporter,
+              options.stream,
+              options.parameters,
+              shouldCollectResults,
+              enableCache,
+            ),
+          evaluator.state,
+        );
+      } else {
+        ret = await runEvaluator(
+          experiment,
+          evalDef,
+          progressReporter,
+          options.stream,
+          options.parameters,
+          shouldCollectResults,
+          enableCache,
+        );
+      }
+      progressReporter.stop();
+      resolvedReporter.reportEval(evalDef, ret, {
+        verbose: true,
+        jsonl: false,
+      });
+      return ret;
+    } finally {
+      if (experiment) {
+        await experiment.flush().catch(sdkConsole.error);
+      } else if (options.parent) {
+        await flush({ state: evaluator.state }).catch(sdkConsole.error);
+      }
+    }
+  } finally {
+    progressReporter.stop();
+  }
+}
+
+export function Reporter<EvalReport>(
+  name: string,
+  reporter: ReporterBody<EvalReport>,
+): ReporterDef<EvalReport> {
+  const ret = { name, ...reporter };
+  if (getEvaluatorRegistry().reporters[name]) {
+    throw new Error(`Reporter ${name} already exists`);
+  }
+
+  if (globalThis._lazy_load) {
+    getEvaluatorRegistry().reporters[name] = ret;
+  }
+
+  return ret;
+}
+
+function scorerName(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  scorer: EvalScorer<any, any, any, any>,
+  scorer_idx: number,
+) {
+  return scorer.name || `scorer_${scorer_idx}`;
+}
+
+export function classifierName(
+  classifier: EvalClassifier<any, any, any, any>,
+  classifier_idx: number,
+): string {
+  return classifier.name || `classifier_${classifier_idx}`;
+}
+
+export async function _internalRunEvaluatorTask(
+  task: EvalTask<any, any, any, any, any>,
+  datum: EvalCase<any, any, any>,
+  trialIndex: number,
+  parameters: Record<string, unknown>,
+  span: Span,
+  reportProgress: (event: TaskProgressEvent) => void = () => undefined,
+  signal: AbortSignal = new AbortController().signal,
+): Promise<{
+  output: unknown;
+  metadata: Record<string, unknown>;
+  tags: string[];
+}> {
+  const metadata: Record<string, unknown> = {
+    ...("metadata" in datum ? datum.metadata : {}),
+  };
+  const hooks: EvalHooks<unknown, Record<string, unknown>, EvalParameters> = {
+    metadata,
+    expected: "expected" in datum ? datum.expected : undefined,
+    span,
+    parameters,
+    reportProgress,
+    trialIndex,
+    tags: [...(datum.tags ?? [])],
+    signal,
+  };
+  const output = await task(datum.input, hooks);
+  span.log({ output });
+  return {
+    output,
+    metadata: hooks.metadata,
+    tags: hooks.tags ?? [],
+  };
+}
+
+function buildSpanMetadata(
+  results: Array<{ name: string; metadata?: Record<string, unknown> }>,
+) {
+  return results.length === 1
+    ? results[0].metadata
+    : Object.fromEntries(
+        results.map((result) => [result.name, result.metadata]),
+      );
+}
+
+function buildSpanScores(
+  results: Array<{
+    name: string;
+    score: number | null;
+    metadata?: Record<string, unknown>;
+  }>,
+) {
+  const scoresRecord = Object.fromEntries(
+    results.map((result) => [result.name, result.score]),
+  );
+  return { resultMetadata: buildSpanMetadata(results), scoresRecord };
+}
+
+export function _internalPrepareEvaluatorScore(
+  scoreValue: OneOrMoreScores,
+  name: string,
+): {
+  results: Score[] | null;
+  output?: unknown;
+  metadata?: Record<string, unknown>;
+  scores?: Record<string, number | null>;
+} {
+  if (scoreValue === null) return { results: null };
+  if (Array.isArray(scoreValue)) {
+    const names = new Set<string>();
+    for (const score of scoreValue) {
+      if (!(typeof score === "object" && !isEmpty(score))) {
+        throw new Error(
+          `When returning an array of scores, each score must be a non-empty object. Got: ${JSON.stringify(score)}`,
+        );
+      }
+      if (typeof score.name !== "string") {
+        throw new Error(
+          `When returning an array of scores, each score must have a name. Got: ${JSON.stringify(score)}`,
+        );
+      }
+      if (names.has(score.name)) {
+        throw new Error(`Duplicate score name '${score.name}' in score array`);
+      }
+      names.add(score.name);
+    }
+  }
+  let results: Score[];
+  if (Array.isArray(scoreValue)) {
+    results = scoreValue;
+  } else if (typeof scoreValue === "object" && !isEmpty(scoreValue)) {
+    results = [{ ...scoreValue, name: scoreValue.name ?? name }];
+  } else {
+    results = [{ name, score: scoreValue }];
+  }
+  const { resultMetadata, scoresRecord } = buildSpanScores(results);
+  const fields = (score: Score) => {
+    const { metadata: _metadata, name: _name, ...rest } = score;
+    return rest;
+  };
+  return {
+    results,
+    output:
+      results.length === 1
+        ? fields(results[0])
+        : Object.fromEntries(
+            results.map((score) => [score.name ?? name, fields(score)]),
+          ),
+    metadata: resultMetadata,
+    scores: scoresRecord,
+  };
+}
+
+async function runInScorerSpan<T>(
+  rootSpan: Span,
+  spanName: string,
+  spanType: SpanTypeAttribute,
+  propagatedEvent: ReturnType<typeof makeScorerPropagatedEvent>,
+  eventInput: unknown,
+  fn: (span: Span) => Promise<T[] | null>,
+): Promise<
+  { kind: "score"; value: T[] | null } | { kind: "error"; value: unknown }
+> {
+  try {
+    const value = await rootSpan.traced(fn, {
+      name: spanName,
+      spanAttributes: { type: spanType, purpose: "scorer" },
+      propagatedEvent,
+      event: { input: eventInput },
+    });
+    return { kind: "score", value };
+  } catch (e) {
+    return { kind: "error", value: e };
+  }
+}
+
+function collectScoringResults<T extends { name: string }>(
+  runResults: Array<
+    { kind: "score"; value: T[] | null } | { kind: "error"; value: unknown }
+  >,
+  names: string[],
+  onResult: (result: T) => void,
+): { name: string; error: unknown }[] {
+  const failing: { name: string; error: unknown }[] = [];
+  runResults.forEach((r, i) => {
+    if (r.kind === "score") {
+      (r.value ?? []).forEach(onResult);
+    } else {
+      failing.push({ name: names[i], error: r.value });
+    }
+  });
+  return failing;
+}
+
+function validateClassificationResult(
+  value: unknown,
+  scorerName: string,
+): Classification {
+  if (!(typeof value === "object" && value !== null && !isEmpty(value))) {
+    throw new Error(
+      `When returning structured classifier results, each classification must be a non-empty object. Got: ${JSON.stringify(value)}`,
+    );
+  }
+  if (!("name" in value) || typeof value.name !== "string" || !value.name) {
+    const classification = value as Classification;
+    classification.name = scorerName;
+    return classification;
+  }
+  return value as Classification;
+}
+
+function toClassificationItem(c: Classification): ClassificationItem {
+  return {
+    id: c.id,
+    label: c.label ?? c.id,
+    ...(c.metadata !== undefined ? { metadata: c.metadata } : {}),
+  };
+}
+
+export function _internalPrepareEvaluatorClassification(
+  value: OneOrMoreClassifications,
+  name: string,
+): {
+  results: Classification[] | null;
+  output?: unknown;
+  metadata?: Record<string, unknown>;
+  classifications?: Record<string, ClassificationItem[]>;
+} {
+  if (value === null) return { results: null };
+  const results = (Array.isArray(value) ? value : [value]).map((result) =>
+    validateClassificationResult(result, name),
+  );
+  const classifications: Record<string, ClassificationItem[]> =
+    Object.create(null);
+  for (const result of results) {
+    (classifications[result.name] ??= []).push(toClassificationItem(result));
+  }
+  return {
+    results,
+    output:
+      results.length === 1
+        ? toClassificationItem(results[0])
+        : Object.fromEntries(
+            results.map((result) => [
+              result.name,
+              toClassificationItem(result),
+            ]),
+          ),
+    metadata: buildSpanMetadata(results),
+    classifications,
+  };
+}
+
+function logScoringFailures(
+  kind: string,
+  failures: { name: string; error: unknown }[],
+  metadata: Record<string, unknown>,
+  rootSpan: Span,
+  state: BraintrustState | undefined,
+): string[] {
+  if (!failures.length) return [];
+  const errorMap = Object.fromEntries(
+    failures.map(({ name, error }) => [
+      name,
+      error instanceof Error ? error.stack : `${error}`,
+    ]),
+  );
+  metadata[`${kind}_errors`] = errorMap;
+  rootSpan.log({ metadata: { [`${kind}_errors`]: errorMap } });
+  debugLogger.forState(state).warn(
+    `Found exceptions for the following ${kind}s: ${Object.keys(errorMap).join(", ")}`,
+    failures.map((f) => f.error),
+  );
+  return Object.keys(errorMap);
+}
+
+export async function runEvaluator(
+  experiment: Experiment | null,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  evaluator: EvaluatorDef<any, any, any, any, any>,
+  progressReporter: ProgressReporter,
+  stream: ((data: SSEProgressEventData) => void) | undefined,
+  parameters?: InferParameters<EvalParameters>,
+  collectResults = true,
+  enableCache = true,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+): Promise<EvalResultWithSummary<any, any, any, any>> {
+  if (!evaluator.scores && !evaluator.classifiers) {
+    throw new Error(
+      "Evaluator must include at least one of `scores` or `classifiers`",
+    );
+  }
+  return await runEvaluatorInternal(
+    experiment,
+    evaluator,
+    progressReporter,
+    stream,
+    parameters,
+    collectResults,
+    enableCache,
+  );
+}
+
+export const defaultErrorScoreHandler: ErrorScoreHandler = ({
+  rootSpan,
+  data: _,
+  unhandledScores,
+}) => {
+  const scores = Object.fromEntries(unhandledScores.map((s) => [s, 0]));
+  rootSpan.log({ scores });
+  return scores;
+};
+
+async function runEvaluatorInternal(
+  experiment: Experiment | null,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  evaluator: EvaluatorDef<any, any, any, any>,
+  progressReporter: ProgressReporter,
+  stream: ((data: SSEProgressEventData) => void) | undefined,
+  parameters: InferParameters<EvalParameters> | undefined,
+  collectResults: boolean,
+  enableCache: boolean,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+): Promise<EvalResultWithSummary<any, any, any, any>> {
+  // Start span cache for this eval (it's disabled by default to avoid temp files outside of evals)
+  // Only start if enableCache is true (default)
+  if (enableCache) {
+    (evaluator.state ?? _internalGetGlobalState())?.spanCache?.start();
+  }
+  try {
+    parameters = await validateParameters(
+      parameters ?? {},
+      evaluator.parameters,
+    );
+    const dataIterable = await _internalResolveEvaluatorData(
+      evaluator,
+      experiment,
+    );
+
+    progressReporter.start(evaluator.evalName, 0);
+
+    const experimentIdPromise: Promise<string | undefined> | undefined =
+      experiment
+        ? (async () => {
+            try {
+              return await experiment.id;
+            } catch {
+              return undefined;
+            }
+          })()
+        : undefined;
+
+    const collectedResults: EvalResult<any, any, any, any>[] = [];
+    const localScoreAccumulator: ScoreAccumulator | null = experiment
+      ? null
+      : {};
+    // Aborted on timeout or when `evaluator.signal` aborts. Tasks observe it
+    // through `hooks.signal`; the eval itself uses it to stop scheduling trials.
+    const abortController = new AbortController();
+    const abortSignal = abortController.signal;
+    let scheduledTrials = 0;
+    const q = queue(
+      async ({
+        datum,
+        trialIndex,
+      }: {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        datum: EvalCase<any, any, any>;
+        trialIndex: number;
+      }) => {
+        // Trials that were queued but not started before the abort are skipped.
+        if (abortSignal.aborted) {
+          return;
+        }
+        const eventDataset: Dataset | undefined = experiment
+          ? experiment.dataset
+          : Dataset.isDataset(evaluator.data)
+            ? evaluator.data
+            : undefined;
+        const inlineDatasetOrigin: ObjectReference | undefined =
+          eventDataset && datum.id && datum._xact_id
+            ? {
+                object_type: "dataset",
+                object_id: await eventDataset.id,
+                id: datum.id,
+                created: datum.created,
+                _xact_id: datum._xact_id,
+              }
+            : undefined;
+        const parsedDatumOrigin = ObjectReferenceSchema.safeParse(datum.origin);
+        const origin =
+          inlineDatasetOrigin ??
+          (parsedDatumOrigin?.success ? parsedDatumOrigin.data : undefined);
+        const upsertId =
+          datum.upsert_id && trialIndex > 0
+            ? uuidv5(
+                `braintrust:eval:${datum.upsert_id}:trial:${trialIndex}`,
+                uuidv5.URL,
+              )
+            : datum.upsert_id;
+
+        const baseEvent: StartSpanArgs = {
+          name: "eval",
+          spanAttributes: {
+            type: SpanTypeAttribute.EVAL,
+          },
+          event: {
+            input: datum.input,
+            expected: "expected" in datum ? datum.expected : undefined,
+            tags: datum.tags,
+            origin,
+            ...(upsertId ? { id: upsertId } : {}),
+          },
+        };
+
+        const callback = async (rootSpan: Span) => {
+          const state = evaluator.state ?? _internalGetGlobalState();
+          const ensureSpansFlushed = async () => {
+            // Flush native Braintrust spans
+            if (experiment) {
+              await flush({ state: experiment.loggingState });
+            } else if (state) {
+              await flush({ state });
+            } else {
+              await flush();
+            }
+
+            // Also flush OTEL spans if registered
+            if (state) {
+              await state.flushOtel();
+            }
+          };
+
+          const parentStr = state.currentParent.getStore();
+          // The eval framework only ever sets a slug string here; a W3C
+          // trace-context object (from extractTraceContextFromHeaders) is not
+          // expected in this path, so it is treated as no parent.
+          // SpanComponentsV4.fromStr decodes both V4 (default) and older V3
+          // slugs, so it works regardless of the active export version.
+          const parentComponents =
+            typeof parentStr === "string"
+              ? SpanComponentsV4.fromStr(parentStr)
+              : null;
+
+          const trace = state
+            ? new LocalTrace({
+                objectType: parentComponents
+                  ? spanObjectTypeV3ToTypedString(
+                      parentComponents.data.object_type,
+                    )
+                  : "experiment",
+                objectId:
+                  parentComponents?.data.object_id ??
+                  (experimentIdPromise
+                    ? ((await experimentIdPromise) ?? "")
+                    : ""),
+                rootSpanId: rootSpan.rootSpanId,
+                ensureSpansFlushed,
+                state,
+              })
+            : undefined;
+
+          let metadata: Record<string, unknown> = {};
+          const expected = "expected" in datum ? datum.expected : undefined;
+          let output: unknown = undefined;
+          let error: unknown | undefined = undefined;
+          let tags: string[] = [];
+          const scores: Record<string, number | null> = Object.create(null);
+          const classifications: Record<string, ClassificationItem[]> =
+            Object.create(null);
+          const scorerNames = (evaluator.scores ?? []).map(scorerName);
+          const classifierNames = (evaluator.classifiers ?? []).map(
+            classifierName,
+          );
+          let unhandledScores: string[] | null = scorerNames;
+          try {
+            const taskResult = await rootSpan.traced(
+              (span: Span) =>
+                _internalRunEvaluatorTask(
+                  evaluator.task,
+                  datum,
+                  trialIndex,
+                  parameters ?? {},
+                  span,
+                  (event) => {
+                    stream?.({
+                      ...event,
+                      id: rootSpan.id,
+                      origin: baseEvent.event?.origin,
+                      name: evaluator.evalName,
+                      object_type: "task",
+                    });
+                  },
+                  abortSignal,
+                ),
+              {
+                name: "task",
+                spanAttributes: { type: SpanTypeAttribute.TASK },
+                event: { input: datum.input },
+              },
+            );
+            output = taskResult.output;
+            metadata = taskResult.metadata;
+            tags = taskResult.tags;
+            if (tags.length) {
+              rootSpan.log({ output, metadata, expected, tags });
+            } else {
+              rootSpan.log({ output, metadata, expected });
+            }
+
+            if (evaluator.flushBeforeScoring) {
+              await rootSpan.flush();
+            }
+
+            const scoringArgs = {
+              id: datum.id,
+              input: datum.input,
+              expected: "expected" in datum ? datum.expected : undefined,
+              metadata,
+              output,
+              tags,
+              trace,
+            };
+            const { trace: _trace, ...scoringArgsForLogging } = scoringArgs;
+            const propagatedEvent = makeScorerPropagatedEvent(
+              await rootSpan.export(),
+            );
+
+            const [scoreResults, classificationResults] = await Promise.all([
+              Promise.all(
+                (evaluator.scores ?? []).map((score, score_idx) =>
+                  runInScorerSpan(
+                    rootSpan,
+                    scorerNames[score_idx],
+                    SpanTypeAttribute.SCORE,
+                    propagatedEvent,
+                    scoringArgsForLogging,
+                    async (span) => {
+                      const scoreValue = await Promise.resolve(
+                        score(scoringArgs),
+                      );
+                      const prepared = _internalPrepareEvaluatorScore(
+                        scoreValue,
+                        scorerNames[score_idx],
+                      );
+                      if (prepared.results === null) return null;
+                      span.log({
+                        output: prepared.output,
+                        metadata: prepared.metadata,
+                        scores: prepared.scores,
+                      });
+                      return prepared.results;
+                    },
+                  ),
+                ),
+              ),
+              Promise.all(
+                (evaluator.classifiers ?? []).map((classifier, idx) =>
+                  runInScorerSpan(
+                    rootSpan,
+                    classifierNames[idx],
+                    SpanTypeAttribute.CLASSIFIER,
+                    propagatedEvent,
+                    scoringArgsForLogging,
+                    async (span) => {
+                      const classifierValue = await Promise.resolve(
+                        classifier(scoringArgs),
+                      );
+                      const prepared = _internalPrepareEvaluatorClassification(
+                        classifierValue,
+                        classifierNames[idx],
+                      );
+                      if (prepared.results === null) return null;
+                      span.log({
+                        output: prepared.output,
+                        metadata: prepared.metadata,
+                      });
+                      return prepared.results;
+                    },
+                  ),
+                ),
+              ),
+            ]);
+
+            const failingScorers = collectScoringResults(
+              scoreResults,
+              scorerNames,
+              (result) => {
+                scores[result.name] = result.score;
+              },
+            );
+
+            const failingClassifiers = collectScoringResults(
+              classificationResults,
+              classifierNames,
+              (result) => {
+                const item = toClassificationItem(result);
+                if (!classifications[result.name]) {
+                  classifications[result.name] = [];
+                }
+                classifications[result.name].push(item);
+              },
+            );
+
+            if (Object.keys(classifications).length > 0) {
+              rootSpan.log({ classifications });
+            }
+
+            const failedScorerNames = logScoringFailures(
+              "scorer",
+              failingScorers,
+              metadata,
+              rootSpan,
+              evaluator.state,
+            );
+            unhandledScores = failedScorerNames.length
+              ? failedScorerNames
+              : null;
+            logScoringFailures(
+              "classifier",
+              failingClassifiers,
+              metadata,
+              rootSpan,
+              evaluator.state,
+            );
+          } catch (e) {
+            logSpanError(rootSpan, e);
+            error = e;
+          } finally {
+            progressReporter.increment(evaluator.evalName);
+          }
+
+          const mergedScores = {
+            ...(evaluator.errorScoreHandler && unhandledScores
+              ? evaluator.errorScoreHandler({
+                  rootSpan,
+                  data: datum,
+                  unhandledScores,
+                })
+              : undefined),
+            ...scores,
+          } as Record<string, number | null>;
+
+          if (localScoreAccumulator) {
+            accumulateScores(localScoreAccumulator, mergedScores);
+          }
+
+          if (collectResults) {
+            const baseResult = {
+              input: datum.input,
+              ...("expected" in datum ? { expected: datum.expected } : {}),
+              output,
+              tags: tags.length ? tags : undefined,
+              metadata,
+              error,
+              origin: baseEvent.event?.origin,
+            };
+            collectedResults.push({
+              ...baseResult,
+              scores: mergedScores,
+              ...(Object.keys(classifications).length > 0
+                ? { classifications }
+                : {}),
+            });
+          }
+        };
+
+        if (!experiment) {
+          // This will almost always be a no-op span, but it means that if the Eval
+          // is run in the context of a different type of span, it will be logged.
+          const { parent: _ignoredParent, ...spanEvent } = baseEvent;
+          return await traced(callback, {
+            ...spanEvent,
+            state: evaluator.state,
+          });
+        } else {
+          const { parent: _ignoredParent, ...spanEvent } = baseEvent;
+          const result = await experiment.traced(callback, spanEvent);
+          // Flush logs to provide backpressure and prevent memory accumulation
+          // when maxConcurrency is set. Only flush when pending data exceeds the
+          // byte threshold, avoiding excessive sequential round-trips for small
+          // payloads while still bounding memory usage for large ones.
+          const bgLogger = experiment.loggingState.bgLogger();
+          if (
+            evaluator.maxConcurrency !== undefined &&
+            bgLogger.pendingFlushBytes() >= bgLogger.flushBackpressureBytes()
+          ) {
+            await experiment.flush();
+          }
+          return result;
+        }
+      },
+      Math.max(evaluator.maxConcurrency ?? Number.MAX_SAFE_INTEGER, 1),
+    );
+
+    const abortOnSignal = () =>
+      abortController.abort(new InternalAbortError("Evaluator aborted"));
+    if (evaluator.signal?.aborted) {
+      abortOnSignal();
+    } else {
+      evaluator.signal?.addEventListener("abort", abortOnSignal, {
+        once: true,
+      });
+    }
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    if (evaluator.timeout !== undefined) {
+      const abortOnTimeout = () =>
+        abortController.abort(new InternalAbortError("Evaluator timed out"));
+      if (evaluator.timeout <= 0) {
+        abortOnTimeout();
+      } else {
+        timeoutId = setTimeout(abortOnTimeout, evaluator.timeout);
+      }
+    }
+
+    const queueErrors: unknown[] = [];
+    const enqueuePromise = (async () => {
+      if (abortSignal.aborted) {
+        return;
+      }
+      for await (const datum of dataIterable) {
+        if (abortSignal.aborted) {
+          break;
+        }
+        const trialCount = datum.trialCount ?? evaluator.trialCount ?? 1;
+        for (let trialIndex = 0; trialIndex < trialCount; trialIndex++) {
+          if (abortSignal.aborted) {
+            break;
+          }
+          scheduledTrials++;
+          progressReporter.setTotal?.(evaluator.evalName, scheduledTrials);
+          q.pushAsync({ datum, trialIndex }).catch((e) => {
+            if (queueErrors.length < 5) {
+              // only keep the first 5 errors to avoid unbounded growth
+              queueErrors.push(e);
+            }
+          });
+        }
+      }
+    })();
+
+    // Wait for all trials to finish. On abort, the data loop stops and queued
+    // trials are skipped, so this settles once in-flight tasks and scorers do.
+    // We only reject after that, so no work started by this eval outlives it.
+    try {
+      try {
+        await enqueuePromise;
+      } catch (e) {
+        if (!abortSignal.aborted) {
+          throw e;
+        }
+        queueErrors.push(e);
+      }
+      if (!q.idle()) {
+        await q.drain();
+      }
+
+      if (abortSignal.aborted) {
+        const reason: InternalAbortError = abortSignal.reason;
+        if (iso.getEnv("BRAINTRUST_VERBOSE")) {
+          debugLogger
+            .forState(evaluator.state)
+            .warn("Evaluator cancelled:", reason.message);
+        }
+        throw queueErrors.length > 0
+          ? new AggregateError([reason, ...queueErrors], reason.message)
+          : reason;
+      }
+      if (queueErrors.length > 0) {
+        throw new AggregateError(
+          queueErrors,
+          `Encountered ${queueErrors.length} unhandled task errors`,
+        );
+      }
+    } catch (e) {
+      // If the data loop failed, drop the trials that are still queued.
+      q.kill();
+      throw e;
+    } finally {
+      clearTimeout(timeoutId);
+      evaluator.signal?.removeEventListener("abort", abortOnSignal);
+
+      // Ensure results are cleared if not collecting to free memory
+      if (!collectResults) {
+        collectedResults.length = 0;
+      }
+    }
+
+    const comparisonExperimentId = experiment
+      ? (evaluator.baseExperimentId ??
+        (await getPersistedBaseExperimentId(experiment)))
+      : undefined;
+
+    const summary = experiment
+      ? await experiment.summarize({
+          summarizeScores: evaluator.summarizeScores,
+          ...(comparisonExperimentId !== undefined
+            ? { comparisonExperimentId }
+            : {}),
+        })
+      : buildLocalSummary(
+          evaluator,
+          collectResults ? collectedResults : [],
+          localScoreAccumulator ?? undefined,
+        );
+
+    return {
+      summary,
+      results: collectResults ? collectedResults : [],
+    };
+  } finally {
+    // Clean up disk-based span cache after eval completes and stop caching
+    // Only if it was enabled
+    if (enableCache) {
+      const spanCache = (evaluator.state ?? _internalGetGlobalState())
+        ?.spanCache;
+      spanCache?.dispose();
+      spanCache?.stop();
+    }
+  }
+}
+
+const warning = (text: string) => `Warning: ${text}`;
+
+export function logError(e: unknown, verbose: boolean): void {
+  if (!verbose) {
+    sdkConsole.error(`${e}`);
+  } else {
+    sdkConsole.error(e);
+  }
+}
+
+type ScoreAccumulator = {
+  [name: string]: { total: number; count: number };
+};
+
+function accumulateScores(
+  accumulator: ScoreAccumulator,
+  scores: Record<string, number | null> | undefined,
+) {
+  if (!scores) {
+    return;
+  }
+  for (const [name, score] of Object.entries(scores)) {
+    if (score === null || score === undefined) {
+      continue;
+    }
+    const existing = accumulator[name] ?? { total: 0, count: 0 };
+    accumulator[name] = {
+      total: existing.total + score,
+      count: existing.count + 1,
+    };
+  }
+}
+
+function ensureScoreAccumulator(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  results: EvalResult<any, any, any, any>[],
+) {
+  const accumulator: ScoreAccumulator = Object.create(null);
+  for (const result of results) {
+    accumulateScores(accumulator, result.scores);
+  }
+  return accumulator;
+}
+
+export function buildLocalSummary(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  evaluator: EvaluatorDef<any, any, any, any>,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  results: EvalResult<any, any, any, any>[],
+  precomputedScores?: ScoreAccumulator,
+): ExperimentSummary {
+  const scoresByName = precomputedScores ?? ensureScoreAccumulator(results);
+
+  return {
+    projectName: evaluator.projectName,
+    experimentName: evaluator.evalName,
+    scores: Object.fromEntries(
+      Object.entries(scoresByName).map(([name, { total, count }]) => [
+        name,
+        {
+          name,
+          score: count === 0 ? 0 : total / count,
+          improvements: 0,
+          regressions: 0,
+        },
+      ]),
+    ),
+  };
+}
+
+function reportFailures<Input, Output, Expected, Metadata extends BaseMetadata>(
+  evaluator: EvaluatorDef<Input, Output, Expected, Metadata>,
+  failingResults: EvalResult<Input, Output, Expected, Metadata>[],
+  { verbose, jsonl }: ReporterOpts,
+) {
+  if (failingResults.length > 0) {
+    // TODO: We may want to support a non-strict mode (and make this the "strict" behavior), so that
+    // users can still log imperfect evaluations. In the meantime, they should handle these cases inside
+    // of their tasks.
+    sdkConsole.error(
+      warning(
+        `Evaluator ${evaluator.evalName} failed with ${failingResults.length} error${failingResults.length === 1 ? "" : "s"}. This evaluation ("${evaluator.evalName}") will not be fully logged.`,
+      ),
+    );
+    if (jsonl) {
+      sdkConsole.log(
+        JSON.stringify({
+          evaluatorName: evaluator.evalName,
+          errors: failingResults.map(
+            (r) => `${r.error instanceof Error ? r.error.stack : r.error}`,
+          ),
+        }),
+      );
+    } else {
+      for (const result of failingResults) {
+        logError(result.error, verbose);
+      }
+    }
+    if (!verbose && !jsonl) {
+      sdkConsole.error(
+        warning(
+          "Use --debug-logging debug to see full stack traces and troubleshooting details.",
+        ),
+      );
+    }
+  }
+}
+
+/**
+ * The default reporter for Braintrust evaluations. This reporter will log the results
+ * of each evaluation to the console, and will return false (i.e. fail) if any of the
+ * evaluations return an error.
+ */
+/**
+ * Simple plain-text reporter for framework - no fancy formatting dependencies
+ */
+const defaultReporter: ReporterDef<boolean> = {
+  name: "Braintrust default reporter",
+  async reportEval(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    evaluator: EvaluatorDef<any, any, any, any>,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    result: EvalResultWithSummary<any, any, any, any>,
+    { verbose, jsonl }: ReporterOpts,
+  ) {
+    const { results, summary } = result;
+    const failingResults = results.filter(
+      (r: { error: unknown }) => r.error !== undefined,
+    );
+
+    if (failingResults.length > 0) {
+      reportFailures(evaluator, failingResults, { verbose, jsonl });
+    }
+
+    if (jsonl) {
+      iso.writeln(JSON.stringify(summary));
+    } else {
+      // Simple plain-text output without fancy formatting
+      iso.writeln("Experiment summary");
+      iso.writeln("==================");
+
+      if (summary.comparisonExperimentName) {
+        iso.writeln(
+          `${summary.comparisonExperimentName} (baseline) <- ${summary.experimentName} (comparison)`,
+        );
+        iso.writeln("");
+      }
+
+      const hasScores = Object.keys(summary.scores).length > 0;
+      const hasMetrics = Object.keys(summary.metrics ?? {}).length > 0;
+      const hasComparison = !!summary.comparisonExperimentName;
+
+      if (hasScores || hasMetrics) {
+        if (hasComparison) {
+          iso.writeln(
+            "Name                Value      Change     Improvements Regressions",
+          );
+          iso.writeln(
+            "----------------------------------------------------------------",
+          );
+        }
+
+        // Scores
+        for (const score of Object.values(summary.scores)) {
+          const scorePercent = (score.score * 100).toFixed(2);
+          const scoreValue = `${scorePercent}%`;
+
+          if (hasComparison) {
+            let diffString = "-";
+            if (!isEmpty(score.diff)) {
+              const diffPercent = (score.diff! * 100).toFixed(2);
+              const diffSign = score.diff! > 0 ? "+" : "";
+              diffString = `${diffSign}${diffPercent}%`;
+            }
+
+            const improvements =
+              score.improvements > 0 ? score.improvements.toString() : "-";
+            const regressions =
+              score.regressions > 0 ? score.regressions.toString() : "-";
+
+            iso.writeln(
+              `${score.name.padEnd(18)} ${scoreValue.padStart(10)} ${diffString.padStart(10)} ${improvements.padStart(12)} ${regressions.padStart(11)}`,
+            );
+          } else {
+            iso.writeln(`${score.name.padEnd(20)} ${scoreValue.padStart(15)}`);
+          }
+        }
+
+        // Metrics
+        for (const metric of Object.values(summary.metrics ?? {})) {
+          const fractionDigits = Number.isInteger(metric.metric) ? 0 : 2;
+          const formattedValue = metric.metric.toFixed(fractionDigits);
+          const metricValue =
+            metric.unit === "$"
+              ? `${metric.unit}${formattedValue}`
+              : `${formattedValue}${metric.unit}`;
+
+          if (hasComparison) {
+            let diffString = "-";
+            if (!isEmpty(metric.diff)) {
+              const diffPercent = (metric.diff! * 100).toFixed(2);
+              const diffSign = metric.diff! > 0 ? "+" : "";
+              diffString = `${diffSign}${diffPercent}%`;
+            }
+
+            const improvements =
+              metric.improvements > 0 ? metric.improvements.toString() : "-";
+            const regressions =
+              metric.regressions > 0 ? metric.regressions.toString() : "-";
+
+            iso.writeln(
+              `${metric.name.padEnd(18)} ${metricValue.padStart(10)} ${diffString.padStart(10)} ${improvements.padStart(12)} ${regressions.padStart(11)}`,
+            );
+          } else {
+            iso.writeln(
+              `${metric.name.padEnd(20)} ${metricValue.padStart(15)}`,
+            );
+          }
+        }
+      }
+
+      if (summary.experimentUrl) {
+        iso.writeln("");
+        iso.writeln(`View results for ${summary.experimentName}`);
+        iso.writeln(`See results at ${summary.experimentUrl}`);
+      }
+    }
+    iso.writeln("");
+    return failingResults.length === 0;
+  },
+  async reportRun(evalReports: boolean[]) {
+    return evalReports.every((r) => r);
+  },
+};

@@ -1,0 +1,31 @@
+{
+  "name": "@braintrust/js-e2e-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "node ./scripts/run-e2e-tests.mjs",
+    "test:e2e:update": "node ./scripts/run-e2e-tests.mjs --update",
+    "test:e2e:record": "node ./scripts/run-record-tests.mjs",
+    "test:e2e:cassettes": "node ./scripts/run-e2e-tests.mjs --check-cassettes"
+  },
+  "devDependencies": {
+    "@braintrust/audio": "workspace:^",
+    "@braintrust/browser": "workspace:^",
+    "@braintrust/deepseek-harness": "workspace:^",
+    "@braintrust/otel": "workspace:^",
+    "@opentelemetry/api": ">=1.9.0",
+    "@opentelemetry/context-async-hooks": ">=1.9.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.217.0",
+    "@opentelemetry/sdk-trace-base": ">=1.9.0",
+    "@types/node": "^20.10.5",
+    "@types/ws": "^8.18.2",
+    "braintrust": "workspace:^",
+    "test-cassettes": "workspace:^",
+    "tsx": "^4.21.0",
+    "typescript": "5.4.4",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:",
+    "ws": "^8.21.3",
+    "zod": "4.3.6"
+  }
+}

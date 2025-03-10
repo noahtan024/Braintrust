@@ -1,0 +1,63 @@
+{
+  "name": "@braintrust/otel",
+  "version": "2.0.0",
+  "description": "SDK for integrating Braintrust with OpenTelemetry",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "vp run compile",
+    "check:typings": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
+    "watch": "vp pack --watch",
+    "clean": "rm -r dist/*",
+    "test": "pnpm test:v1 && pnpm test:v2 && pnpm test:v3",
+    "test:v1": "cd otel-v1 && pnpm test",
+    "test:v2": "cd otel-v2 && pnpm test",
+    "yalc:publish": "yalc publish",
+    "test:v3": "cd otel-v3 && pnpm test"
+  },
+  "author": "Braintrust Data Inc.",
+  "license": "MIT",
+  "devDependencies": {
+    "@opentelemetry/context-async-hooks": "2.6.1",
+    "@types/node": "^22.15.21",
+    "braintrust": "workspace:*",
+    "typescript": "5.5.4",
+    "vite-plus": "catalog:",
+    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/core": "2.0.0",
+    "@opentelemetry/sdk-trace-base": "2.0.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.200.0",
+    "@opentelemetry/resources": "2.0.0"
+  },
+  "peerDependencies": {
+    "@opentelemetry/api": "^1.9.0",
+    "braintrust": "workspace:^4.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/braintrustdata/braintrust-sdk-javascript.git",
+    "directory": "integrations/otel-js"
+  },
+  "homepage": "https://docs.braintrust.dev",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "provenance": true
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ]
+}

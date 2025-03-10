@@ -1,0 +1,4 @@
+{
+  "js/ts.tsdk.promptToUseWorkspaceVersion": false,
+  "js/ts.tsdk.path": "js/node_modules/typescript/lib"
+}

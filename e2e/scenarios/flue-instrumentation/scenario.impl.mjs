@@ -1,0 +1,182 @@
+import { spawn } from "node:child_process";
+import { createServer } from "node:net";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { SCENARIO_NAME } from "./constants.mjs";
+
+const flueCliPackageName = process.env.FLUE_CLI_PACKAGE_NAME ?? "@flue/cli";
+const flueCliPath = path.join(
+  path.dirname(
+    path.dirname(
+      fileURLToPath(import.meta.resolve(`${flueCliPackageName}/config`)),
+    ),
+  ),
+  "bin",
+  "flue.mjs",
+);
+
+function workflowPayload() {
+  return {
+    metadata: {
+      scenario: SCENARIO_NAME,
+      testRunId: process.env.BRAINTRUST_E2E_RUN_ID,
+    },
+    scenario: SCENARIO_NAME,
+  };
+}
+
+export async function runFlueInstrumentationScenario() {
+  const outputDir = path.join(process.cwd(), ".flue-build", "explicit");
+  await runFlueCli([
+    "build",
+    "--target",
+    "node",
+    "--root",
+    process.cwd(),
+    "--output",
+    outputDir,
+  ]);
+
+  const port = await getFreePort();
+  const child = spawn(process.execPath, [path.join(outputDir, "server.mjs")], {
+    cwd: process.cwd(),
+    env: {
+      ...process.env,
+      PORT: String(port),
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  let stdout = "";
+  let stderr = "";
+  child.stdout.on("data", (chunk) => {
+    stdout += chunk.toString();
+  });
+  child.stderr.on("data", (chunk) => {
+    stderr += chunk.toString();
+  });
+
+  try {
+    await waitForFlueServer(child, () => ({ stderr, stdout }));
+    const workflowResponse = await fetch(
+      `http://127.0.0.1:${port}/workflows/instrumentation?wait=result`,
+      {
+        body: JSON.stringify(workflowPayload()),
+        headers: { "content-type": "application/json" },
+        method: "POST",
+      },
+    );
+    if (!workflowResponse.ok) {
+      throw new Error(
+        `workflow request failed with ${workflowResponse.status}\n${await workflowResponse.text()}`,
+      );
+    }
+    await workflowResponse.arrayBuffer();
+
+    const flushResponse = await fetch(
+      `http://127.0.0.1:${port}/__braintrust_flush`,
+      { method: "POST" },
+    );
+    if (!flushResponse.ok) {
+      throw new Error(
+        `flush request failed with ${flushResponse.status}\n${await flushResponse.text()}`,
+      );
+    }
+  } catch (error) {
+    throw new Error(
+      `${error instanceof Error ? error.message : String(error)}\nSTDOUT:\n${stdout}\nSTDERR:\n${stderr}`,
+    );
+  } finally {
+    await stopChild(child);
+  }
+}
+
+async function runFlueCli(args) {
+  await new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [flueCliPath, ...args], {
+      cwd: process.cwd(),
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+
+    let stdout = "";
+    let stderr = "";
+
+    child.stdout.on("data", (chunk) => {
+      stdout += chunk.toString();
+    });
+    child.stderr.on("data", (chunk) => {
+      stderr += chunk.toString();
+    });
+    child.on("error", reject);
+    child.on("close", (code) => {
+      if (code === 0) {
+        resolve();
+        return;
+      }
+
+      reject(
+        new Error(
+          `flue ${args.join(" ")} failed with exit code ${code ?? 0}\nSTDOUT:\n${stdout}\nSTDERR:\n${stderr}`,
+        ),
+      );
+    });
+  });
+}
+
+async function getFreePort() {
+  const server = createServer();
+  await new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(0, "127.0.0.1", resolve);
+  });
+  const address = server.address();
+  await new Promise((resolve, reject) => {
+    server.close((error) => (error ? reject(error) : resolve()));
+  });
+  if (!address || typeof address === "string") {
+    throw new Error("failed to allocate a local port for the Flue server");
+  }
+  return address.port;
+}
+
+async function waitForFlueServer(child, output) {
+  await new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => {
+      reject(new Error("timed out waiting for Flue server startup"));
+    }, 30_000);
+    const onData = () => {
+      if (output().stdout.includes("Server listening")) {
+        cleanup();
+        resolve();
+      }
+    };
+    const onExit = (code) => {
+      cleanup();
+      reject(new Error(`Flue server exited before startup with code ${code}`));
+    };
+    const cleanup = () => {
+      clearTimeout(timeout);
+      child.stdout.off("data", onData);
+      child.stderr.off("data", onData);
+      child.off("exit", onExit);
+    };
+    child.stdout.on("data", onData);
+    child.stderr.on("data", onData);
+    child.once("exit", onExit);
+    onData();
+  });
+}
+
+async function stopChild(child) {
+  if (child.exitCode !== null || child.signalCode !== null) {
+    return;
+  }
+  await new Promise((resolve) => {
+    child.once("exit", resolve);
+    child.kill("SIGTERM");
+    setTimeout(() => {
+      if (child.exitCode === null && child.signalCode === null) {
+        child.kill("SIGKILL");
+      }
+    }, 5_000).unref();
+  });
+}

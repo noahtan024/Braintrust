@@ -1,0 +1,19 @@
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": {
+    "module": "es2022",
+    "noEmit": true,
+    "noUnusedLocals": true,
+    "rootDir": "../../..",
+    "outDir": "./dist",
+    "types": ["node", "vitest/globals"]
+  },
+  "include": ["./**/*.ts"],
+  "exclude": [
+    "node_modules/**",
+    "dist/**",
+    "../../../src/**/*.test.ts",
+    "../../../vendor/**",
+    "**/vendor/**"
+  ]
+}

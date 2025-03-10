@@ -1,0 +1,1408 @@
+{
+  "span_tree": [
+    {
+      "name": "anthropic-instrumentation-root",
+      "type": "task",
+      "children": [
+        {
+          "name": "anthropic-create-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Reply with exactly OK.",
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "text": "OK.",
+                    "type": "text"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "max_tokens": 24,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_reason": "end_turn",
+                "stop_sequence": null
+              },
+              "metrics": {
+                "completion_tokens": 5,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 12,
+                "time_to_first_token": 0,
+                "tokens": 17
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "create",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-system-blocks-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": [
+                    {
+                      "text": "translate to english",
+                      "type": "text"
+                    },
+                    {
+                      "text": "remove all punctuation",
+                      "type": "text"
+                    },
+                    {
+                      "text": "only the answer no other text",
+                      "type": "text"
+                    }
+                  ],
+                  "role": "system"
+                },
+                {
+                  "content": "Bonjour mon ami!",
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "text": "Hello my friend",
+                    "type": "text"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "max_tokens": 24,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_reason": "end_turn",
+                "stop_sequence": null
+              },
+              "metrics": {
+                "completion_tokens": 6,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 30,
+                "time_to_first_token": 0,
+                "tokens": 36
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "system-blocks",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-create-with-response-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Reply with exactly WITH_RESPONSE.",
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "text": "WITH_RESPONSE",
+                    "type": "text"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "max_tokens": 24,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_reason": "end_turn",
+                "stop_sequence": null
+              },
+              "metrics": {
+                "completion_tokens": 7,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 15,
+                "time_to_first_token": 0,
+                "tokens": 22
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "create-with-response",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-attachment-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": [
+                    {
+                      "text": "Describe the attached image in one short sentence.",
+                      "type": "text"
+                    },
+                    {
+                      "source": {
+                        "data": {
+                          "content_type": "image/png",
+                          "filename": "image.png",
+                          "key": "<uuid:1>",
+                          "type": "braintrust_attachment"
+                        },
+                        "media_type": "image/png",
+                        "type": "base64"
+                      },
+                      "type": "image"
+                    }
+                  ],
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "text": "A majestic sailing ship battles through towering waves and lightning during a fierce storm at sea.",
+                    "type": "text"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "max_tokens": 32,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_reason": "end_turn",
+                "stop_sequence": null
+              },
+              "metrics": {
+                "completion_tokens": 23,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 1389,
+                "time_to_first_token": 0,
+                "tokens": 1412
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "attachment",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-stream-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Count from 1 to 3 and include the words one two three.",
+                  "role": "user"
+                }
+              ],
+              "output": "1 one\n2 two\n3 three",
+              "metadata": {
+                "container": null,
+                "max_tokens": 32,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_details": null,
+                "stop_reason": "end_turn",
+                "stop_sequence": null,
+                "stream": true
+              },
+              "metrics": {
+                "completion_tokens": 15,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 24,
+                "time_to_first_token": 0,
+                "tokens": 39
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "stream",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-stream-with-response-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Count from 1 to 3 and include the words one two three.",
+                  "role": "user"
+                }
+              ],
+              "output": "1 one\n2 two\n3 three",
+              "metadata": {
+                "container": null,
+                "max_tokens": 32,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_details": null,
+                "stop_reason": "end_turn",
+                "stop_sequence": null,
+                "stream": true
+              },
+              "metrics": {
+                "completion_tokens": 15,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 24,
+                "time_to_first_token": 0,
+                "tokens": 39
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "stream-with-response",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-stream-tool-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Use the get_weather tool for Paris, France. Do not answer from memory.",
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "id": "<span:1>",
+                    "input": {
+                      "location": "Paris, France"
+                    },
+                    "name": "get_weather",
+                    "type": "tool_use"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "container": null,
+                "max_tokens": 128,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_details": null,
+                "stop_reason": "tool_use",
+                "stop_sequence": null,
+                "stream": true,
+                "tool_choice": {
+                  "disable_parallel_tool_use": true,
+                  "name": "get_weather",
+                  "type": "tool"
+                },
+                "tools": [
+                  {
+                    "description": "Get the current weather in a given location",
+                    "input_schema": {
+                      "properties": {
+                        "location": {
+                          "description": "The city and state or city and country",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "location"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "get_weather"
+                  }
+                ]
+              },
+              "metrics": {
+                "completion_tokens": 26,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 687,
+                "time_to_first_token": 0,
+                "tokens": 713
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "stream-tool",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-tool-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Use the get_weather tool for Paris, France. Do not answer from memory.",
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "id": "<span:1>",
+                    "input": {
+                      "location": "Paris, France"
+                    },
+                    "name": "get_weather",
+                    "type": "tool_use"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "max_tokens": 128,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_reason": "tool_use",
+                "stop_sequence": null,
+                "tools": [
+                  {
+                    "description": "Get the current weather in a given location",
+                    "input_schema": {
+                      "properties": {
+                        "location": {
+                          "description": "The city and state or city and country",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "location"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "get_weather"
+                  }
+                ]
+              },
+              "metrics": {
+                "completion_tokens": 56,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 589,
+                "time_to_first_token": 0,
+                "tokens": 645
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "tool",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-server-tool-use-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Use web_search to find one recent AI SDK release headline and return one short sentence.",
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "text": "I'll search for a recent AI SDK release.",
+                    "type": "text"
+                  },
+                  {
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "id": "<span:1>",
+                    "input": {
+                      "query": "AI SDK release"
+                    },
+                    "name": "web_search",
+                    "type": "server_tool_use"
+                  },
+                  {
+                    "caller": {
+                      "type": "direct"
+                    },
+                    "content": [
+                      {
+                        "encrypted_content": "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",
+                        "page_age": "496 days ago",
+                        "title": "AI SDK 5 - Vercel",
+                        "type": "web_search_result",
+                        "url": "https://vercel.com/blog/ai-sdk-5"
+                      },
+                      {
+                        "encrypted_content": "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",
+                        "page_age": "78 days ago",
+                        "title": "AI SDK 7 is now available - Vercel",
+                        "type": "web_search_result",
+                        "url": "https://vercel.com/changelog/ai-sdk-7"
+                      },
+                      {
+                        "encrypted_content": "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",
+                        "page_age": "628 days ago",
+                        "title": "AI SDK 4.2 - Vercel",
+                        "type": "web_search_result",
+                        "url": "https://vercel.com/blog/ai-sdk-4-2"
+                      },
+                      {
+                        "encrypted_content": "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",
+                        "page_age": null,
+                        "title": "Xeokit",
+                        "type": "web_search_result",
+                        "url": "https://en.wikipedia.org/wiki/Xeokit"
+                      },
+                      {
+                        "encrypted_content": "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",
+                        "page_age": "5 days ago",
+                        "title": "AI SDK on X: \"AI SDK 7.1 is now available. New: harness adapters, bash and web fetch tools, typed decisions, batch processing, steering, streaming audio, code mode, tool search, async video, and more.\" / X",
+                        "type": "web_search_result",
+                        "url": "https://x.com/aisdk/status/2128583464454942855"
+                      },
+                      {
+                        "encrypted_content": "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",
+                        "page_age": "6 days ago",
+                        "title": "AI SDK 7.1 · DevFeed",
+                        "type": "web_search_result",
+                        "url": "https://devfeed.tech/articles/ai-sdk-7-1-169899"
+                      },
+                      {
+                        "encrypted_content": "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",
+                        "page_age": "4 days ago",
+                        "title": "AI SDK Batch Release: Model Auditing and Streaming Fixes Land Together - KongchangAI",
+                        "type": "web_search_result",
+                        "url": "https://kongchang.com/en/articles/ai-sdk-batch-release-model-auditing-and-streaming-fixes-land-together"
+                      },
+                      {
+                        "encrypted_content": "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",
+                        "page_age": "4 days ago",
+                        "title": "AI SDK Batch Release: Agent Observability and Multimodal Streaming Fixes Take Center Stage - KongchangAI",
+                        "type": "web_search_result",
+                        "url": "https://kongchang.com/en/articles/ai-sdk-batch-release-agent-observability-and-multimodal-streaming-fixes-take-center-stage"
+                      },
+                      {
+                        "encrypted_content": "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",
+                        "page_age": "5 days ago",
+                        "title": "AI SDK 7.1 Released: Adding a Critical Control Layer for Long-Running Agents - KongchangAI",
+                        "type": "web_search_result",
+                        "url": "https://kongchang.com/en/articles/ai-sdk-7-1-released-adding-a-critical-control-layer-for-long-running-agents"
+                      }
+                    ],
+                    "tool_use_id": "srvtoolu_01To9pFfYFbCsQwC5jUPZjYE",
+                    "type": "web_search_tool_result"
+                  },
+                  {
+                    "citations": [
+                      {
+                        "cited_text": "AI SDK 7.1 adds control and durability across 9 categories: Harnesses and tools with five new harness adapters (Cline, Cursor, fx, GitHub Copilot, and...",
+                        "encrypted_index": "Eo8BCioIFhgCIiQyNzc5NjY2OC03MzUxLTQwYWMtYWNjNC0wMjRhZWU4OTk1YTUSDP/CCS0NEc8iRo0lXRoMTb3hI3IoIVm0FvSkIjBsDct2w1LTnG/OZKAigTNIvkBJT7uD3A4L5cXVzyzlckumAXg2HNjh8ikdLQDgVjMqE1DzCqJD5CSmwO8I0gvAYP7WJXwYBA==",
+                        "title": "AI SDK 7.1 · DevFeed",
+                        "type": "web_search_result_location",
+                        "url": "https://devfeed.tech/articles/ai-sdk-7-1-169899"
+                      }
+                    ],
+                    "text": "AI SDK 7.1 (announced <timestamp>) adds five new harness adapters (Cline, Cursor, fx, GitHub Copilot, and Grok Build), mid-turn steering for Codex, and provider-independent bash and web fetch tools.",
+                    "type": "text"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "max_tokens": 256,
+                "model": "claude-sonnet-5-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_reason": "end_turn",
+                "stop_sequence": null,
+                "thinking": {
+                  "type": "between_tools"
+                },
+                "tools": [
+                  {
+                    "max_uses": 1,
+                    "name": "web_search",
+                    "type": "web_search_20250305"
+                  }
+                ]
+              },
+              "metrics": {
+                "completion_reasoning_tokens": 0,
+                "completion_tokens": 178,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 13761,
+                "server_tool_use_web_fetch_requests": 0,
+                "server_tool_use_web_search_requests": 1,
+                "time_to_first_token": 0,
+                "tokens": 13939
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "server-tool-use",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-stream-thinking-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "What is the remainder when 37^123 is divided by 101? Verify your calculation and reply with the number only.",
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "signature": "",
+                    "thinking": "I'm reducing the exponent 123 modulo the group order to get 23, then working out 37^23 mod 101 by repeated squaring: 37² is 56, 37⁴ is 5, 37⁸ is 25, and 37¹⁶ is 19.\n\nI'm multiplying 56 by 37 to continue the exponent chain. Then I'm reducing that product mod 101 step by step, which comes out to 92 as the final answer. I'm also double-checking the intermediate powers, confirming 37⁴ is 5 and that 23 equals 16 + 4 + 2 + 1.\n\n",
+                    "type": "thinking"
+                  },
+                  {
+                    "text": "**92**",
+                    "type": "text"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "container": null,
+                "max_tokens": 2048,
+                "model": "claude-sonnet-5-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_details": null,
+                "stop_reason": "end_turn",
+                "stop_sequence": null,
+                "stream": true,
+                "thinking": {
+                  "display": "summarized",
+                  "type": "adaptive"
+                }
+              },
+              "metrics": {
+                "completion_reasoning_tokens": 287,
+                "completion_tokens": 292,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 42,
+                "time_to_first_token": 0,
+                "tokens": 334
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "stream-thinking",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-beta-create-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Reply with exactly BETA.",
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "text": "BETA",
+                    "type": "text"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "max_tokens": 24,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_reason": "end_turn",
+                "stop_sequence": null
+              },
+              "metrics": {
+                "completion_tokens": 5,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 13,
+                "time_to_first_token": 0,
+                "tokens": 18
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "beta-create",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-beta-stream-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Count from 1 to 3 and include the words one two three.",
+                  "role": "user"
+                }
+              ],
+              "output": "1 one\n2 two\n3 three",
+              "metadata": {
+                "container": null,
+                "max_tokens": 32,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_details": null,
+                "stop_reason": "end_turn",
+                "stop_sequence": null,
+                "stream": true
+              },
+              "metrics": {
+                "completion_tokens": 15,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 24,
+                "time_to_first_token": 0,
+                "tokens": 39
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "beta-stream",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-beta-messages-stream-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Count from 1 to 3 and include the words one two three.",
+                  "role": "user"
+                }
+              ],
+              "output": "1 one\n2 two\n3 three",
+              "metadata": {
+                "container": null,
+                "max_tokens": 32,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_details": null,
+                "stop_reason": "end_turn",
+                "stop_sequence": null,
+                "stream": true
+              },
+              "metrics": {
+                "completion_tokens": 15,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 24,
+                "time_to_first_token": 0,
+                "tokens": 39
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "beta-messages-stream",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-beta-stream-tool-operation",
+          "children": [
+            {
+              "name": "anthropic.messages.create",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Use the get_weather tool for Paris, France. Do not answer from memory.",
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "id": "<span:1>",
+                    "input": {
+                      "location": "Paris, France"
+                    },
+                    "name": "get_weather",
+                    "type": "tool_use"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "container": null,
+                "max_tokens": 128,
+                "model": "claude-haiku-4-5",
+                "provider": "anthropic",
+                "served_service_tier": "standard",
+                "stop_details": null,
+                "stop_reason": "tool_use",
+                "stop_sequence": null,
+                "stream": true,
+                "tool_choice": {
+                  "disable_parallel_tool_use": true,
+                  "name": "get_weather",
+                  "type": "tool"
+                },
+                "tools": [
+                  {
+                    "description": "Get the current weather in a given location",
+                    "input_schema": {
+                      "properties": {
+                        "location": {
+                          "description": "The city and state or city and country",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "location"
+                      ],
+                      "type": "object"
+                    },
+                    "name": "get_weather"
+                  }
+                ]
+              },
+              "metrics": {
+                "completion_tokens": 26,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 687,
+                "time_to_first_token": 0,
+                "tokens": 713
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "beta-stream-tool",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-beta-tool-runner-operation",
+          "children": [
+            {
+              "name": "anthropic.beta.messages.toolRunner",
+              "type": "task",
+              "children": [
+                {
+                  "name": "anthropic.messages.create",
+                  "type": "llm",
+                  "children": [],
+                  "input": [
+                    {
+                      "content": "Use the get_weather tool exactly once for Paris, France. After you receive the tool result, reply with exactly that tool result text and do not call any tools again.",
+                      "role": "user"
+                    }
+                  ],
+                  "output": {
+                    "content": [
+                      {
+                        "caller": {
+                          "type": "direct"
+                        },
+                        "id": "<span:1>",
+                        "input": {
+                          "location": "Paris, France"
+                        },
+                        "name": "get_weather",
+                        "type": "tool_use"
+                      }
+                    ],
+                    "role": "assistant"
+                  },
+                  "metadata": {
+                    "betas": [
+                      "message-threads-2026-08-12"
+                    ],
+                    "max_tokens": 128,
+                    "model": "claude-haiku-4-5",
+                    "provider": "anthropic",
+                    "served_service_tier": "standard",
+                    "stop_reason": "tool_use",
+                    "stop_sequence": null,
+                    "stream": false,
+                    "thread": {
+                      "type": "create"
+                    },
+                    "tools": [
+                      {
+                        "description": "Get the current weather in a given location",
+                        "input_schema": {
+                          "properties": {
+                            "location": {
+                              "description": "The city and state or city and country",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "location"
+                          ],
+                          "type": "object"
+                        },
+                        "name": "get_weather"
+                      }
+                    ]
+                  },
+                  "metrics": {
+                    "completion_tokens": 56,
+                    "prompt_cache_creation_1h_tokens": 0,
+                    "prompt_cache_creation_5m_tokens": 0,
+                    "prompt_cached_tokens": 0,
+                    "prompt_tokens": 607,
+                    "time_to_first_token": 0,
+                    "tokens": 663
+                  }
+                },
+                {
+                  "name": "tool: get_weather",
+                  "type": "tool",
+                  "children": [
+                    {
+                      "name": "get_weather.lookup",
+                      "children": []
+                    }
+                  ],
+                  "input": {
+                    "location": "Paris, France"
+                  },
+                  "output": "The weather in Paris, France is 18C and sunny.",
+                  "metadata": {
+                    "gen_ai.tool.name": "get_weather",
+                    "provider": "anthropic"
+                  }
+                },
+                {
+                  "name": "anthropic.messages.create",
+                  "type": "llm",
+                  "children": [],
+                  "input": [
+                    {
+                      "content": [
+                        {
+                          "content": "The weather in Paris, France is 18C and sunny.",
+                          "tool_use_id": "toolu_01R8EKMAYrPWS1ZgKCwzV1pj",
+                          "type": "tool_result"
+                        }
+                      ],
+                      "role": "user"
+                    }
+                  ],
+                  "output": {
+                    "content": [
+                      {
+                        "text": "The weather in Paris, France is 18C and sunny.",
+                        "type": "text"
+                      }
+                    ],
+                    "role": "assistant"
+                  },
+                  "metadata": {
+                    "betas": [
+                      "message-threads-2026-08-12"
+                    ],
+                    "max_tokens": 128,
+                    "model": "claude-haiku-4-5",
+                    "provider": "anthropic",
+                    "served_service_tier": "standard",
+                    "stop_reason": "end_turn",
+                    "stop_sequence": null,
+                    "stream": false,
+                    "thread": {
+                      "previous_message_id": "msg_011CgjvJHcXLX1ttw6pVWV6C",
+                      "type": "continue"
+                    }
+                  },
+                  "metrics": {
+                    "completion_tokens": 16,
+                    "prompt_cache_creation_1h_tokens": 0,
+                    "prompt_cache_creation_5m_tokens": 0,
+                    "prompt_cached_tokens": 0,
+                    "prompt_tokens": 687,
+                    "time_to_first_token": 0,
+                    "tokens": 703
+                  }
+                }
+              ],
+              "input": [
+                {
+                  "content": "Use the get_weather tool exactly once for Paris, France. After you receive the tool result, reply with exactly that tool result text and do not call any tools again.",
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "text": "The weather in Paris, France is 18C and sunny.",
+                    "type": "text"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "anthropic_tool_runner_iterations": 2,
+                "max_iterations": 3,
+                "max_tokens": 128,
+                "model": "claude-haiku-4-5",
+                "operation": "toolRunner",
+                "provider": "anthropic",
+                "stop_reason": "end_turn",
+                "stop_sequence": null,
+                "tool_names": [
+                  "get_weather"
+                ]
+              },
+              "metrics": {
+                "completion_tokens": 72,
+                "prompt_cache_creation_1h_tokens": 0,
+                "prompt_cache_creation_5m_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 1294,
+                "time_to_first_token": 0,
+                "tokens": 1366
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "beta-tool-runner",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-sessions-turn-operation",
+          "children": [
+            {
+              "name": "anthropic.beta.sessions.turn",
+              "type": "task",
+              "children": [
+                {
+                  "name": "anthropic.messages.create",
+                  "type": "llm",
+                  "children": [],
+                  "input": [
+                    {
+                      "content": [
+                        {
+                          "text": "Check the weather in Paris.",
+                          "type": "text"
+                        }
+                      ],
+                      "role": "user"
+                    }
+                  ],
+                  "output": {
+                    "content": [
+                      {
+                        "id": "<span:1>",
+                        "input": {
+                          "city": "Paris"
+                        },
+                        "name": "get_weather",
+                        "type": "tool_use"
+                      }
+                    ],
+                    "role": "assistant"
+                  },
+                  "metadata": {
+                    "provider": "anthropic"
+                  },
+                  "metrics": {
+                    "completion_tokens": 3,
+                    "prompt_cache_creation_tokens": 1,
+                    "prompt_cached_tokens": 2,
+                    "prompt_tokens": 13,
+                    "tokens": 16
+                  }
+                },
+                {
+                  "name": "get_weather",
+                  "type": "tool",
+                  "children": [],
+                  "input": {
+                    "city": "Paris"
+                  },
+                  "output": [
+                    {
+                      "text": "18C and sunny",
+                      "type": "text"
+                    }
+                  ],
+                  "metadata": {
+                    "tool_approval": "approved"
+                  }
+                },
+                {
+                  "name": "anthropic.messages.create",
+                  "type": "llm",
+                  "children": [],
+                  "input": [
+                    {
+                      "content": [
+                        {
+                          "text": "Check the weather in Paris.",
+                          "type": "text"
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    {
+                      "content": [
+                        {
+                          "id": "<span:1>",
+                          "input": {
+                            "city": "Paris"
+                          },
+                          "name": "get_weather",
+                          "type": "tool_use"
+                        }
+                      ],
+                      "role": "assistant"
+                    },
+                    {
+                      "content": [
+                        {
+                          "content": [
+                            {
+                              "text": "18C and sunny",
+                              "type": "text"
+                            }
+                          ],
+                          "tool_use_id": "sevt_tool_use",
+                          "type": "tool_result"
+                        }
+                      ],
+                      "role": "user"
+                    }
+                  ],
+                  "output": {
+                    "content": [
+                      {
+                        "text": "It is 18C and sunny.",
+                        "type": "text"
+                      }
+                    ],
+                    "role": "assistant"
+                  },
+                  "metadata": {
+                    "provider": "anthropic"
+                  },
+                  "metrics": {
+                    "completion_tokens": 4,
+                    "prompt_cache_creation_tokens": 0,
+                    "prompt_cached_tokens": 0,
+                    "prompt_tokens": 20,
+                    "time_to_first_token": 0,
+                    "tokens": 24
+                  }
+                }
+              ],
+              "input": [
+                {
+                  "content": [
+                    {
+                      "text": "Check the weather in Paris.",
+                      "type": "text"
+                    }
+                  ],
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "text": "It is 18C and sunny.",
+                    "type": "text"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "provider": "anthropic"
+              },
+              "metrics": {
+                "completion_tokens": 7,
+                "prompt_cache_creation_tokens": 1,
+                "prompt_cached_tokens": 2,
+                "prompt_tokens": 33,
+                "tokens": 40
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "sessions-turn",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-sessions-uncollected-operation",
+          "children": [],
+          "metadata": {
+            "operation": "sessions-uncollected",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "anthropic-sessions-thread-turn-operation",
+          "children": [
+            {
+              "name": "anthropic.beta.sessions.thread.turn",
+              "type": "task",
+              "children": [
+                {
+                  "name": "anthropic.messages.create",
+                  "type": "llm",
+                  "children": [],
+                  "input": [
+                    {
+                      "content": [
+                        {
+                          "text": "Check the weather in Paris.",
+                          "type": "text"
+                        }
+                      ],
+                      "role": "user"
+                    }
+                  ],
+                  "output": {
+                    "content": [
+                      {
+                        "id": "<span:1>",
+                        "input": {
+                          "city": "Paris"
+                        },
+                        "name": "get_weather",
+                        "type": "tool_use"
+                      }
+                    ],
+                    "role": "assistant"
+                  },
+                  "metadata": {
+                    "provider": "anthropic"
+                  },
+                  "metrics": {
+                    "completion_tokens": 3,
+                    "prompt_cache_creation_tokens": 1,
+                    "prompt_cached_tokens": 2,
+                    "prompt_tokens": 13,
+                    "tokens": 16
+                  }
+                },
+                {
+                  "name": "get_weather",
+                  "type": "tool",
+                  "children": [],
+                  "input": {
+                    "city": "Paris"
+                  },
+                  "output": [
+                    {
+                      "text": "18C and sunny",
+                      "type": "text"
+                    }
+                  ],
+                  "metadata": {
+                    "tool_approval": "approved"
+                  }
+                },
+                {
+                  "name": "anthropic.messages.create",
+                  "type": "llm",
+                  "children": [],
+                  "input": [
+                    {
+                      "content": [
+                        {
+                          "text": "Check the weather in Paris.",
+                          "type": "text"
+                        }
+                      ],
+                      "role": "user"
+                    },
+                    {
+                      "content": [
+                        {
+                          "id": "<span:1>",
+                          "input": {
+                            "city": "Paris"
+                          },
+                          "name": "get_weather",
+                          "type": "tool_use"
+                        }
+                      ],
+                      "role": "assistant"
+                    },
+                    {
+                      "content": [
+                        {
+                          "content": [
+                            {
+                              "text": "18C and sunny",
+                              "type": "text"
+                            }
+                          ],
+                          "tool_use_id": "sevt_tool_use",
+                          "type": "tool_result"
+                        }
+                      ],
+                      "role": "user"
+                    }
+                  ],
+                  "output": {
+                    "content": [
+                      {
+                        "text": "It is 18C and sunny.",
+                        "type": "text"
+                      }
+                    ],
+                    "role": "assistant"
+                  },
+                  "metadata": {
+                    "provider": "anthropic"
+                  },
+                  "metrics": {
+                    "completion_tokens": 4,
+                    "prompt_cache_creation_tokens": 0,
+                    "prompt_cached_tokens": 0,
+                    "prompt_tokens": 20,
+                    "time_to_first_token": 0,
+                    "tokens": 24
+                  }
+                }
+              ],
+              "input": [
+                {
+                  "content": [
+                    {
+                      "text": "Check the weather in Paris.",
+                      "type": "text"
+                    }
+                  ],
+                  "role": "user"
+                }
+              ],
+              "output": {
+                "content": [
+                  {
+                    "text": "It is 18C and sunny.",
+                    "type": "text"
+                  }
+                ],
+                "role": "assistant"
+              },
+              "metadata": {
+                "provider": "anthropic"
+              },
+              "metrics": {
+                "completion_tokens": 7,
+                "prompt_cache_creation_tokens": 1,
+                "prompt_cached_tokens": 2,
+                "prompt_tokens": 33,
+                "tokens": 40
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "sessions-thread-turn",
+            "testRunId": "<run:1>"
+          }
+        }
+      ],
+      "metadata": {
+        "scenario": "anthropic-instrumentation",
+        "testRunId": "<run:1>"
+      }
+    }
+  ]
+}

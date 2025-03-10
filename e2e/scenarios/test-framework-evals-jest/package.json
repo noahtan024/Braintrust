@@ -1,0 +1,27 @@
+{
+  "name": "@braintrust/e2e-test-framework-evals-jest",
+  "private": true,
+  "type": "commonjs",
+  "braintrustScenario": {
+    "bump": {
+      "dependencies": {
+        "jest-v29-latest": {
+          "package": "jest",
+          "range": "29"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "jest-v29": "npm:jest@29.7.0",
+    "jest-v29-latest": "npm:jest@29.7.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "brace-expansion@<1.1.17": "1.1.21",
+      "js-yaml@3": "^3.15.1",
+      "js-yaml@4": "^4.3.1",
+      "brace-expansion@>=1.0.0 <1.1.21": "1.1.21"
+    }
+  }
+}

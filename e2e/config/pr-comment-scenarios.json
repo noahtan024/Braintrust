@@ -1,0 +1,1370 @@
+[
+  {
+    "scenarioDirName": "ai-sdk-batch-instrumentation",
+    "label": "AI SDK Batch Instrumentation",
+    "metadataScenario": "ai-sdk-batch-instrumentation",
+    "variants": [
+      {
+        "variantKey": "ai-sdk-v7",
+        "label": "v7 pinned"
+      },
+      {
+        "variantKey": "ai-sdk-v7-latest",
+        "label": "v7 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "trace-context-and-continuation",
+    "label": "Trace continuation and inline scorers",
+    "metadataScenario": "trace-context-and-continuation"
+  },
+  {
+    "scenarioDirName": "trace-primitives-basic",
+    "label": "Trace primitives and project caching",
+    "metadataScenario": "trace-primitives-basic"
+  },
+  {
+    "scenarioDirName": "ts-exec-loader",
+    "label": "TypeScript loader compatibility",
+    "metadataScenario": "ts-exec-loader",
+    "variants": [
+      {
+        "variantKey": "ts-exec-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "ts-exec-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "deepseek-harness-instrumentation",
+    "label": "DeepSeek Harness Instrumentation",
+    "metadataScenario": "deepseek-harness-instrumentation",
+    "variants": [
+      {
+        "variantKey": "deepseek-harness-v0",
+        "label": "v0.1 prerelease pinned"
+      },
+      {
+        "variantKey": "deepseek-harness-v0-latest",
+        "label": "v0.1 prerelease latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "cloudflare-agents-instrumentation",
+    "label": "Cloudflare Agents Instrumentation",
+    "metadataScenario": "cloudflare-agents-instrumentation",
+    "variants": [
+      {
+        "variantKey": "cloudflare-agents-v0-17",
+        "label": "v0.17 pinned"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-17-latest",
+        "label": "v0.17 latest"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-32",
+        "label": "v0.32 pinned"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-32-latest",
+        "label": "v0.32 latest"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-33",
+        "label": "v0.33 pinned"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-33-latest",
+        "label": "v0.33 latest"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-34",
+        "label": "v0.34 pinned"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-34-latest",
+        "label": "v0.34 latest"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-35",
+        "label": "v0.35 pinned"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-35-latest",
+        "label": "v0.35 latest"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-36",
+        "label": "v0.36 pinned"
+      },
+      {
+        "variantKey": "cloudflare-agents-v0-36-latest",
+        "label": "v0.36 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "openai-instrumentation",
+    "label": "OpenAI Instrumentation",
+    "metadataScenario": "openai-instrumentation",
+    "variants": [
+      {
+        "variantKey": "openai-v4",
+        "label": "v4 pinned"
+      },
+      {
+        "variantKey": "openai-v4-latest",
+        "label": "v4 latest"
+      },
+      {
+        "variantKey": "openai-v5",
+        "label": "v5 pinned"
+      },
+      {
+        "variantKey": "openai-v5-latest",
+        "label": "v5 latest"
+      },
+      {
+        "variantKey": "openai-v6",
+        "label": "v6 pinned"
+      },
+      {
+        "variantKey": "openai-v6-latest",
+        "label": "v6 latest"
+      },
+      {
+        "variantKey": "openai-v7",
+        "label": "v7 pinned"
+      },
+      {
+        "variantKey": "openai-v7-latest",
+        "label": "v7 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "openai-codex-instrumentation",
+    "label": "OpenAI Codex Instrumentation",
+    "metadataScenario": "openai-codex-instrumentation",
+    "variants": [
+      {
+        "variantKey": "openai-codex-v0-wrapped",
+        "label": "v0 pinned wrapped"
+      },
+      {
+        "variantKey": "openai-codex-v0-auto-hook",
+        "label": "v0 pinned auto-hook"
+      },
+      {
+        "variantKey": "openai-codex-v0-latest-wrapped",
+        "label": "v0 latest wrapped"
+      },
+      {
+        "variantKey": "openai-codex-v0-latest-auto-hook",
+        "label": "v0 latest auto-hook"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "pi-coding-agent-instrumentation",
+    "label": "Pi Coding Agent Instrumentation",
+    "metadataScenario": "pi-coding-agent-instrumentation",
+    "variants": [
+      {
+        "variantKey": "pi-coding-agent-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "pi-coding-agent-v0-latest",
+        "label": "latest"
+      },
+      {
+        "variantKey": "pi-coding-agent-v081",
+        "label": "v0.81 pinned"
+      },
+      {
+        "variantKey": "pi-coding-agent-v081-latest",
+        "label": "v0.81 latest"
+      },
+      {
+        "variantKey": "pi-coding-agent-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "pi-coding-agent-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "strands-agent-sdk-instrumentation",
+    "label": "Strands Agent SDK Instrumentation",
+    "metadataScenario": "strands-agent-sdk-instrumentation",
+    "variants": [
+      {
+        "variantKey": "strands-agent-sdk-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "strands-agent-sdk-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "cloudflare-ai-chat-instrumentation",
+    "label": "Cloudflare AI Chat Instrumentation",
+    "metadataScenario": "cloudflare-ai-chat-instrumentation",
+    "variants": [
+      {
+        "variantKey": "cloudflare-ai-chat-v0",
+        "label": "v0.9 pinned"
+      },
+      {
+        "variantKey": "cloudflare-ai-chat-v0-latest",
+        "label": "v0.9 latest"
+      },
+      {
+        "variantKey": "cloudflare-ai-chat-v0-12",
+        "label": "v0.12 pinned"
+      },
+      {
+        "variantKey": "cloudflare-ai-chat-v0-12-latest",
+        "label": "v0.12 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "cloudflare-think-instrumentation",
+    "label": "Cloudflare Think Instrumentation",
+    "metadataScenario": "cloudflare-think-instrumentation",
+    "variants": [
+      {
+        "variantKey": "cloudflare-think-v0-13-ai6",
+        "label": "v0.13 pinned / AI SDK 6",
+        "variantKeys": [
+          "cloudflare-think-v0-13-ai6-manual",
+          "cloudflare-think-v0-13-ai6-auto"
+        ]
+      },
+      {
+        "variantKey": "cloudflare-think-v0-13-latest-ai6",
+        "label": "v0.13 latest / AI SDK 6",
+        "variantKeys": [
+          "cloudflare-think-v0-13-latest-ai6-manual",
+          "cloudflare-think-v0-13-latest-ai6-auto"
+        ]
+      },
+      {
+        "variantKey": "cloudflare-think-v0-20-ai7",
+        "label": "v0.20 pinned / AI SDK 7",
+        "variantKeys": [
+          "cloudflare-think-v0-20-ai7-manual",
+          "cloudflare-think-v0-20-ai7-auto"
+        ]
+      },
+      {
+        "variantKey": "cloudflare-think-v0-latest-ai7",
+        "label": "v0 latest / AI SDK 7",
+        "variantKeys": [
+          "cloudflare-think-v0-latest-ai7-manual",
+          "cloudflare-think-v0-latest-ai7-auto"
+        ]
+      },
+      {
+        "variantKey": "cloudflare-think-v0-20-1-ai7",
+        "label": "v0.20.1 / AI SDK 7",
+        "variantKeys": [
+          "cloudflare-think-v0-20-1-ai7-manual",
+          "cloudflare-think-v0-20-1-ai7-auto"
+        ]
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "openai-agents-instrumentation",
+    "label": "OpenAI Agents Instrumentation",
+    "metadataScenario": "openai-agents-instrumentation",
+    "variants": [
+      {
+        "variantKey": "openai-agents-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "openai-agents-v0-latest",
+        "label": "v0 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "openai-agents-api-instrumentation",
+    "label": "OpenAI Agents API Instrumentation",
+    "metadataScenario": "openai-agents-api-instrumentation",
+    "variants": [
+      {
+        "variantKey": "openai-agents-api-v7",
+        "label": "v7 pinned"
+      },
+      {
+        "variantKey": "openai-agents-api-v7-latest",
+        "label": "v7 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "anthropic-instrumentation",
+    "label": "Anthropic Instrumentation",
+    "metadataScenario": "anthropic-instrumentation",
+    "variants": [
+      {
+        "variantKey": "anthropic-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "anthropic-v0-latest",
+        "label": "v0 latest"
+      },
+      {
+        "variantKey": "anthropic-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "anthropic-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "anthropic-bedrock-instrumentation",
+    "label": "Anthropic Bedrock Instrumentation",
+    "metadataScenario": "anthropic-bedrock-instrumentation",
+    "variants": [
+      {
+        "variantKey": "anthropic-bedrock-v0-wrapped",
+        "label": "v0 pinned wrapped"
+      },
+      {
+        "variantKey": "anthropic-bedrock-v0-auto-esm",
+        "label": "v0 pinned auto ESM"
+      },
+      {
+        "variantKey": "anthropic-bedrock-v0-auto-cjs",
+        "label": "v0 pinned auto CJS"
+      },
+      {
+        "variantKey": "anthropic-bedrock-v0-latest-wrapped",
+        "label": "v0 latest wrapped"
+      },
+      {
+        "variantKey": "anthropic-bedrock-v0-latest-auto-esm",
+        "label": "v0 latest auto ESM"
+      },
+      {
+        "variantKey": "anthropic-bedrock-v0-latest-auto-cjs",
+        "label": "v0 latest auto CJS"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "google-adk-instrumentation",
+    "label": "Google ADK Instrumentation",
+    "metadataScenario": "google-adk-instrumentation",
+    "variants": [
+      {
+        "variantKey": "google-adk-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "google-adk-v0-latest",
+        "label": "v0 latest"
+      },
+      {
+        "variantKey": "google-adk-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "google-adk-v1-latest",
+        "label": "v1 latest"
+      },
+      {
+        "variantKey": "google-adk-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "google-adk-v2-latest",
+        "label": "v2 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "google-genai-instrumentation",
+    "label": "Google GenAI Instrumentation",
+    "metadataScenario": "google-genai-instrumentation",
+    "variants": [
+      {
+        "variantKey": "google-genai-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "google-genai-v1-latest",
+        "label": "v1 latest"
+      },
+      {
+        "variantKey": "google-genai-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "google-genai-v2-latest",
+        "label": "v2 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "google-genai-decisions-instrumentation",
+    "label": "Google GenAI Decisions Instrumentation",
+    "metadataScenario": "google-genai-decisions-instrumentation",
+    "variants": [
+      {
+        "variantKey": "google-genai-decisions-v3",
+        "label": "v3 pinned"
+      },
+      {
+        "variantKey": "google-genai-decisions-v3-latest",
+        "label": "v3 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "genkit-instrumentation",
+    "label": "Genkit Instrumentation",
+    "metadataScenario": "genkit-instrumentation",
+    "variants": [
+      {
+        "variantKey": "genkit-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "genkit-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "mastra-instrumentation",
+    "label": "Mastra Instrumentation",
+    "metadataScenario": "mastra-instrumentation",
+    "variants": [
+      {
+        "variantKey": "mastra-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "mastra-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "groq-instrumentation",
+    "label": "Groq Instrumentation",
+    "metadataScenario": "groq-instrumentation",
+    "variants": [
+      {
+        "variantKey": "groq-v1-wrapped",
+        "label": "v1 pinned wrapped"
+      },
+      {
+        "variantKey": "groq-v1-auto",
+        "label": "v1 pinned auto-hook"
+      },
+      {
+        "variantKey": "groq-v1-latest-wrapped",
+        "label": "v1 latest wrapped"
+      },
+      {
+        "variantKey": "groq-v1-latest-auto",
+        "label": "v1 latest auto-hook"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "bedrock-runtime-instrumentation",
+    "label": "Bedrock Runtime Instrumentation",
+    "metadataScenario": "bedrock-runtime-instrumentation",
+    "variants": [
+      {
+        "variantKey": "bedrock-runtime-v3-wrapped",
+        "label": "v3 pinned wrapped"
+      },
+      {
+        "variantKey": "bedrock-runtime-v3-auto",
+        "label": "v3 pinned auto-hook"
+      },
+      {
+        "variantKey": "bedrock-runtime-v3-latest-wrapped",
+        "label": "v3 latest wrapped"
+      },
+      {
+        "variantKey": "bedrock-runtime-v3-latest-auto",
+        "label": "v3 latest auto-hook"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "huggingface-instrumentation",
+    "label": "HuggingFace Instrumentation",
+    "metadataScenario": "huggingface-instrumentation",
+    "variants": [
+      {
+        "variantKey": "huggingface-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "huggingface-v2-latest",
+        "label": "v2 latest"
+      },
+      {
+        "variantKey": "huggingface-v3",
+        "label": "v3 pinned"
+      },
+      {
+        "variantKey": "huggingface-v3-latest",
+        "label": "v3 latest"
+      },
+      {
+        "variantKey": "huggingface-v4",
+        "label": "v4 pinned"
+      },
+      {
+        "variantKey": "huggingface-v4-latest",
+        "label": "v4 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "huggingface-transformers-instrumentation",
+    "label": "Hugging Face Transformers.js Instrumentation",
+    "metadataScenario": "huggingface-transformers-instrumentation",
+    "variants": [
+      {
+        "variantKey": "huggingface-transformers-v3",
+        "label": "v3 pinned"
+      },
+      {
+        "variantKey": "huggingface-transformers-v3-latest",
+        "label": "v3 latest"
+      },
+      {
+        "variantKey": "huggingface-transformers-v4",
+        "label": "v4 pinned"
+      },
+      {
+        "variantKey": "huggingface-transformers-v4-latest",
+        "label": "v4 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "langgraph-auto-instrumentation",
+    "label": "LangGraph Auto-Instrumentation",
+    "metadataScenario": "langgraph-auto-instrumentation",
+    "variants": [
+      {
+        "variantKey": "langgraph-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "langgraph-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "langsmith-instrumentation",
+    "label": "LangSmith Instrumentation",
+    "metadataScenario": "langsmith-instrumentation",
+    "variants": [
+      {
+        "variantKey": "langsmith-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "langsmith-v0-latest",
+        "label": "v0 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "mistral-instrumentation",
+    "label": "Mistral Instrumentation",
+    "metadataScenario": "mistral-instrumentation",
+    "variants": [
+      {
+        "variantKey": "mistral-v1",
+        "label": "v1 pinned (chat 1.3.4, media 1.9.17)"
+      },
+      {
+        "variantKey": "mistral-v1-latest",
+        "label": "v1 latest"
+      },
+      {
+        "variantKey": "mistral-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "mistral-v2-latest",
+        "label": "v2 latest"
+      },
+      {
+        "variantKey": "mistral-v3",
+        "label": "v3 pinned"
+      },
+      {
+        "variantKey": "mistral-v3-latest",
+        "label": "v3 latest"
+      },
+      {
+        "variantKey": "mistral-v4",
+        "label": "v4 pinned"
+      },
+      {
+        "variantKey": "mistral-v4-latest",
+        "label": "v4 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "ollama-instrumentation",
+    "label": "Ollama Instrumentation",
+    "metadataScenario": "ollama-instrumentation",
+    "variants": [
+      {
+        "variantKey": "ollama-v0.6",
+        "label": "v0.6 pinned"
+      },
+      {
+        "variantKey": "ollama-v0.6-latest",
+        "label": "v0.6 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "cohere-instrumentation",
+    "label": "Cohere Instrumentation",
+    "metadataScenario": "cohere-instrumentation",
+    "variants": [
+      {
+        "variantKey": "cohere-v7",
+        "label": "v7 pinned"
+      },
+      {
+        "variantKey": "cohere-v7-latest",
+        "label": "v7 latest"
+      },
+      {
+        "variantKey": "cohere-v8",
+        "label": "v8 pinned"
+      },
+      {
+        "variantKey": "cohere-v8-latest",
+        "label": "v8 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "voyageai-instrumentation",
+    "label": "Voyage AI Instrumentation",
+    "metadataScenario": "voyageai-instrumentation",
+    "variants": [
+      {
+        "variantKey": "voyageai-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "voyageai-v0-latest",
+        "label": "v0 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "mcp-handler-instrumentation",
+    "label": "MCP Handler Instrumentation",
+    "metadataScenario": "mcp-handler-instrumentation",
+    "variants": [
+      {
+        "variantKey": "mcp-handler-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "mcp-handler-v1-latest",
+        "label": "v1 latest"
+      },
+      {
+        "variantKey": "mcp-handler-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "mcp-handler-v2-latest",
+        "label": "v2 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "mcp-instrumentation",
+    "label": "MCP Instrumentation",
+    "metadataScenario": "mcp-instrumentation",
+    "variants": [
+      {
+        "variantKey": "mcp-sdk-v1",
+        "label": "sdk v1 pinned"
+      },
+      {
+        "variantKey": "mcp-sdk-v1-latest",
+        "label": "sdk v1 latest"
+      },
+      {
+        "variantKey": "mcp-server-v2",
+        "label": "server v2 pinned"
+      },
+      {
+        "variantKey": "mcp-server-v2-latest",
+        "label": "server v2 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "fastmcp-instrumentation",
+    "label": "FastMCP Instrumentation",
+    "metadataScenario": "fastmcp-instrumentation",
+    "variants": [
+      {
+        "variantKey": "fastmcp-v3",
+        "label": "v3 pinned"
+      },
+      {
+        "variantKey": "fastmcp-v3-latest",
+        "label": "v3 latest"
+      },
+      {
+        "variantKey": "fastmcp-v4",
+        "label": "v4 pinned"
+      },
+      {
+        "variantKey": "fastmcp-v4-latest",
+        "label": "v4 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "tanstack-ai-instrumentation",
+    "label": "TanStack AI Instrumentation",
+    "metadataScenario": "tanstack-ai-instrumentation",
+    "variants": [
+      {
+        "variantKey": "tanstack-ai-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "tanstack-ai-v0-latest",
+        "label": "v0 latest"
+      },
+      {
+        "variantKey": "tanstack-ai-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "tanstack-ai-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "typesafe-instrumentation",
+    "label": "TypeSafe Instrumentation",
+    "metadataScenario": "typesafe-instrumentation",
+    "variants": [
+      {
+        "variantKey": "typesafe-v0",
+        "label": "v0.6 pinned"
+      },
+      {
+        "variantKey": "typesafe-v0-latest",
+        "label": "v0.6 latest"
+      },
+      {
+        "variantKey": "typesafe-v0-7",
+        "label": "v0.7 pinned"
+      },
+      {
+        "variantKey": "typesafe-v0-7-latest",
+        "label": "v0.7 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "openrouter-instrumentation",
+    "label": "OpenRouter Instrumentation",
+    "metadataScenario": "openrouter-instrumentation",
+    "variants": [
+      {
+        "variantKey": "openrouter-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "openrouter-v0-latest",
+        "label": "v0 latest"
+      },
+      {
+        "variantKey": "openrouter-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "openrouter-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "openrouter-agent-instrumentation",
+    "label": "OpenRouter Agent Instrumentation",
+    "metadataScenario": "openrouter-agent-instrumentation",
+    "variants": [
+      {
+        "variantKey": "openrouter-agent-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "openrouter-agent-v0-latest",
+        "label": "v0 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "ai-sdk-instrumentation",
+    "label": "AI SDK Instrumentation",
+    "metadataScenario": "ai-sdk-instrumentation",
+    "variants": [
+      {
+        "variantKey": "ai-sdk-v4",
+        "label": "v4 pinned"
+      },
+      {
+        "variantKey": "ai-sdk-v4-latest",
+        "label": "v4 latest"
+      },
+      {
+        "variantKey": "ai-sdk-v5",
+        "label": "v5 pinned"
+      },
+      {
+        "variantKey": "ai-sdk-v5-latest",
+        "label": "v5 latest"
+      },
+      {
+        "variantKey": "ai-sdk-v6",
+        "label": "v6 pinned"
+      },
+      {
+        "variantKey": "ai-sdk-v6-latest",
+        "label": "v6 latest"
+      },
+      {
+        "variantKey": "ai-sdk-v7",
+        "label": "v7 pinned, code-mode v1 pinned"
+      },
+      {
+        "variantKey": "ai-sdk-v7-latest",
+        "label": "v7 latest, code-mode v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "ai-sdk-code-mode-v2-instrumentation",
+    "label": "AI SDK Code Mode Instrumentation",
+    "metadataScenario": "ai-sdk-code-mode-v2-instrumentation",
+    "variants": [
+      {
+        "variantKey": "code-mode-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "code-mode-v2-latest",
+        "label": "v2 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "ai-sdk-harness-instrumentation",
+    "label": "AI SDK Harness Instrumentation",
+    "metadataScenario": "ai-sdk-harness-instrumentation",
+    "variants": [
+      {
+        "variantKey": "ai-sdk-harness-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "ai-sdk-harness-v1-latest",
+        "label": "v1 latest"
+      },
+      {
+        "variantKey": "ai-sdk-harness-v1-steer",
+        "label": "v1 steering pinned"
+      },
+      {
+        "variantKey": "ai-sdk-harness-v1-latest-steer",
+        "label": "v1 steering latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "claude-agent-sdk-instrumentation",
+    "label": "Claude Agent SDK Instrumentation",
+    "metadataScenario": "claude-agent-sdk-traces",
+    "variants": [
+      {
+        "variantKey": "claude-agent-sdk-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "claude-agent-sdk-v0-latest",
+        "label": "v0 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "cursor-sdk-instrumentation",
+    "label": "Cursor SDK Instrumentation",
+    "metadataScenario": "cursor-sdk-instrumentation",
+    "variants": [
+      {
+        "variantKey": "cursor-sdk-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "cursor-sdk-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "flue-instrumentation",
+    "label": "Flue Instrumentation",
+    "metadataScenario": "flue-instrumentation",
+    "variants": [
+      {
+        "variantKey": "flue-v1-0-0-beta-3",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "flue-v1-latest",
+        "label": "v1 latest"
+      },
+      {
+        "variantKey": "flue-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "flue-v2-latest",
+        "label": "v2 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "eve-instrumentation",
+    "label": "Eve Instrumentation",
+    "metadataScenario": "eve-instrumentation",
+    "variants": [
+      {
+        "variantKey": "eve-v0-provider",
+        "label": "v0 provider minimum"
+      },
+      {
+        "variantKey": "eve-v0-latest-pinned",
+        "label": "v0 latest pinned"
+      },
+      {
+        "variantKey": "eve-v0-70",
+        "label": "v0.70 pinned"
+      },
+      {
+        "variantKey": "eve-v0-72",
+        "label": "v0.72 pinned"
+      },
+      {
+        "variantKey": "eve-v0-latest",
+        "label": "v0 latest"
+      },
+      {
+        "variantKey": "eve-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "eve-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "github-copilot-instrumentation",
+    "label": "GitHub Copilot SDK Instrumentation",
+    "metadataScenario": "github-copilot-instrumentation",
+    "variants": [
+      {
+        "variantKey": "github-copilot-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "github-copilot-v0-latest",
+        "label": "v0 latest"
+      },
+      {
+        "variantKey": "github-copilot-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "github-copilot-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "workflow-eval-webhook",
+    "label": "Workflow Eval Webhook",
+    "metadataScenario": "workflow-eval-webhook",
+    "evals": [
+      {
+        "experimentNameTemplate": "workflow-eval-webhook-{testRunId}",
+        "label": "webhook"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "workflow-eval-batch",
+    "label": "Workflow Eval Batch",
+    "metadataScenario": "workflow-eval-batch",
+    "evals": [
+      {
+        "experimentNameTemplate": "workflow-eval-batch-{testRunId}",
+        "label": "batch"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "nextjs-instrumentation",
+    "label": "Next.js Instrumentation",
+    "metadataScenario": "nextjs-instrumentation",
+    "variants": [
+      {
+        "variantKey": "nextjs-v14",
+        "label": "v14 pinned"
+      },
+      {
+        "variantKey": "nextjs-v14-latest",
+        "label": "v14 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "test-framework-evals-jest",
+    "label": "Jest Test Framework Evals",
+    "metadataScenario": "test-framework-evals-jest",
+    "variants": [
+      {
+        "variantKey": "jest-v29",
+        "label": "v29 pinned"
+      },
+      {
+        "variantKey": "jest-v29-latest",
+        "label": "v29 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "test-framework-evals-vitest",
+    "label": "Vitest Test Framework Evals",
+    "metadataScenario": "test-framework-evals-vitest",
+    "variants": [
+      {
+        "variantKey": "vitest-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "vitest-v2-latest",
+        "label": "v2 latest"
+      },
+      {
+        "variantKey": "vitest-v3",
+        "label": "v3 pinned"
+      },
+      {
+        "variantKey": "vitest-v3-latest",
+        "label": "v3 latest"
+      },
+      {
+        "variantKey": "vitest-v4",
+        "label": "v4 pinned"
+      },
+      {
+        "variantKey": "vitest-v4-latest",
+        "label": "v4 latest"
+      },
+      {
+        "variantKey": "vitest-v5",
+        "label": "v5 pinned"
+      },
+      {
+        "variantKey": "vitest-v5-latest",
+        "label": "v5 latest"
+      }
+    ],
+    "evals": [
+      {
+        "entry": "scenario.vitest-evals-reporter.ts",
+        "experimentNameTemplate": "vitest-evals-reporter-{testRunId}",
+        "label": "vitest-evals reporter",
+        "variantKey": "vitest-evals-reporter"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "anthropic-vertex-instrumentation",
+    "label": "Anthropic Vertex Instrumentation",
+    "metadataScenario": "anthropic-vertex-instrumentation",
+    "variants": [
+      {
+        "variantKey": "anthropic-vertex-v0",
+        "label": "v0 pinned"
+      },
+      {
+        "variantKey": "anthropic-vertex-v0-latest",
+        "label": "v0 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "langgraph-sdk-instrumentation",
+    "label": "LangGraph Platform SDK Instrumentation",
+    "metadataScenario": "langgraph-sdk-instrumentation",
+    "variants": [
+      {
+        "variantKey": "langgraph-sdk-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "langgraph-sdk-v1-latest",
+        "label": "v1 latest"
+      },
+      {
+        "variantKey": "langgraph-sdk-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "langgraph-sdk-v2-latest",
+        "label": "v2 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "elevenlabs-instrumentation",
+    "label": "ElevenLabs Instrumentation",
+    "metadataScenario": "elevenlabs-instrumentation",
+    "variants": [
+      {
+        "variantKey": "elevenlabs-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "elevenlabs-v2-latest",
+        "label": "v2 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "google-generative-ai-instrumentation",
+    "label": "Google Generative AI Instrumentation",
+    "metadataScenario": "google-generative-ai-instrumentation",
+    "variants": [
+      {
+        "variantKey": "google-generative-ai-v0",
+        "label": "v0.24 pinned"
+      },
+      {
+        "variantKey": "google-generative-ai-v0-latest",
+        "label": "v0.24 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "langchain-anthropic",
+    "label": "LangChain Anthropic",
+    "metadataScenario": "langchain-anthropic",
+    "variants": [
+      {
+        "variantKey": "langchain-anthropic-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "langchain-anthropic-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "livekit-instrumentation",
+    "label": "LiveKit cascade instrumentation and PCM recording (streaming STT, tools, interruption recovery; automatic and manual)",
+    "metadataScenario": "livekit-instrumentation",
+    "variants": [
+      {
+        "variantKey": "livekit-v1",
+        "label": "v1.9 pinned"
+      },
+      {
+        "variantKey": "livekit-v1-latest",
+        "label": "v1.11 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "workers-ai-instrumentation",
+    "label": "Workers AI binding instrumentation",
+    "metadataScenario": "workers-ai-instrumentation",
+    "variants": [
+      {
+        "variantKey": "miniflare-v4",
+        "variantKeys": ["miniflare-v4", "miniflare-v4-binding"],
+        "label": "v4 pinned"
+      },
+      {
+        "variantKey": "miniflare-v4-latest",
+        "variantKeys": ["miniflare-v4-latest", "miniflare-v4-latest-binding"],
+        "label": "v4 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "otel-sdk-compat",
+    "label": "OpenTelemetry SDK compatibility",
+    "metadataScenario": "otel-sdk-compat",
+    "variants": [
+      {
+        "variantKey": "otel-v1",
+        "label": "v1 pinned"
+      },
+      {
+        "variantKey": "otel-v1-latest",
+        "label": "v1 latest"
+      },
+      {
+        "variantKey": "otel-v2",
+        "label": "v2 pinned"
+      },
+      {
+        "variantKey": "otel-v2-latest",
+        "label": "v2 latest"
+      },
+      {
+        "variantKey": "otel-v3",
+        "label": "v3 pinned"
+      },
+      {
+        "variantKey": "otel-v3-latest",
+        "label": "v3 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "ai-sdk-audio-instrumentation",
+    "label": "AI SDK Speech and Transcription",
+    "metadataScenario": "ai-sdk-audio-instrumentation",
+    "variants": [
+      {
+        "variantKey": "ai-sdk-v4",
+        "label": "v4 pinned"
+      },
+      {
+        "variantKey": "ai-sdk-v4-latest",
+        "label": "v4 latest"
+      },
+      {
+        "variantKey": "ai-sdk-v5",
+        "label": "v5 pinned"
+      },
+      {
+        "variantKey": "ai-sdk-v5-latest",
+        "label": "v5 latest"
+      },
+      {
+        "variantKey": "ai-sdk-v6",
+        "label": "v6 pinned"
+      },
+      {
+        "variantKey": "ai-sdk-v6-latest",
+        "label": "v6 latest"
+      },
+      {
+        "variantKey": "ai-sdk-v7",
+        "label": "v7 pinned"
+      },
+      {
+        "variantKey": "ai-sdk-v7-latest",
+        "label": "v7 latest"
+      },
+      {
+        "variantKey": "ai-sdk-v7-1",
+        "label": "v7.1 pinned"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "fal-instrumentation",
+    "label": "fal Instrumentation",
+    "metadataScenario": "fal-instrumentation",
+    "variants": [
+      {
+        "variantKey": "fal-v1",
+        "label": "v1.10 pinned"
+      },
+      {
+        "variantKey": "fal-v1-latest",
+        "label": "v1 latest"
+      }
+    ]
+  },
+  {
+    "scenarioDirName": "deepgram-instrumentation",
+    "label": "Deepgram Instrumentation",
+    "metadataScenario": "deepgram-instrumentation",
+    "variants": [
+      {
+        "variantKey": "deepgram-v3",
+        "label": "v3 pinned"
+      },
+      {
+        "variantKey": "deepgram-v3-latest",
+        "label": "v3 latest"
+      },
+      {
+        "variantKey": "deepgram-v4",
+        "label": "v4 pinned"
+      },
+      {
+        "variantKey": "deepgram-v4-latest",
+        "label": "v4 latest"
+      },
+      {
+        "variantKey": "deepgram-v5",
+        "label": "v5 pinned"
+      },
+      {
+        "variantKey": "deepgram-v5-latest",
+        "label": "v5 latest"
+      }
+    ]
+  }
+]

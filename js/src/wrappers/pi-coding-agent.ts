@@ -1,0 +1,68 @@
+import { registerInstrumentation } from "../instrumentation/registrations/piCodingAgent";
+import { debugLogger } from "../debug-logger";
+import { piCodingAgentChannels } from "../instrumentation/providers/pi-coding-agent-interceptors";
+import type {
+  PiAgentSession,
+  PiAgentSessionClass,
+  PiCodingAgentModule,
+  PiPromptOptions,
+} from "../vendor-sdk-types/pi-coding-agent";
+
+const WRAPPED_PROMPT = Symbol.for("braintrust.pi-coding-agent.wrapped-prompt");
+
+/**
+ * Wraps the Pi Coding Agent SDK with Braintrust tracing. The wrapper emits
+ * instrumentation hook calls; the Pi Coding Agent plugin owns span lifecycle.
+ */
+export function wrapPiCodingAgentSDK<T>(sdk: T): T {
+  registerInstrumentation();
+  if (!sdk || typeof sdk !== "object") {
+    return sdk;
+  }
+
+  const maybeSDK = sdk as Record<PropertyKey, unknown>;
+  if (!maybeSDK.AgentSession || typeof maybeSDK.AgentSession !== "function") {
+    debugLogger.notice.warn("Unsupported Pi Coding Agent SDK. Not wrapping.");
+    return sdk;
+  }
+
+  patchAgentSessionClass(
+    maybeSDK.AgentSession as unknown as PiAgentSessionClass,
+  );
+  return sdk as T & PiCodingAgentModule;
+}
+
+function patchAgentSessionClass(AgentSession: PiAgentSessionClass): void {
+  const prototype = AgentSession.prototype as PiAgentSession &
+    Record<PropertyKey, unknown>;
+  if (!prototype || prototype[WRAPPED_PROMPT]) {
+    return;
+  }
+
+  const descriptor = Object.getOwnPropertyDescriptor(prototype, "prompt");
+  if (!descriptor || typeof descriptor.value !== "function") {
+    debugLogger.notice.warn("Unsupported Pi Coding Agent SDK. Not wrapping.");
+    return;
+  }
+
+  const originalPrompt = descriptor.value as PiAgentSession["prompt"];
+  Object.defineProperty(prototype, "prompt", {
+    ...descriptor,
+    value: function wrappedPiCodingAgentPrompt(
+      this: PiAgentSession,
+      text: string,
+      options?: PiPromptOptions,
+    ) {
+      const args = [text, options] as [string, PiPromptOptions | undefined];
+      return piCodingAgentChannels.prompt.invoke(originalPrompt, this, args, {
+        session: this,
+      });
+    },
+  });
+
+  Object.defineProperty(prototype, WRAPPED_PROMPT, {
+    configurable: false,
+    enumerable: false,
+    value: true,
+  });
+}

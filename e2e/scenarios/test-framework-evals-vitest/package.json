@@ -1,0 +1,46 @@
+{
+  "name": "@braintrust/e2e-test-framework-evals-vitest",
+  "private": true,
+  "braintrustScenario": {
+    "bump": {
+      "dependencies": {
+        "vitest-v2-latest": {
+          "package": "vitest",
+          "range": "2"
+        },
+        "vitest-v3-latest": {
+          "package": "vitest",
+          "range": "3"
+        },
+        "vitest-v4-latest": {
+          "package": "vitest",
+          "range": "4"
+        },
+        "vitest-v5-latest": {
+          "package": "vitest",
+          "range": "5"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "tinyrainbow": "3.1.0",
+    "vitest": "5.0.3",
+    "vitest-evals": "0.19.0",
+    "vitest-v2": "npm:vitest@2.1.9",
+    "vitest-v2-latest": "npm:vitest@2.1.9",
+    "vitest-v3": "npm:vitest@3.2.4",
+    "vitest-v3-latest": "npm:vitest@3.2.6",
+    "vitest-v4": "npm:vitest@4.1.5",
+    "vitest-v4-latest": "npm:vitest@4.1.11",
+    "vitest-v5": "npm:vitest@5.0.3",
+    "vitest-v5-latest": "npm:vitest@5.0.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss@<8.5.18": "^8.5.18",
+      "nanoid@<3.3.18": "^3.3.18",
+      "source-map-js@>=1.0.0 <1.2.2": "1.2.2"
+    }
+  }
+}

@@ -1,0 +1,345 @@
+import { beforeAll, describe, expect, test } from "vite-plus/test";
+import type { Json } from "../../helpers/normalize";
+import type { CapturedLogEvent } from "../../helpers/mock-braintrust-server";
+import { resolveFileSnapshotPath } from "../../helpers/file-snapshot";
+import { withScenarioHarness } from "../../helpers/scenario-harness";
+import {
+  matchSpanTreeSnapshot,
+  spanTreeFields,
+  type SpanTreeEntry,
+} from "../../helpers/span-tree";
+import { findLatestSpan } from "../../helpers/trace-selectors";
+
+import {
+  EXPECTED_GOOGLE_ADK_USAGE_METRICS,
+  ROOT_NAME,
+  SCENARIO_NAME,
+} from "./scenario.impl.mjs";
+
+type RunGoogleADKScenario = Parameters<typeof withScenarioHarness>[0];
+
+const VOLATILE_ADK_METRIC_KEYS = new Set([
+  "completion_reasoning_tokens",
+  "completion_tokens",
+  "prompt_cached_tokens",
+  "prompt_tokens",
+  "tokens",
+]);
+const SNAPSHOT_ROW_IDENTITY_FIELDS = [
+  "org_id",
+  "project_id",
+  "experiment_id",
+  "dataset_id",
+  "prompt_session_id",
+  "log_id",
+  "id",
+];
+
+function isRecord(value: Json | undefined): value is Record<string, Json> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function normalizeADKVariableTokenCounts(value: Json): Json {
+  if (Array.isArray(value)) {
+    return value.map((entry) => normalizeADKVariableTokenCounts(entry as Json));
+  }
+
+  if (!isRecord(value)) {
+    return value;
+  }
+
+  const normalized = structuredClone(value);
+
+  for (const [key, entry] of Object.entries(normalized)) {
+    if (
+      typeof entry === "number" &&
+      [
+        "candidatesTokenCount",
+        "completion_tokens",
+        "prompt_tokens",
+        "tokens",
+        "totalTokenCount",
+        "completion_reasoning_tokens",
+        "thoughtsTokenCount",
+      ].includes(key)
+    ) {
+      normalized[key] = "<number>";
+      continue;
+    }
+
+    normalized[key] = normalizeADKVariableTokenCounts(entry as Json);
+  }
+
+  return normalized;
+}
+
+function normalizeADKMetrics(metrics: Json): Json {
+  if (!isRecord(metrics)) {
+    return metrics;
+  }
+
+  const normalized = structuredClone(metrics);
+  for (const key of VOLATILE_ADK_METRIC_KEYS) {
+    delete normalized[key];
+  }
+  return normalizeADKVariableTokenCounts(normalized);
+}
+
+function normalizeADKOutput(value: Json): Json {
+  const normalized = normalizeADKVariableTokenCounts(value);
+
+  if (!isRecord(normalized)) {
+    return normalized;
+  }
+
+  const cloned = structuredClone(normalized);
+
+  if (typeof cloned.content === "string") {
+    cloned.content = "<text>";
+  }
+  if (typeof cloned.thought === "string") {
+    cloned.thought = "<text>";
+  }
+
+  return cloned;
+}
+
+function latestSnapshotEvents(events: CapturedLogEvent[]): CapturedLogEvent[] {
+  const eventsByRow = new Map<string, CapturedLogEvent>();
+
+  for (const event of events) {
+    const key = JSON.stringify(
+      SNAPSHOT_ROW_IDENTITY_FIELDS.map((field) => event.row[field]),
+    );
+    eventsByRow.set(key, event);
+  }
+
+  return [...eventsByRow.values()];
+}
+
+function hasOptionalADKTaskOutput(event: CapturedLogEvent): boolean {
+  return (
+    event.span.type === "task" &&
+    (event.span.name === "Google ADK Runner" ||
+      (event.span.name?.startsWith("Agent:") ?? false))
+  );
+}
+
+function summarizeADKPayload(event: CapturedLogEvent): Json {
+  const metadata = event.row.metadata as Record<string, unknown> | undefined;
+  const pickedMetadata: Record<string, Json> = {};
+
+  if (metadata) {
+    for (const key of [
+      "model",
+      "operation",
+      "scenario",
+      "provider",
+      "google_adk.agent_name",
+      "google_adk.user_id",
+      "google_adk.session_id",
+      "google_adk.tool_name",
+      "google_adk.tool_call_id",
+    ]) {
+      if (key in metadata) {
+        pickedMetadata[key] = metadata[key] as Json;
+      }
+    }
+  }
+
+  const summary: Record<string, Json> = {
+    input: event.input as Json,
+    metadata:
+      Object.keys(pickedMetadata).length > 0 ? (pickedMetadata as Json) : null,
+    metrics: normalizeADKMetrics(event.metrics as Json),
+    name: event.span.name ?? null,
+    output: normalizeADKOutput(event.output as Json),
+    type: event.span.type ?? null,
+  };
+
+  if (hasOptionalADKTaskOutput(event)) {
+    delete summary.output;
+  }
+
+  return summary satisfies Json;
+}
+
+function buildSpanTree(events: CapturedLogEvent[]): SpanTreeEntry[] {
+  const relevantEvents = latestSnapshotEvents(events).filter(
+    (event) =>
+      event.span.name !== undefined &&
+      event.span.type !== "llm" &&
+      // Wrapped mode logs an extra start-only tool row. Normalize to the
+      // terminal tool record so wrapped and auto-hook snapshots stay aligned.
+      (event.span.type !== "tool" || event.output !== undefined),
+  );
+
+  return relevantEvents.map((event) => {
+    const summary = summarizeADKPayload(event) as Record<string, Json>;
+    const { name: _name, type: _type, ...fields } = summary;
+
+    return {
+      event,
+      fields: {
+        span_attributes: spanTreeFields(event).span_attributes,
+        ...fields,
+      },
+      name: typeof summary.name === "string" ? summary.name : event.span.name,
+    };
+  });
+}
+
+export function defineGoogleADKInstrumentationAssertions(options: {
+  expectLLMSpan: boolean;
+  name: string;
+  runScenario: RunGoogleADKScenario;
+  snapshotName: string;
+  testFileUrl: string;
+  timeoutMs: number;
+}): void {
+  const spanSnapshotPath = resolveFileSnapshotPath(
+    options.testFileUrl,
+    `${options.snapshotName}.span-tree.json`,
+  );
+  const testConfig = {
+    timeout: options.timeoutMs,
+  };
+
+  describe(options.name, () => {
+    let events: CapturedLogEvent[] = [];
+
+    beforeAll(async () => {
+      await withScenarioHarness(async (harness) => {
+        await options.runScenario(harness);
+        events = harness.events();
+      });
+    }, options.timeoutMs);
+
+    test("captures the root trace for the scenario", testConfig, () => {
+      const root = findLatestSpan(events, ROOT_NAME);
+
+      expect(root).toBeDefined();
+      expect(root?.row.metadata).toMatchObject({
+        scenario: SCENARIO_NAME,
+      });
+    });
+
+    test("captures runner span for Runner.runAsync()", testConfig, () => {
+      const runnerSpan = findLatestSpan(events, "Google ADK Runner");
+
+      expect(runnerSpan).toBeDefined();
+      expect(runnerSpan?.span.type).toBe("task");
+      expect(runnerSpan?.row.metadata).toMatchObject({
+        provider: "google-adk",
+      });
+    });
+
+    test("captures agent span for Agent.runAsync()", testConfig, () => {
+      const agentSpan = events.find(
+        (e) => e.span.name?.startsWith("Agent:") && e.span.type === "task",
+      );
+
+      expect(agentSpan).toBeDefined();
+    });
+
+    test("captures nested SequentialAgent sub-agent names", testConfig, () => {
+      const agentSpans = events.filter(
+        (e) => e.span.name?.startsWith("Agent:") && e.span.type === "task",
+      );
+      const agentSpanNames = agentSpans.map((e) => e.span.name);
+
+      expect(agentSpanNames).toEqual(
+        expect.arrayContaining([
+          "Agent: sequential_workflow",
+          "Agent: greeter",
+          "Agent: farewell",
+        ]),
+      );
+
+      const workflowSpan = agentSpans.find(
+        (e) => e.span.name === "Agent: sequential_workflow",
+      );
+      const greeterSpan = agentSpans.find(
+        (e) => e.span.name === "Agent: greeter",
+      );
+      const farewellSpan = agentSpans.find(
+        (e) => e.span.name === "Agent: farewell",
+      );
+
+      expect(greeterSpan?.span.parentIds).toContain(workflowSpan?.span.id);
+      expect(farewellSpan?.span.parentIds).toContain(workflowSpan?.span.id);
+    });
+
+    test("captures tool span for Tool.runAsync()", testConfig, () => {
+      const toolSpan = [...events]
+        .reverse()
+        .find(
+          (e) =>
+            e.span.name?.startsWith("tool:") &&
+            e.span.type === "tool" &&
+            e.output !== undefined,
+        );
+
+      expect(toolSpan).toBeDefined();
+      expect(toolSpan?.output).toBeDefined();
+      expect(toolSpan?.row.metadata).toMatchObject({
+        provider: "google-adk",
+      });
+    });
+
+    test("nests the agent span under the runner span", testConfig, () => {
+      const runnerSpan = events.find(
+        (e) =>
+          e.span.name === "Google ADK Runner" &&
+          (e.row.metadata as Record<string, unknown> | undefined)?.[
+            "google_adk.session_id"
+          ] === "test-session-1",
+      );
+      const agentSpan = events.find(
+        (e) => e.span.name === "Agent: weather_agent" && e.span.type === "task",
+      );
+
+      expect(runnerSpan).toBeDefined();
+      expect(agentSpan).toBeDefined();
+      expect(agentSpan?.span.parentIds).toContain(runnerSpan?.span.id);
+      expect(agentSpan?.span.rootId).toBe(runnerSpan?.span.rootId);
+    });
+
+    test("captures LLM spans from underlying @google/genai", testConfig, () => {
+      const llmSpan = events.find((e) => e.span.type === "llm");
+
+      if (!options.expectLLMSpan) {
+        expect(llmSpan).toBeUndefined();
+        return;
+      }
+
+      expect(llmSpan).toBeDefined();
+      expect(llmSpan?.metrics).toBeDefined();
+    });
+
+    test("records normalized ADK usage metrics", testConfig, () => {
+      const usageRunnerSpan = events.find(
+        (event) =>
+          event.span.name === "Google ADK Runner" &&
+          (event.row.metadata as Record<string, unknown> | undefined)?.[
+            "google_adk.session_id"
+          ] === "test-session-usage",
+      );
+
+      expect(usageRunnerSpan).toBeDefined();
+      expect(usageRunnerSpan?.metrics).toMatchObject(
+        EXPECTED_GOOGLE_ADK_USAGE_METRICS,
+      );
+    });
+
+    test(
+      "matches the shared span tree snapshot",
+      testConfig,
+      async ({ expect }) => {
+        await matchSpanTreeSnapshot(events, spanSnapshotPath, {
+          snapshotExpect: expect,
+        });
+      },
+    );
+  });
+}

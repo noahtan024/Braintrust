@@ -1,0 +1,19 @@
+{
+  "name": "@braintrust/e2e-openrouter-agent-instrumentation",
+  "private": true,
+  "braintrustScenario": {
+    "bump": {
+      "dependencies": {
+        "openrouter-agent-v0-latest": {
+          "package": "@openrouter/agent",
+          "range": "0"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "zod": "4.1.11",
+    "openrouter-agent-v0": "npm:@openrouter/agent@0.1.2",
+    "openrouter-agent-v0-latest": "npm:@openrouter/agent@0.8.0"
+  }
+}

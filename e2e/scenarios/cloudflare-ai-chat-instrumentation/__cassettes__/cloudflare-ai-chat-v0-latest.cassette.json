@@ -1,0 +1,408 @@
+{
+  "entries": [
+    {
+      "callIndex": 0,
+      "id": "a27a134e1cefc57e",
+      "matchKey": "POST api.openai.com/v1/responses",
+      "recordedAt": "2026-10-27T18:41:17.085Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "include": ["reasoning.encrypted_content"],
+            "input": [
+              {
+                "content": "Call lookup_weather exactly once with city Vienna. After the tool returns, reply with exactly CLOUDFLARE_AI_CHAT_TOOL_OK and no other text.",
+                "role": "developer"
+              },
+              {
+                "content": [
+                  {
+                    "text": "Look up the weather in Vienna.",
+                    "type": "input_text"
+                  }
+                ],
+                "role": "user"
+              }
+            ],
+            "max_output_tokens": 512,
+            "model": "gpt-5.4-nano",
+            "store": false,
+            "tool_choice": "auto",
+            "tools": [
+              {
+                "description": "Return deterministic weather for one city.",
+                "name": "lookup_weather",
+                "parameters": {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "additionalProperties": false,
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["city"],
+                  "type": "object"
+                },
+                "type": "function"
+              }
+            ]
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "access_programs": null,
+            "background": false,
+            "billing": {
+              "payer": "developer"
+            },
+            "completed_at": 1793126477,
+            "created_at": 1793126476,
+            "error": null,
+            "frequency_penalty": 0,
+            "id": "resp_058d43b3280f3c4a016ae0f04c6cc087d1b53bd28180853810",
+            "incomplete_details": null,
+            "instructions": null,
+            "max_output_tokens": 512,
+            "max_tool_calls": null,
+            "metadata": {},
+            "model": "gpt-5.4-nano-2026-03-17",
+            "moderation": null,
+            "object": "response",
+            "output": [
+              {
+                "arguments": "{\"city\":\"Vienna\"}",
+                "call_id": "call_mgkdT48qMG9rYahEyBKdg3SV",
+                "id": "fc_058d43b3280f3c4a016ae0f04cebb887d18f2735fde1f8bc52",
+                "name": "lookup_weather",
+                "status": "completed",
+                "type": "function_call"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "presence_penalty": 0,
+            "previous_response_id": null,
+            "prompt_cache_key": "[REDACTED]",
+            "prompt_cache_retention": "in_memory",
+            "reasoning": {
+              "context": "current_turn",
+              "effort": "none",
+              "mode": "standard",
+              "summary": null
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "store": false,
+            "temperature": 1,
+            "text": {
+              "format": {
+                "type": "text"
+              },
+              "verbosity": "medium"
+            },
+            "tool_choice": "auto",
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "total_tokens": 0
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "tools": [
+              {
+                "description": "Return deterministic weather for one city.",
+                "name": "lookup_weather",
+                "output_schema": null,
+                "parameters": {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "additionalProperties": false,
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["city"],
+                  "type": "object"
+                },
+                "strict": true,
+                "type": "function"
+              }
+            ],
+            "top_logprobs": 0,
+            "top_p": 0.98,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 85,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 19,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 104
+            },
+            "user": null
+          }
+        },
+        "headers": {
+          "access-control-expose-headers": "X-Request-ID, Server-Timing-Total, CF-Ray, CF-Ray",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a513d57cfc45000e-ORD",
+          "content-encoding": "br",
+          "content-type": "application/json",
+          "date": "Tue, 27 Oct 2026 18:41:17 GMT",
+          "openai-organization": "braintrust-data",
+          "openai-processing-ms": "677",
+          "openai-project": "proj_vsCSXafhhByzWOThMrJcZiw9",
+          "openai-version": "2020-10-01",
+          "server": "cloudflare",
+          "set-cookie": "[REDACTED]",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "x-content-type-options": "nosniff",
+          "x-ratelimit-limit-requests": "30000",
+          "x-ratelimit-limit-tokens": "180000000",
+          "x-ratelimit-remaining-requests": "29999",
+          "x-ratelimit-remaining-tokens": "180000000",
+          "x-ratelimit-reset-requests": "2ms",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-request-id": "req_57ff9598e0a84809bd7c5f8b5e784139"
+        },
+        "status": 200
+      }
+    },
+    {
+      "callIndex": 1,
+      "id": "37d760641c3923dd",
+      "matchKey": "POST api.openai.com/v1/responses",
+      "recordedAt": "2026-10-27T18:41:17.934Z",
+      "request": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "include": ["reasoning.encrypted_content"],
+            "input": [
+              {
+                "content": "Call lookup_weather exactly once with city Vienna. After the tool returns, reply with exactly CLOUDFLARE_AI_CHAT_TOOL_OK and no other text.",
+                "role": "developer"
+              },
+              {
+                "content": [
+                  {
+                    "text": "Look up the weather in Vienna.",
+                    "type": "input_text"
+                  }
+                ],
+                "role": "user"
+              },
+              {
+                "arguments": "{\"city\":\"Vienna\"}",
+                "call_id": "call_mgkdT48qMG9rYahEyBKdg3SV",
+                "id": "fc_058d43b3280f3c4a016ae0f04cebb887d18f2735fde1f8bc52",
+                "name": "lookup_weather",
+                "type": "function_call"
+              },
+              {
+                "call_id": "call_mgkdT48qMG9rYahEyBKdg3SV",
+                "output": "{\"city\":\"Vienna\",\"condition\":\"sunny\",\"marker\":\"WEATHER_TOOL_EXECUTED\"}",
+                "type": "function_call_output"
+              }
+            ],
+            "max_output_tokens": 512,
+            "model": "gpt-5.4-nano",
+            "store": false,
+            "tool_choice": "auto",
+            "tools": [
+              {
+                "description": "Return deterministic weather for one city.",
+                "name": "lookup_weather",
+                "parameters": {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "additionalProperties": false,
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["city"],
+                  "type": "object"
+                },
+                "type": "function"
+              }
+            ]
+          }
+        },
+        "headers": {},
+        "method": "POST",
+        "url": "https://api.openai.com/v1/responses"
+      },
+      "response": {
+        "body": {
+          "kind": "json",
+          "value": {
+            "access_programs": null,
+            "background": false,
+            "billing": {
+              "payer": "developer"
+            },
+            "completed_at": 1793126477,
+            "created_at": 1793126477,
+            "error": null,
+            "frequency_penalty": 0,
+            "id": "resp_058d43b3280f3c4a016ae0f04d3f1087d189ef9dd5b7e0ed60",
+            "incomplete_details": null,
+            "instructions": null,
+            "max_output_tokens": 512,
+            "max_tool_calls": null,
+            "metadata": {},
+            "model": "gpt-5.4-nano-2026-03-17",
+            "moderation": null,
+            "object": "response",
+            "output": [
+              {
+                "content": [
+                  {
+                    "annotations": [],
+                    "logprobs": [],
+                    "text": "CLOUDFLARE_AI_CHAT_TOOL_OK",
+                    "type": "output_text"
+                  }
+                ],
+                "id": "msg_058d43b3280f3c4a016ae0f04db3ac87d1bb44224f6de0e9c2",
+                "phase": "final_answer",
+                "role": "assistant",
+                "status": "completed",
+                "type": "message"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "presence_penalty": 0,
+            "previous_response_id": null,
+            "prompt_cache_key": "[REDACTED]",
+            "prompt_cache_retention": "in_memory",
+            "reasoning": {
+              "context": "current_turn",
+              "effort": "none",
+              "mode": "standard",
+              "summary": null
+            },
+            "safety_identifier": null,
+            "service_tier": "default",
+            "status": "completed",
+            "store": false,
+            "temperature": 1,
+            "text": {
+              "format": {
+                "type": "text"
+              },
+              "verbosity": "medium"
+            },
+            "tool_choice": "auto",
+            "tool_usage": {
+              "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "output_tokens_details": {
+                  "image_tokens": 0,
+                  "text_tokens": 0
+                },
+                "total_tokens": 0
+              },
+              "web_search": {
+                "num_requests": 0
+              }
+            },
+            "tools": [
+              {
+                "description": "Return deterministic weather for one city.",
+                "name": "lookup_weather",
+                "output_schema": null,
+                "parameters": {
+                  "$schema": "http://json-schema.org/draft-07/schema#",
+                  "additionalProperties": false,
+                  "properties": {
+                    "city": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["city"],
+                  "type": "object"
+                },
+                "strict": true,
+                "type": "function"
+              }
+            ],
+            "top_logprobs": 0,
+            "top_p": 0.98,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 135,
+              "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+              },
+              "output_tokens": 14,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 149
+            },
+            "user": null
+          }
+        },
+        "headers": {
+          "access-control-expose-headers": "X-Request-ID, Server-Timing-Total, CF-Ray, CF-Ray",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cf-cache-status": "DYNAMIC",
+          "cf-ray": "a513d5820d54000e-ORD",
+          "content-encoding": "br",
+          "content-type": "application/json",
+          "date": "Tue, 27 Oct 2026 18:41:17 GMT",
+          "openai-organization": "braintrust-data",
+          "openai-processing-ms": "705",
+          "openai-project": "proj_vsCSXafhhByzWOThMrJcZiw9",
+          "openai-version": "2020-10-01",
+          "server": "cloudflare",
+          "set-cookie": "[REDACTED]",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "x-content-type-options": "nosniff",
+          "x-ratelimit-limit-requests": "30000",
+          "x-ratelimit-limit-tokens": "180000000",
+          "x-ratelimit-remaining-requests": "29999",
+          "x-ratelimit-remaining-tokens": "180000000",
+          "x-ratelimit-reset-requests": "2ms",
+          "x-ratelimit-reset-tokens": "0s",
+          "x-request-id": "req_f5de63d3b8c34f9099ea00a456f6c875"
+        },
+        "status": 200
+      }
+    }
+  ],
+  "meta": {
+    "createdAt": "2026-07-20T14:49:55.732Z"
+  }
+}

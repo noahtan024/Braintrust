@@ -1,0 +1,668 @@
+{
+  "span_tree": [
+    {
+      "name": "openrouter-root",
+      "type": "task",
+      "children": [
+        {
+          "name": "openrouter-chat-operation",
+          "children": [
+            {
+              "name": "openrouter.chat.send",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Reply with exactly OK.",
+                  "role": "user"
+                }
+              ],
+              "output": [
+                {
+                  "finishReason": "stop",
+                  "index": 0,
+                  "logprobs": null,
+                  "message": {
+                    "content": "OK.",
+                    "reasoning": null,
+                    "refusal": null,
+                    "role": "assistant"
+                  }
+                }
+              ],
+              "metadata": {
+                "maxTokens": 24,
+                "model": "gpt-4o-mini-2024-07-18",
+                "provider": "openai",
+                "temperature": 0
+              },
+              "metrics": {
+                "completion_audio_tokens": 0,
+                "completion_reasoning_tokens": 0,
+                "completion_tokens": 2,
+                "prompt_audio_tokens": 0,
+                "prompt_cache_write_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 12,
+                "prompt_video_tokens": 0,
+                "time_to_first_token": 0,
+                "tokens": 14
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "chat",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "openrouter-chat-stream-operation",
+          "children": [
+            {
+              "name": "openrouter.chat.send",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Reply with exactly STREAM.",
+                  "role": "user"
+                }
+              ],
+              "output": [
+                {
+                  "finish_reason": "stop",
+                  "index": 0,
+                  "logprobs": null,
+                  "message": {
+                    "content": "STREAM",
+                    "role": "assistant"
+                  }
+                }
+              ],
+              "metadata": {
+                "maxTokens": 24,
+                "model": "gpt-4o-mini-2024-07-18",
+                "provider": "openai",
+                "stream": true,
+                "streamOptions": {
+                  "includeUsage": true
+                },
+                "temperature": 0
+              },
+              "metrics": {
+                "completion_audio_tokens": 0,
+                "completion_reasoning_tokens": 0,
+                "completion_tokens": 1,
+                "prompt_audio_tokens": 0,
+                "prompt_cache_write_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 12,
+                "prompt_video_tokens": 0,
+                "time_to_first_token": 0,
+                "tokens": 13
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "chat-stream",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "openrouter-chat-reasoning-stream-operation",
+          "children": [
+            {
+              "name": "openrouter.chat.send",
+              "type": "llm",
+              "children": [],
+              "input": [
+                {
+                  "content": "Think briefly, then answer with exactly the number 4.",
+                  "role": "user"
+                }
+              ],
+              "output": [
+                {
+                  "finish_reason": "length",
+                  "index": 0,
+                  "logprobs": null,
+                  "message": {
+                    "reasoning": "First, the user said: \"Think briefly, then answer with exactly the number 4.\" So, I need to think briefly about this, but my response should be just the number 4.\n\nThe instruction is clear: after a brief thought, I must output exactly \"4\". No additional text, no explanations, just the digit 4.\n\nNow, why would someone ask this? It might be a test to see if I can follow simple instructions precisely. Or it could be a way to check if I'm paying attention to the \"exactly\" part.\n\nI should think briefly, as instructed. What is there to think about? The request is straightforward. Perhaps I should consider if there's any trick here. For example, is \"the number 4\" meant to be something else? Like, maybe it's a reference to something? But that seems unlikely. The user said \"the number 4\", so it's probably literal.\n\nMaybe it's about ensuring that I don't add any extra characters. For instance, if I output \"4.\" or \"four\", that would be wrong. It has to be exactly the numeral 4.\n\nAlso, since it says \"answer with exactly the number 4\", I should not include any other text",
+                    "role": "assistant"
+                  }
+                }
+              ],
+              "metadata": {
+                "maxTokens": 256,
+                "model": "deepseek-r1",
+                "provider": "deepseek",
+                "reasoning": {
+                  "enabled": true,
+                  "exclude": false
+                },
+                "stream": true,
+                "streamOptions": {
+                  "includeUsage": true
+                },
+                "temperature": 0
+              },
+              "metrics": {
+                "completion_audio_tokens": 0,
+                "completion_reasoning_tokens": 271,
+                "completion_tokens": 256,
+                "prompt_audio_tokens": 0,
+                "prompt_cache_write_tokens": 0,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 15,
+                "prompt_video_tokens": 0,
+                "time_to_first_token": 0,
+                "tokens": 271
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "chat-reasoning-stream",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "openrouter-embeddings-operation",
+          "children": [
+            {
+              "name": "openrouter.embeddings.generate",
+              "type": "llm",
+              "children": [],
+              "input": "braintrust tracing",
+              "output": {
+                "embedding_length": 1536
+              },
+              "metadata": {
+                "embedding_model": "text-embedding-3-small",
+                "id": "<span:1>",
+                "inputType": "query",
+                "model": "text-embedding-3-small",
+                "object": "list",
+                "provider": "openai"
+              },
+              "metrics": {
+                "estimated_cost": 6e-8,
+                "prompt_tokens": 3,
+                "tokens": 3
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "embeddings",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "openrouter-responses-operation",
+          "children": [
+            {
+              "name": "openrouter.beta.responses.send",
+              "type": "llm",
+              "children": [],
+              "input": "Reply with exactly OBSERVABILITY.",
+              "output": [
+                {
+                  "content": [
+                    {
+                      "annotations": [],
+                      "logprobs": [],
+                      "text": "OBSERVABILITY",
+                      "type": "output_text"
+                    }
+                  ],
+                  "id": "<span:1>",
+                  "role": "assistant",
+                  "status": "completed",
+                  "type": "message"
+                }
+              ],
+              "metadata": {
+                "background": false,
+                "completedAt": 1785754577,
+                "createdAt": 1785754577,
+                "error": null,
+                "frequencyPenalty": 0,
+                "id": "<span:1>",
+                "incompleteDetails": null,
+                "instructions": null,
+                "is_byok": false,
+                "maxOutputTokens": 24,
+                "maxToolCalls": null,
+                "metadata": {},
+                "model": "gpt-4o-mini-2024-07-18",
+                "object": "response",
+                "parallelToolCalls": true,
+                "presencePenalty": 0,
+                "previousResponseId": null,
+                "provider": "openai",
+                "reasoning": null,
+                "safetyIdentifier": null,
+                "served_service_tier": "auto",
+                "serviceTier": "auto",
+                "status": "completed",
+                "store": false,
+                "temperature": 0,
+                "text": {
+                  "format": {
+                    "type": "text"
+                  }
+                },
+                "toolChoice": "auto",
+                "tools": [],
+                "topLogprobs": 0,
+                "topP": 1,
+                "truncation": "disabled"
+              },
+              "metrics": {
+                "completion_reasoning_tokens": 0,
+                "completion_tokens": 3,
+                "cost_upstream_inference_cost": 0.0000039,
+                "cost_upstream_inference_input_cost": 0.0000021,
+                "cost_upstream_inference_output_cost": 0.0000018,
+                "estimated_cost": 0.0000039,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 14,
+                "time_to_first_token": 0,
+                "tokens": 17
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "responses",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "openrouter-responses-stream-operation",
+          "children": [
+            {
+              "name": "openrouter.beta.responses.send",
+              "type": "llm",
+              "children": [],
+              "input": "Reply with exactly STREAMED RESPONSE.",
+              "output": [
+                {
+                  "content": [
+                    {
+                      "annotations": [],
+                      "logprobs": [],
+                      "text": "STREAMED RESPONSE",
+                      "type": "output_text"
+                    }
+                  ],
+                  "id": "<span:1>",
+                  "role": "assistant",
+                  "status": "completed",
+                  "type": "message"
+                }
+              ],
+              "metadata": {
+                "background": false,
+                "completedAt": 1785754578,
+                "createdAt": 1785754578,
+                "error": null,
+                "frequencyPenalty": 0,
+                "id": "<span:1>",
+                "incompleteDetails": null,
+                "instructions": null,
+                "is_byok": false,
+                "maxOutputTokens": 24,
+                "maxToolCalls": null,
+                "metadata": {},
+                "model": "gpt-4o-mini-2024-07-18",
+                "object": "response",
+                "parallelToolCalls": true,
+                "presencePenalty": 0,
+                "previousResponseId": null,
+                "provider": "openai",
+                "reasoning": null,
+                "safetyIdentifier": null,
+                "served_service_tier": "auto",
+                "serviceTier": "auto",
+                "status": "completed",
+                "store": false,
+                "stream": true,
+                "temperature": 0,
+                "text": {
+                  "format": {
+                    "type": "text"
+                  }
+                },
+                "toolChoice": "auto",
+                "tools": [],
+                "topLogprobs": 0,
+                "topP": 1,
+                "truncation": "disabled"
+              },
+              "metrics": {
+                "completion_reasoning_tokens": 0,
+                "completion_tokens": 3,
+                "cost_upstream_inference_cost": 0.0000039,
+                "cost_upstream_inference_input_cost": 0.0000021,
+                "cost_upstream_inference_output_cost": 0.0000018,
+                "estimated_cost": 0.0000039,
+                "prompt_cached_tokens": 0,
+                "prompt_tokens": 14,
+                "time_to_first_token": 0,
+                "tokens": 17
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "responses-stream",
+            "testRunId": "<run:1>"
+          }
+        },
+        {
+          "name": "openrouter-call-model-operation",
+          "children": [
+            {
+              "name": "openrouter.callModel",
+              "type": "task",
+              "children": [
+                {
+                  "name": "openrouter.beta.responses.send",
+                  "type": "llm",
+                  "children": [],
+                  "input": "Use the lookup_weather tool for Vienna exactly once, then answer with only the forecast.",
+                  "output": [
+                    {
+                      "arguments": "{\"city\":\"Vienna\"}",
+                      "callId": "tool_lookup_weather_w7dwPRxPomnTUXO2LFRt",
+                      "id": "<span:1>",
+                      "name": "lookup_weather",
+                      "status": "completed",
+                      "type": "function_call"
+                    }
+                  ],
+                  "metadata": {
+                    "background": false,
+                    "completedAt": 1785754578,
+                    "createdAt": 1785754578,
+                    "error": null,
+                    "frequencyPenalty": 0,
+                    "id": "<span:1>",
+                    "incompleteDetails": null,
+                    "instructions": null,
+                    "is_byok": false,
+                    "maxOutputTokens": 24,
+                    "maxToolCalls": 1,
+                    "metadata": {},
+                    "model": "gemini-2.5-flash-lite",
+                    "object": "response",
+                    "parallelToolCalls": true,
+                    "presencePenalty": 0,
+                    "previousResponseId": null,
+                    "provider": "google",
+                    "reasoning": null,
+                    "safetyIdentifier": null,
+                    "served_service_tier": "default",
+                    "serviceTier": "default",
+                    "status": "completed",
+                    "step": 1,
+                    "step_type": "initial",
+                    "store": false,
+                    "stream": true,
+                    "temperature": 0,
+                    "text": {
+                      "format": {
+                        "type": "text"
+                      }
+                    },
+                    "toolChoice": "auto",
+                    "tools": [
+                      {
+                        "description": "Look up the weather forecast for a city.",
+                        "name": "lookup_weather",
+                        "parameters": {
+                          "$schema": "http://json-schema.org/draft-07/schema#",
+                          "additionalProperties": false,
+                          "properties": {
+                            "city": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "city"
+                          ],
+                          "type": "object"
+                        },
+                        "strict": null,
+                        "type": "function"
+                      }
+                    ],
+                    "topLogprobs": 0,
+                    "topP": 1,
+                    "truncation": "disabled"
+                  },
+                  "metrics": {
+                    "completion_reasoning_tokens": 0,
+                    "completion_tokens": 5,
+                    "cost_upstream_inference_cost": 0.0000054,
+                    "cost_upstream_inference_input_cost": 0.0000034,
+                    "cost_upstream_inference_output_cost": 0.000002,
+                    "estimated_cost": 0.0000054,
+                    "prompt_cached_tokens": 0,
+                    "prompt_tokens": 34,
+                    "tokens": 39
+                  }
+                },
+                {
+                  "name": "lookup_weather",
+                  "type": "tool",
+                  "children": [],
+                  "input": {
+                    "city": "Vienna"
+                  },
+                  "output": {
+                    "forecast": "Sunny in Vienna"
+                  },
+                  "metadata": {
+                    "provider": "openrouter",
+                    "tool_name": "lookup_weather"
+                  }
+                },
+                {
+                  "name": "openrouter.beta.responses.send",
+                  "type": "llm",
+                  "children": [],
+                  "input": [
+                    "Use the lookup_weather tool for Vienna exactly once, then answer with only the forecast.",
+                    {
+                      "arguments": "{\"city\":\"Vienna\"}",
+                      "callId": "tool_lookup_weather_w7dwPRxPomnTUXO2LFRt",
+                      "id": "<span:1>",
+                      "name": "lookup_weather",
+                      "status": "completed",
+                      "type": "function_call"
+                    },
+                    {
+                      "callId": "tool_lookup_weather_w7dwPRxPomnTUXO2LFRt",
+                      "id": "<span:2>",
+                      "output": "{\"forecast\":\"Sunny in Vienna\"}",
+                      "type": "function_call_output"
+                    }
+                  ],
+                  "output": [
+                    {
+                      "content": [
+                        {
+                          "annotations": [],
+                          "logprobs": [],
+                          "text": "Sunny in Vienna",
+                          "type": "output_text"
+                        }
+                      ],
+                      "id": "<span:1>",
+                      "role": "assistant",
+                      "status": "completed",
+                      "type": "message"
+                    }
+                  ],
+                  "metadata": {
+                    "background": false,
+                    "completedAt": 1785754579,
+                    "createdAt": 1785754579,
+                    "error": null,
+                    "frequencyPenalty": 0,
+                    "id": "<span:1>",
+                    "incompleteDetails": null,
+                    "instructions": null,
+                    "is_byok": false,
+                    "maxOutputTokens": 24,
+                    "maxToolCalls": 1,
+                    "metadata": {},
+                    "model": "gemini-2.5-flash-lite",
+                    "object": "response",
+                    "parallelToolCalls": true,
+                    "presencePenalty": 0,
+                    "previousResponseId": null,
+                    "provider": "google",
+                    "reasoning": null,
+                    "safetyIdentifier": null,
+                    "served_service_tier": "default",
+                    "serviceTier": "default",
+                    "status": "completed",
+                    "step": 2,
+                    "step_type": "continue",
+                    "store": false,
+                    "stream": false,
+                    "temperature": 0,
+                    "text": {
+                      "format": {
+                        "type": "text"
+                      }
+                    },
+                    "toolChoice": "auto",
+                    "tools": [
+                      {
+                        "description": "Look up the weather forecast for a city.",
+                        "name": "lookup_weather",
+                        "parameters": {
+                          "$schema": "http://json-schema.org/draft-07/schema#",
+                          "additionalProperties": false,
+                          "properties": {
+                            "city": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "city"
+                          ],
+                          "type": "object"
+                        },
+                        "strict": null,
+                        "type": "function"
+                      }
+                    ],
+                    "topLogprobs": 0,
+                    "topP": 1,
+                    "truncation": "disabled"
+                  },
+                  "metrics": {
+                    "completion_reasoning_tokens": 0,
+                    "completion_tokens": 3,
+                    "cost_upstream_inference_cost": 0.0000058,
+                    "cost_upstream_inference_input_cost": 0.0000046,
+                    "cost_upstream_inference_output_cost": 0.0000012,
+                    "estimated_cost": 0.0000058,
+                    "prompt_cached_tokens": 0,
+                    "prompt_tokens": 46,
+                    "tokens": 49
+                  }
+                }
+              ],
+              "input": "Use the lookup_weather tool for Vienna exactly once, then answer with only the forecast.",
+              "output": [
+                {
+                  "content": [
+                    {
+                      "annotations": [],
+                      "logprobs": [],
+                      "text": "Sunny in Vienna",
+                      "type": "output_text"
+                    }
+                  ],
+                  "id": "<span:1>",
+                  "role": "assistant",
+                  "status": "completed",
+                  "type": "message"
+                }
+              ],
+              "metadata": {
+                "background": false,
+                "completedAt": 1785754579,
+                "createdAt": 1785754579,
+                "error": null,
+                "frequencyPenalty": 0,
+                "id": "<span:1>",
+                "incompleteDetails": null,
+                "instructions": null,
+                "is_byok": false,
+                "maxOutputTokens": 24,
+                "maxToolCalls": 1,
+                "metadata": {},
+                "model": "gemini-2.5-flash-lite",
+                "object": "response",
+                "parallelToolCalls": true,
+                "presencePenalty": 0,
+                "previousResponseId": null,
+                "provider": "google",
+                "reasoning": null,
+                "safetyIdentifier": null,
+                "served_service_tier": "default",
+                "serviceTier": "default",
+                "status": "completed",
+                "store": false,
+                "temperature": 0,
+                "text": {
+                  "format": {
+                    "type": "text"
+                  }
+                },
+                "toolChoice": "auto",
+                "tools": [
+                  {
+                    "description": "Look up the weather forecast for a city.",
+                    "name": "lookup_weather",
+                    "parameters": {
+                      "$schema": "http://json-schema.org/draft-07/schema#",
+                      "additionalProperties": false,
+                      "properties": {
+                        "city": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "city"
+                      ],
+                      "type": "object"
+                    },
+                    "strict": null,
+                    "type": "function"
+                  }
+                ],
+                "topLogprobs": 0,
+                "topP": 1,
+                "truncation": "disabled",
+                "turn_count": 2
+              }
+            }
+          ],
+          "metadata": {
+            "operation": "call-model",
+            "testRunId": "<run:1>"
+          }
+        }
+      ],
+      "metadata": {
+        "scenario": "openrouter-instrumentation",
+        "testRunId": "<run:1>"
+      }
+    }
+  ]
+}

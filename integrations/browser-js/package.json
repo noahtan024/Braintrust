@@ -1,0 +1,61 @@
+{
+  "name": "@braintrust/browser",
+  "version": "2.0.0",
+  "description": "Braintrust SDK for browser environments with AsyncLocalStorage polyfill",
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vp run compile",
+    "check:typings": "tsc --noEmit",
+    "watch": "vp pack --watch",
+    "clean": "rm -rf dist",
+    "yalc:publish": "yalc publish"
+  },
+  "dependencies": {
+    "als-browser": "^1.0.1",
+    "braintrust": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "typescript": "^5.3.3",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.34 || ^4.0"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": false
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/braintrustdata/braintrust-sdk-javascript.git",
+    "directory": "integrations/browser-js"
+  },
+  "homepage": "https://docs.braintrust.dev",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "sideEffects": [
+    "./dist/index.js"
+  ],
+  "main": "./dist/index.js"
+}
