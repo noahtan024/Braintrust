@@ -17,7 +17,7 @@
     "@opentelemetry/context-async-hooks": ">=1.9.0",
     "@opentelemetry/exporter-trace-otlp-http": "0.217.0",
     "@opentelemetry/sdk-trace-base": ">=1.9.0",
-    "@types/node": "^20.10.5",
+    "@types/node": "^20.19.43",
     "@types/ws": "^8.18.2",
     "braintrust": "workspace:^",
     "test-cassettes": "workspace:^",
