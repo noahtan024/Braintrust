@@ -30,7 +30,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "^20.19.43",
     "@types/ws": "^8.18.2",
     "typescript": "^5.7.2",
     "vite-plus": "catalog:"
